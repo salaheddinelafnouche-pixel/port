@@ -8,21 +8,21 @@ export const links = {
 };
 
 export const meta = {
-  role: "Lead UX Designer",
-  timeline: "Concept sprint · 2026",
-  methods: "Mixed survey + interviews",
+  role: "UX Designer",
+  timeline: "Concept project · 2026",
+  methods: "Research plan: interviews and survey, not yet run",
   tools: "Figma · React · Vite",
-  framing: "Concept case study · synthesized research",
+  framing: "Unsolicited concept, not affiliated with Google",
 };
 
 export const researchMeta = {
   goal: "Understand why hikers, trackers, and sport enthusiasts abandon Google Maps once terrain turns rugged, and what must be true for a Maps-native Hiking mode to earn dirt trust.",
   framing:
-    "Mixed methods · synthesized case study. Interview, survey, and social-listening claims are Hypothesis unless tagged otherwise, not live fieldwork.",
+    "I have not run this research yet. Everything in this section is an assumption written before talking to hikers. The interview guide and survey below are ready to test it.",
   decision:
     "Optimize Hiking mode first for multi-day trail continuity and safety (backpacker-led), while remaining usable for day/weekend hikers, versus day-hike discovery first.",
   sample:
-    "Survey n≈124 (88 backpacker-primary, 36 day/weekend) · Interviews n=8 (6 backpacker / long-distance, 2 day/weekend) · Social coding of public trail reviews and outdoor forums (synthesized)",
+    "Planned, not recruited: about 5 interviews with adults who completed an overnight backpacking trip in the last 24 months. The survey is designed and has not been fielded.",
 };
 
 export const interviewGuide = {
@@ -289,8 +289,8 @@ export const surveyResearch = {
   ],
   socialListening: {
     title: "Social listening · Google Maps comments & outdoor discourse",
-    synthesizedYield:
-      "Hypothesis · Coded public language clustered around trailhead handoff (“switched to AllTrails/Gaia after parking”), wrong-turn blame on road routing, offline/download gaps on remote ridges, missing elevation honesty, and bailout/exit questions in storm or injury threads. Continuity and safety dominate over discovery praise.",
+    expectedYield:
+      "Assumption to test, not a completed coding pass: public trail talk may cluster around switching apps after the parking lot, wrong turns blamed on road routing, offline gaps, missing elevation, and bailout questions.",
     sources: [
       "Google Maps place and trailhead reviews mentioning hiking, trail, offline, or “got lost”",
       "Reddit communities (r/hiking, r/CampingandHiking, r/Ultralight, regional trail subs)",
@@ -315,7 +315,7 @@ export const affinityClusters = [
     insight:
       "Maps is the default for pavement, parking, and town; specialty apps own footpath continuity once the lot ends.",
     evidence:
-      "Hypothesis · F1 · 79% dual-app same trip; social “switch after parking” codes",
+      "Assumption · F1 · hikers switch apps after they park",
     designImplication:
       "Hiking mode must bridge the gravel-lot handoff without a new brand.",
   },
@@ -325,7 +325,7 @@ export const affinityClusters = [
     title: "Continuity and exits over discovery",
     insight:
       "Wrong junctions, offline gaps, dry water, and missing bailouts outrank “find a scenic trail” as stress drivers.",
-    evidence: "Hypothesis · F2 · top stress rates 61% / 54% / 49% / 47%",
+    evidence: "Assumption · F2 · junctions, offline gaps, water, and bailouts outrank discovery",
     designImplication:
       "Prioritize trail continuity and exits over gallery-style discovery.",
   },
@@ -335,7 +335,7 @@ export const affinityClusters = [
     title: "Honest next-day sheet",
     insight:
       "Backpackers need distance, gain, water, camp, and bailout in one place the night before a mountain day.",
-    evidence: "Hypothesis · F3 · must-have rates 92% / 88% / 85% / 71% / 69%",
+    evidence: "Assumption · F3 · distance, gain, water, camp, and bailout belong on one sheet",
     designImplication:
       "Day-commit clarity is a primary job, not a secondary tip card.",
   },
@@ -346,7 +346,7 @@ export const affinityClusters = [
     insight:
       "Maps earns high road trust and low dirt trust; the gap is trail emphasis, grade, and offline confidence, not chrome dislike.",
     evidence:
-      "Hypothesis · F4 · trust 4.6 roads vs 2.4 dirt vs 4.1 specialty dirt",
+      "Assumption · F4 · road trust is high and dirt trust is low",
     designImplication:
       "Earn dirt trust through readable trails, grade, and offline-first corridors.",
   },
@@ -356,7 +356,7 @@ export const affinityClusters = [
     title: "Subset, not a fork",
     insight:
       "Day/weekend hikers share junction clarity and difficulty needs but reject multi-day density.",
-    evidence: "Hypothesis · F5 · 72% want simpler Hiking mode vs road-only",
+    evidence: "Assumption · F5 · day hikers want a lighter mode, not a second product",
     designImplication:
       "One mode with a lighter preset, not a separate product.",
   },
@@ -367,7 +367,7 @@ export const affinityClusters = [
     insight:
       "Backpackers will consider Maps primary on trail if multi-day plan, elevation, offline pack, and bailouts ship together.",
     evidence:
-      "Hypothesis · F6 · 68% intent 4–5; interviews condition on signal-free proof",
+      "Assumption · F6 · backpackers would consolidate if the offline pack works without signal",
     designImplication:
       "Ship backpacker-led depth first; prove offline before claiming dirt trust.",
   },
@@ -377,33 +377,32 @@ export const findings = [
   {
     id: "F1",
     title: "Maps owns roads; specialty apps own dirt",
-    body: "79% of backpacker-primary respondents used Google Maps and at least one specialty trail app on the same trip.",
-    quote: "I open Maps until the gravel lot. Then I switch. Every time.",
+    body: "Assumption to test: hikers use Google Maps for roads and a specialty trail app once they are on dirt, on the same trip.",
   },
   {
     id: "F2",
     title: "Continuity and exits beat discovery",
-    body: "Top stress: wrong junction (61%), offline gap (54%), dry water (49%), no bailout (47%), elevation surprise (44%).",
+    body: "Assumption to test: wrong junctions, offline gaps, dry water, and missing bailouts worry hikers more than finding a scenic trail.",
   },
   {
     id: "F3",
     title: "Day-commit cluster is clear",
-    body: "Must-haves: distance 92%, elevation gain 88%, water 85%, bailout 71%, campsite 69%, advisory 66%.",
+    body: "Assumption to test: before a mountain day, backpackers want distance, elevation gain, water, a campsite, and a bailout in one place.",
   },
   {
     id: "F4",
     title: "Dirt-trust gap is large",
-    body: "Mean trust 1–5: Maps on roads 4.6; Maps on dirt 2.4; specialty app on dirt 4.1, missing trail emphasis, grade, and offline confidence.",
+    body: "Assumption to test: hikers trust Maps on roads and trust it less on dirt, because the trail, the grade, and the offline corridor are hard to read.",
   },
   {
     id: "F5",
     title: "Secondary users need a subset",
-    body: "Day/weekend hikers share trail clarity and difficulty needs but reject multi-day density. 72% still want a simpler Hiking mode in Maps.",
+    body: "Assumption to test: day and weekend hikers want a clear trail and an honest effort estimate, and they do not want multi-day planning density.",
   },
   {
     id: "F6",
     title: "Consolidation intent is real",
-    body: "68% of backpackers rated 4–5 likelihood to use a Maps Hiking mode with multi-day plan, elevation, offline pack, and bailouts.",
+    body: "Assumption to test: backpackers would consider Maps as their on-trail map if a multi-day plan, elevation, an offline pack, and bailouts shipped together.",
   },
 ];
 
@@ -666,7 +665,7 @@ export const personas = {
     goal: "Finish each section day on plan and reach town safely without navigation chaos.",
     jtbd: "When I’m moving for days on a long trail, I want continuous trail-aware planning and navigation in one place, so I can manage miles, water, camp, and exits without juggling apps.",
     quote:
-      "If Maps could carry me from the interstate to my tent site with the same confidence, I’d delete two apps tomorrow.",
+      "Assumption: a backpacker would drop extra trail apps if Maps carried the same confidence from the road to the tent site.",
     behaviors: [
       "Mixes FarOut / AllTrails / Gaia + GPX + Maps",
       "Screenshots water and camp notes before remote stretches",
@@ -699,7 +698,7 @@ export const personas = {
     goal: "Pick a doable hike, stay on the path, and get back before dark.",
     jtbd: "When I have a free day or weekend, I want a simple trail plan with difficulty and time, so I can enjoy the hike without getting lost or overcommitted.",
     quote:
-      "I just need the trail to be obvious and to know if it’s too hard for me.",
+      "Assumption: a day hiker mainly needs the trail to be obvious and the effort to be honest.",
     behaviors: [
       "Searches trails in Maps or AllTrails",
       "Follows blue-dot / trail line on popular paths",
@@ -724,11 +723,11 @@ export const personas = {
 
 export const empathyMap = {
   persona: "Maya Chen · primary backpacker",
-  framing: "F1–F6 synthesis: where Maps loses dirt trust after the trailhead.",
-  status: "Hypothesis · provisional",
+  framing: "Assumptions F1–F6: where Maps may lose trust after the trailhead.",
+  status: "Assumption, not yet tested",
   says: [
-    "Maps gets me to the lot. After that I’m in three other apps.",
-    "Miles, gain, water, bailout — not a star rating.",
+    "Assumption: Maps is for the drive, and other apps take over after the parking lot.",
+    "Assumption: miles, gain, water, and a bailout matter more than a star rating.",
   ],
   thinks: [
     "Specialty apps are more trustworthy on dirt than Maps.",

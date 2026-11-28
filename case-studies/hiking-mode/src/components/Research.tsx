@@ -42,6 +42,7 @@ export function Research() {
           <p className="eyebrow eyebrow--light">Research</p>
           <h2>Empathize · mixed methods on rugged abandonment</h2>
           <p className="lead lead--light">{researchMeta.goal}</p>
+          <p className="research-copy">{researchMeta.framing}</p>
         </Reveal>
 
         <details className="research-background">
@@ -50,7 +51,7 @@ export function Research() {
               Research background
             </span>
             <span className="research-background__hint">
-              Instruments, affinity clusters, and findings
+              Instruments, clusters, and assumptions
             </span>
           </summary>
 
@@ -157,7 +158,7 @@ export function Research() {
           <Reveal className="social-panel" as="article">
             <h4>{surveyResearch.socialListening.title}</h4>
             <p className="research-copy">
-              {surveyResearch.socialListening.synthesizedYield}
+              {surveyResearch.socialListening.expectedYield}
             </p>
             <div className="social-panel__cols">
               <div>
@@ -181,11 +182,10 @@ export function Research() {
 
           <Reveal className="research-block research-block--gap">
             <p className="research-kicker">Synthesis · UCD clustering</p>
-            <h3>Affinity clusters from interview, survey, and social</h3>
+            <h3>Assumption clusters to test</h3>
             <p className="research-copy">
-              Open responses, interview notes, and coded social units were
-              affinity-mapped into six research judgments that feed personas,
-              empathy, and journey artifacts.
+              These six clusters are assumptions grouped by theme. They are not
+              a map of real interview notes. They are here to be tested.
             </p>
           </Reveal>
 
@@ -210,8 +210,8 @@ export function Research() {
           </div>
 
           <Reveal className="research-block research-block--gap">
-            <p className="research-kicker">Findings F1–F6</p>
-            <h3>Synthesized mixed methods</h3>
+            <p className="research-kicker">Assumptions F1–F6</p>
+            <h3>Written before any hiker interviews</h3>
           </Reveal>
 
           <div className="findings">
@@ -225,12 +225,6 @@ export function Research() {
                 <span className="finding__id">{f.id}</span>
                 <h3>{f.title}</h3>
                 <p>{f.body}</p>
-                {"quote" in f && f.quote ? (
-                  <blockquote>
-                    <p>“{f.quote}”</p>
-                    <cite>Hypothesis · hypothetical interview</cite>
-                  </blockquote>
-                ) : null}
               </Reveal>
             ))}
           </div>
@@ -272,8 +266,8 @@ export function Research() {
                   <strong>JTBD:</strong> {p.jtbd}
                 </p>
                 <blockquote>
-                  <p>“{p.quote}”</p>
-                  <cite>Hypothesis · provisional</cite>
+                  <p>{p.quote}</p>
+                  <cite>Assumption, not yet tested</cite>
                 </blockquote>
                 <div className="persona-full__grid">
                   <div>
@@ -321,7 +315,7 @@ export function Research() {
               </h4>
               <ul className="empathy-quotes">
                 {empathyMap.says.map((item) => (
-                  <li key={item}>“{item}”</li>
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
