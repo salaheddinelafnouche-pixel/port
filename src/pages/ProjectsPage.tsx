@@ -20,7 +20,7 @@ export const ProjectsPage: React.FC = () => {
             </Reveal>
 
             <Reveal as="h1" id="page-heading" className="page-title">
-              Designing for human friction &amp; <span className="text-highlight">measurable impact</span>.
+              Designing for human friction, from research to prototype.
             </Reveal>
 
             <Reveal as="p" className="page-intro">

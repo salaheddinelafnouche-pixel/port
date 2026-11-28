@@ -13,10 +13,10 @@
 
 ## Case studies
 
-- [Google Maps Hiking Mode](https://salaheddinelafnouche.com/hiking-mode): Lead UX Designer — backpacker-led Maps Hiking mode, 79% dual-app same trip (Hypothesis)
-- [YouScent SaaS](https://salaheddinelafnouche.com/youscent-saas): Lead Product Designer — fragrance atelier SaaS, SUS ≥ 80 usability bar
-- [YouScent](https://salaheddinelafnouche.com/youscent): Product Designer — emotion-led AI fragrance flow, 73% first-gen conversion
-- [Tech4U](https://salaheddinelafnouche.com/tech4u): Founder & Lead UX — inclusive ed-tech with WCAG 2.1 AA adaptive pacing
+- [Google Maps Hiking Mode](https://salaheddinelafnouche.com/hiking-mode): UX Designer. Unsolicited concept, not affiliated with Google. A Hiking travel mode for multi-day trips: trail-first map, corridor, day plan, offline pack, and bailout points, built as a clickable React prototype.
+- [YouScent SaaS](https://salaheddinelafnouche.com/youscent-saas): Product Designer. A four-step compose flow turns a memory into a formula, and a perfumer can claim the brief.
+- [YouScent](https://salaheddinelafnouche.com/youscent): Product Designer. Emotion-led fragrance discovery, researched and tested with 12 participants.
+- [Tech4U](https://salaheddinelafnouche.com/tech4u): Founder & UX Designer. A Soft Program for learners on irregular schedules, with a design system designed to WCAG 2.1 AA.
 
 ## Contact
 

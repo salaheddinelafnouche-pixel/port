@@ -157,11 +157,11 @@ export const AboutPage: React.FC = () => {
         'Competitive audits & positioning',
         'Problem framing & feature scoping'
       ],
-      metric: '18 qualitative interviews for YouScent & Tech4U',
+      metric: '12 participants interviewed for YouScent',
       example: {
         src: '/assets/youscent-thumb.png',
         alt: 'YouScent AI fragrance discovery product surface',
-        caption: 'Framed shopper jargon friction before any UI interviews first.',
+        caption: 'Framed shopper jargon friction before any UI. Interviews first.',
         projectLabel: 'YouScent',
         projectLink: '/youscent',
         fit: 'cover' as const,
@@ -184,11 +184,11 @@ export const AboutPage: React.FC = () => {
         'Lo-fi to interactive hi-fi loops',
         'Design system & token docs'
       ],
-      metric: '81.4 System Usability Scale (SUS) achieved',
+      metric: '8 low-fi wireframes before any hi-fi screen',
       example: {
         src: '/hiking-mode/wireframes/04-route-overview.svg',
         alt: 'Hiking Mode lo-fi wireframe for route overview',
-        caption: 'Lo-fi route overview IA before hi-fi pixels.',
+        caption: 'Lo-fi route overview: IA before hi-fi pixels.',
         projectLabel: 'Hiking Mode',
         projectLink: '/hiking-mode',
         fit: 'contain' as const,
@@ -210,11 +210,11 @@ export const AboutPage: React.FC = () => {
         'Screen reader & contrast audits',
         'Iterate from empirical proof'
       ],
-      metric: '100% WCAG 2.1 AA compliance package delivered',
+      metric: 'Figma prototype tested with 12 participants',
       example: {
         src: '/assets/youscent-saas-thumb.png',
         alt: 'YouScent SaaS atelier compose flow',
-        caption: 'Usability loops against a SUS ≥ 80 bar on the atelier flow.',
+        caption: 'Usability sessions on the atelier compose flow.',
         projectLabel: 'YouScent SaaS',
         projectLink: '/youscent-saas',
         fit: 'cover' as const,
@@ -236,7 +236,7 @@ export const AboutPage: React.FC = () => {
         'Edge-case & state mapping',
         'Eng sync & post-launch QA'
       ],
-      metric: '73% first-time conversion on YouScent AI',
+      metric: 'Two coded prototypes built from the designs',
       example: {
         src: '/assets/tech4u-thumb.png',
         alt: 'Tech4U adaptive learning platform',
@@ -383,9 +383,9 @@ export const AboutPage: React.FC = () => {
               <p className="who-iam-proof-text">Taught programming to military cohorts clarity and calm when stakes are high.</p>
             </li>
             <li className="who-iam-proof-item" data-reveal>
-              <span className="who-iam-proof-metric">+40%</span>
-              <h3 className="who-iam-proof-title">User-Centred UX</h3>
-              <p className="who-iam-proof-text">Tech4U Soft Program for shift workers projected learner retention lift.</p>
+              <span className="who-iam-proof-metric">12</span>
+              <h3 className="who-iam-proof-title">YouScent Research</h3>
+              <p className="who-iam-proof-text">Participants interviewed and tested on the fragrance discovery flow.</p>
             </li>
             <li className="who-iam-proof-item" data-reveal>
               <span className="who-iam-proof-metric">E2E</span>
@@ -532,7 +532,7 @@ export const AboutPage: React.FC = () => {
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                 </svg>
                 <div>
-                  <strong>Impact:</strong> {activePhase.metric}
+                  <strong>Evidence:</strong> {activePhase.metric}
                 </div>
               </div>
             </div>

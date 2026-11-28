@@ -93,17 +93,17 @@ export const HomePage: React.FC = () => {
             </h1>
 
             <p className="hero-sub-editorial">
-              Crafting seamless, <strong>0-to-1 high-converting interfaces</strong> for complex AI and UX ecosystems.
+              Designing accessible, research-led products for AI and learning, from first idea to coded prototype.
             </p>
 
-            <div className="hero-stat-card glass-stat-card" role="region" aria-label="Key Achievement: 73% First-Time User Conversion Rate">
+            <div className="hero-stat-card glass-stat-card" role="region" aria-label="12 people interviewed and tested on YouScent">
               <div className="hero-stat-icon" aria-hidden="true">
                 <span className="hero-stat-dot"></span>
               </div>
-              <div className="hero-stat-number">73%</div>
+              <div className="hero-stat-number">12</div>
               <div className="hero-stat-details">
-                <strong>First-Time User Conversion Rate</strong>
-                <span>YouScent Generative AI System</span>
+                <strong>People interviewed and tested</strong>
+                <span>YouScent</span>
               </div>
             </div>
 
