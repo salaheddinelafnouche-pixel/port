@@ -22,7 +22,7 @@ npm run dev
 
 ## What’s on the page
 
-Problem → synthesized research (F1–F6) → decision → personas/journey → define → happy paths (H1–H3 must-work behaviors) → Solution (Google Maps Hiking Mode features + hi-fi) → capabilities → prototype links → validation / open assumption.
+Problem → assumptions to test (F1–F6) → decision → personas/journey → define → happy paths (H1–H3 must-work behaviors) → Solution (Google Maps Hiking Mode features + hi-fi) → capabilities → prototype links → validation / open assumption.
 
 ## Scripts
 
