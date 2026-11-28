@@ -11,7 +11,7 @@ const SCOPE_OPTIONS: ScopeOption[] = [
   {
     id: '0-to-1 Product Design',
     title: '0-to-1 Product Design',
-    desc: 'From ambiguous brief to high-converting MVP.',
+    desc: 'From an unclear brief to a first version.',
     iconSvg: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>
