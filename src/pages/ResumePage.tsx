@@ -70,7 +70,7 @@ export const ResumePage: React.FC = () => {
         {/* Summary */}
         <section style={{ marginBottom: '14px' }}>
           <p style={{ fontSize: '12.5px', lineHeight: 1.5, fontStyle: 'italic', color: 'var(--ink-soft)' }}>
-            <strong>Google-certified Product Designer</strong> &amp; former military educator with a <strong>coding background</strong>. Skilled in turning complex briefs into intuitive, <strong>WCAG 2.1 AA-compliant</strong> digital products driven by <strong>user research</strong> and <strong>rapid prototyping</strong>.
+            <strong>Google-certified Product Designer</strong> &amp; former military educator with a <strong>coding background</strong>. Skilled in turning complex briefs into intuitive digital products <strong>designed to WCAG 2.1 AA</strong>, driven by <strong>user research</strong> and <strong>rapid prototyping</strong>.
           </p>
         </section>
 
@@ -83,34 +83,17 @@ export const ResumePage: React.FC = () => {
           </h2>
 
           <div className="entry">
-            <div className="entry-date">Concept sprint · 2026</div>
-            <div className="entry-content">
-              <div className="entry-title-line">
-                <span className="entry-role">Lead UX Designer</span>
-                <span className="entry-pipe">|</span>
-                <span className="entry-org">Google Maps Hiking Mode</span>
-              </div>
-              <p className="entry-desc">Concept case study · native Maps travel mode for multi-day trail continuity</p>
-              <ul className="entry-bullets">
-                <li>Designed a backpacker-led <strong>Hiking travel mode</strong> (trail-first map, multi-day corridor, day plan, offline pack, bailouts) after research showed <strong>79% of backpackers dual-app Maps</strong> with a specialty trail app on the same trip.</li>
-                <li>Ran <strong>mixed-methods synthesized research</strong> (survey n≈124, interviews n=8, social listening) ranking on-trail stress: wrong junction <strong>61%</strong>, offline gap <strong>54%</strong>, dry water <strong>49%</strong>.</li>
-                <li>Shipped happy paths <strong>H1–H3</strong> (corridor ready, trust the fork, recover) as a clickable <strong>React Hi-Fi prototype</strong> with a lighter <strong>Day/Weekend preset</strong>.</li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="entry">
             <div className="entry-date">02/2026 – Present</div>
             <div className="entry-content">
               <div className="entry-title-line">
-                <span className="entry-role">Lead Product Designer (SaaS)</span>
+                <span className="entry-role">Product Designer</span>
                 <span className="entry-pipe">|</span>
                 <span className="entry-org">YouScent Digital Perfume Atelier</span>
               </div>
               <p className="entry-desc">Two-sided atelier for memory-led formulas and perfumer briefs</p>
               <ul className="entry-bullets">
                 <li>Designed a <strong>two-sided atelier</strong> where a memory and up to three archetype colors become an exact formula sealed with a <strong>verification hash</strong>.</li>
-                <li>Shaped the perfumer side so a brief can be claimed and blended by hand. Usability sessions on the compose flow reached a <strong>94% task completion rate</strong>.</li>
+                <li>Shaped the perfumer side so a brief can be claimed and blended by hand.</li>
                 <li>Published plans from Freemium through Perfumery House, with <strong>custom IFRA export</strong> on the House plan. New accounts start with five complimentary credits.</li>
               </ul>
             </div>
@@ -126,9 +109,9 @@ export const ResumePage: React.FC = () => {
               </div>
               <p className="entry-desc">AI Fragrance Discovery Platform (Consumer App)</p>
               <ul className="entry-bullets">
-                <li>Engineered an <strong>emotion-driven input model</strong> replacing complex chemical jargon with memory-based prompts, <strong>boosting first-time AI generation conversion to 73%</strong>.</li>
-                <li>Conducted <strong>6 group interviews</strong> and <strong>4 competitor audits</strong> to map cognitive friction points in fragrance discovery.</li>
-                <li>Validated end-to-end <strong>Figma prototypes</strong> across iterative testing sessions, achieving an <strong>81.4 System Usability Scale (SUS) score</strong>.</li>
+                <li>Designed an <strong>emotion-driven input model</strong> that replaces fragrance jargon with memory-based prompts.</li>
+                <li>Interviewed <strong>12 participants</strong> across four user segments and audited <strong>4 competitors</strong> to find where fragrance discovery breaks down.</li>
+                <li>Tested the <strong>Figma prototype</strong> with <strong>12 participants</strong>, focusing on how the AI explains its choices and how users adjust note percentages.</li>
               </ul>
             </div>
           </div>
@@ -137,15 +120,15 @@ export const ResumePage: React.FC = () => {
             <div className="entry-date">06/2025 – 10/2025</div>
             <div className="entry-content">
               <div className="entry-title-line">
-                <span className="entry-role">Founder &amp; Lead UX Designer</span>
+                <span className="entry-role">Founder &amp; UX Designer</span>
                 <span className="entry-pipe">|</span>
                 <span className="entry-org">Tech4U</span>
               </div>
               <p className="entry-desc">Adaptive EdTech Platform</p>
               <ul className="entry-bullets">
-                <li>Researched shift-worker learning habits to solve an <strong>89% dropout rate</strong> in rigid ed-tech environments.</li>
+                <li>Researched why learners with irregular schedules drop out of fixed-pace online courses. In that research, <strong>89% had dropped out</strong> and <strong>73% had irregular schedules</strong>.</li>
                 <li>Prototyped a <strong>"Soft Program" feature</strong> enabling users to dynamically scale UI density and lesson pacing according to daily cognitive bandwidth.</li>
-                <li>Built a <strong>WCAG 2.1 AA-compliant design system</strong>, driving a <strong>40% increase in projected learner retention</strong>.</li>
+                <li>Built a high-contrast <strong>design system designed to WCAG 2.1 AA</strong>.</li>
               </ul>
             </div>
           </div>
@@ -162,6 +145,34 @@ export const ResumePage: React.FC = () => {
               <ul className="entry-bullets">
                 <li>Taught <strong>programming logic</strong>, <strong>hardware concepts</strong>, and <strong>system workflows</strong> to diverse military cohorts under high-discipline standards.</li>
                 <li>Developed structured curriculum materials that <strong>translated complex code concepts into accessible learning paths</strong>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <hr className="section-divider" />
+
+        <section style={{ marginBottom: '14px' }}>
+          <h2 style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent)', marginBottom: '10px' }}>
+            Concept Project
+          </h2>
+          <p style={{ fontSize: '12.5px', lineHeight: 1.5, marginBottom: '10px' }}>
+            Unsolicited concept, not affiliated with Google.
+          </p>
+
+          <div className="entry">
+            <div className="entry-date">Concept project · 2026</div>
+            <div className="entry-content">
+              <div className="entry-title-line">
+                <span className="entry-role">UX Designer</span>
+                <span className="entry-pipe">|</span>
+                <span className="entry-org">Google Maps Hiking Mode</span>
+              </div>
+              <p className="entry-desc">Hiking travel mode in Google Maps patterns for multi-day trips</p>
+              <ul className="entry-bullets">
+                <li>Designed a <strong>Hiking travel mode</strong> in Google Maps patterns for multi-day hikers: trail-first map, multi-day corridor, day plan, offline pack, and bailout points.</li>
+                <li>Wrote the research plan, interview guide, and survey to test <strong>six assumptions</strong> about why hikers leave Maps at the trailhead.</li>
+                <li>Built <strong>8 low-fi wireframes</strong> and an <strong>8-screen clickable React prototype</strong> covering three key paths.</li>
               </ul>
             </div>
           </div>
@@ -291,7 +302,7 @@ export const ResumePage: React.FC = () => {
             <div className="skills-list">Figma, React, TypeScript, HTML5, CSS3, JavaScript, Git, VS Code.</div>
 
             <div className="skills-cat">Languages:</div>
-            <div className="skills-list">Arabic (Native), English (Professional), French (Professional).</div>
+            <div className="skills-list">Arabic (Native), English, French.</div>
           </div>
         </section>
       </div>
