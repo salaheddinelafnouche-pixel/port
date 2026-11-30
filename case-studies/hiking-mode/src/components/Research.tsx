@@ -51,9 +51,44 @@ export function Research() {
               Research background
             </span>
             <span className="research-background__hint">
-              Instruments, clusters, and assumptions
+              Decision, sample, then the instruments
             </span>
           </summary>
+
+          <Reveal className="research-block">
+            <p className="research-kicker">Not fielded yet</p>
+            <h3>What the interviews have to decide</h3>
+            <dl className="research-meta">
+              <div>
+                <dt>Decision</dt>
+                <dd>{researchMeta.decision}</dd>
+              </div>
+              <div>
+                <dt>Sample</dt>
+                <dd>{researchMeta.sample}</dd>
+              </div>
+              <div>
+                <dt>Already believed</dt>
+                <dd>
+                  <ul className="research-list">
+                    {researchMeta.believed.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+              <div>
+                <dt>Must learn</dt>
+                <dd>
+                  <ul className="research-list">
+                    {researchMeta.mustLearn.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            </dl>
+          </Reveal>
 
           <Reveal className="research-block">
             <p className="research-kicker">Instrument 01 · Interview guide</p>

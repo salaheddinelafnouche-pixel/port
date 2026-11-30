@@ -23,6 +23,20 @@ export const researchMeta = {
     "Optimize Hiking mode first for multi-day trail continuity and safety (backpacker-led), while remaining usable for day/weekend hikers, versus day-hike discovery first.",
   sample:
     "Planned, not recruited: about 5 interviews with adults who completed an overnight backpacking trip in the last 24 months. The survey is designed and has not been fielded.",
+  believed: [
+    "Hikers use Maps for roads and trailheads. Assumption.",
+    "Specialty apps own trail detail today. Assumption.",
+    "Offline maps and bailouts matter for backpackers. Assumption.",
+    "The design should serve serious backpackers first and stay usable for shorter hikes. From the project brief.",
+  ],
+  mustLearn: [
+    "Which apps they open at home, on the road, and on dirt (RQ1).",
+    "Which failures stress them most (RQ2).",
+    "What they need to see before committing to the next day (RQ3).",
+    "Where they trust Maps, and where they refuse it on dirt (RQ4).",
+    "What day and weekend hikers need that backpackers do not (RQ5).",
+    "What would make them keep Maps as the on-trail map (RQ6).",
+  ],
 };
 
 export const interviewGuide = {
