@@ -157,11 +157,11 @@ export const AboutPage: React.FC = () => {
         'Competitive audits & positioning',
         'Problem framing & feature scoping'
       ],
-      metric: '18 qualitative interviews for YouScent & Tech4U',
+      metric: '12 participants interviewed for YouScent',
       example: {
         src: '/assets/youscent-thumb.png',
         alt: 'YouScent AI fragrance discovery product surface',
-        caption: 'Framed shopper jargon friction before any UI interviews first.',
+        caption: 'Framed shopper jargon friction before any UI. Interviews first.',
         projectLabel: 'YouScent',
         projectLink: '/youscent',
         fit: 'cover' as const,
@@ -184,11 +184,11 @@ export const AboutPage: React.FC = () => {
         'Lo-fi to interactive hi-fi loops',
         'Design system & token docs'
       ],
-      metric: '81.4 System Usability Scale (SUS) achieved',
+      metric: '8 low-fi wireframes before any hi-fi screen',
       example: {
         src: '/hiking-mode/wireframes/04-route-overview.svg',
         alt: 'Hiking Mode lo-fi wireframe for route overview',
-        caption: 'Lo-fi route overview IA before hi-fi pixels.',
+        caption: 'Lo-fi route overview: IA before hi-fi pixels.',
         projectLabel: 'Hiking Mode',
         projectLink: '/hiking-mode',
         fit: 'contain' as const,
@@ -210,11 +210,11 @@ export const AboutPage: React.FC = () => {
         'Screen reader & contrast audits',
         'Iterate from empirical proof'
       ],
-      metric: '100% WCAG 2.1 AA compliance package delivered',
+      metric: 'Figma prototype tested with 12 participants',
       example: {
         src: '/assets/youscent-saas-thumb.png',
         alt: 'YouScent SaaS atelier compose flow',
-        caption: 'Usability loops against a SUS ≥ 80 bar on the atelier flow.',
+        caption: 'Usability sessions on the atelier compose flow.',
         projectLabel: 'YouScent SaaS',
         projectLink: '/youscent-saas',
         fit: 'cover' as const,
@@ -236,7 +236,7 @@ export const AboutPage: React.FC = () => {
         'Edge-case & state mapping',
         'Eng sync & post-launch QA'
       ],
-      metric: '73% first-time conversion on YouScent AI',
+      metric: 'Two coded prototypes built from the designs',
       example: {
         src: '/assets/tech4u-thumb.png',
         alt: 'Tech4U adaptive learning platform',
@@ -280,7 +280,7 @@ export const AboutPage: React.FC = () => {
             </div>
 
             <p className="about-hero-bio-lead">
-              Google-certified Product Designer applying military precision to build accessible, and high-converting products.
+              Google-certified Product Designer applying military precision to build accessible, research-led products.
             </p>
 
             <ul className="about-hero-facts" role="list">
@@ -353,7 +353,7 @@ export const AboutPage: React.FC = () => {
                 <span className="who-iam-arc-phase">Then</span>
               </div>
               <p className="who-iam-arc-text">
-                For three years I taught programming inside a military institution turning hard systems into paths people could follow under pressure.
+                For three years I taught programming inside a military institution, turning hard systems into paths people could follow under pressure.
               </p>
             </li>
             <li className="who-iam-arc-item" data-reveal>
@@ -380,12 +380,12 @@ export const AboutPage: React.FC = () => {
             <li className="who-iam-proof-item" data-reveal>
               <span className="who-iam-proof-metric">3 yrs</span>
               <h3 className="who-iam-proof-title">Military Discipline</h3>
-              <p className="who-iam-proof-text">Taught programming to military cohorts clarity and calm when stakes are high.</p>
+              <p className="who-iam-proof-text">Taught programming to military cohorts: clarity and calm when stakes are high.</p>
             </li>
             <li className="who-iam-proof-item" data-reveal>
-              <span className="who-iam-proof-metric">+40%</span>
-              <h3 className="who-iam-proof-title">User-Centred UX</h3>
-              <p className="who-iam-proof-text">Tech4U Soft Program for shift workers projected learner retention lift.</p>
+              <span className="who-iam-proof-metric">12</span>
+              <h3 className="who-iam-proof-title">YouScent Research</h3>
+              <p className="who-iam-proof-text">Participants interviewed and tested on the fragrance discovery flow.</p>
             </li>
             <li className="who-iam-proof-item" data-reveal>
               <span className="who-iam-proof-metric">E2E</span>
@@ -404,7 +404,7 @@ export const AboutPage: React.FC = () => {
             <figure className="influences-media">
               <img
                 src="/assets/surrounded-by-idiots.jpg"
-                alt="Surrounded by Idiots by Thomas Erikson the four-color communication book"
+                alt="Surrounded by Idiots by Thomas Erikson, the four-color communication book"
                 width={1600}
                 height={900}
                 loading="lazy"
@@ -416,7 +416,7 @@ export const AboutPage: React.FC = () => {
               <p className="section-label">What Shapes My Craft</p>
               <p className="influences-lede">
                 <em>Surrounded by Idiots</em> breaks how people communicate into four colors. That model is
-                what I carry into design especially YouScent so each mind type gets a clear path.
+                what I carry into design, especially YouScent, so each mind type gets a clear path.
               </p>
 
               <ul className="influences-color-row" aria-label="Four color communication archetypes">
@@ -446,7 +446,7 @@ export const AboutPage: React.FC = () => {
             <p className="section-label">My Process Engine</p>
             <h2 id="approach-heading" className="section-title">How I ship 0-to-1 products</h2>
             <p className="section-desc">
-              Four phases each with a real artifact from shipped work.
+              Four phases, each with a real artifact from my projects.
             </p>
           </Reveal>
 
@@ -532,7 +532,7 @@ export const AboutPage: React.FC = () => {
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                 </svg>
                 <div>
-                  <strong>Impact:</strong> {activePhase.metric}
+                  <strong>Evidence:</strong> {activePhase.metric}
                 </div>
               </div>
             </div>
@@ -547,7 +547,7 @@ export const AboutPage: React.FC = () => {
           <Reveal as="blockquote" className="testimonial-glass-card">
             <div className="testimonial-quote-mark" aria-hidden="true">“</div>
             <p className="testimonial-quote">
-              "It's really cool, especially with the sketchy style of the fonts and graphics. I also noticed the accessibility features, and they’re clearly well thought out great job on that."
+              "It's really cool, especially with the sketchy style of the fonts and graphics. I also noticed the accessibility features, and they’re clearly well thought out. Great job on that."
             </p>
             <footer className="testimonial-author">
               Velika, UX Designer at Coursera Community

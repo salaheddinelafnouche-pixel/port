@@ -1908,6 +1908,10 @@
   font-size: 0.98rem;
 }
 
+.research-meta .research-list {
+  margin-bottom: 0;
+}
+
 @media (min-width: 760px) {
   .research-meta {
     grid-template-columns: 1.2fr 1fr;

@@ -80,9 +80,9 @@ function TrustCliff() {
   return (
     <figure className="problem-cliff">
       <p className="sr-only">
-        Maps owns pavement at trust 4.6, then drops at the trailhead and is
-        abandoned on dirt at 2.4. Hikers switch (79% dual-app) to specialty apps
-        that hold dirt trust at 4.1.
+        Assumed pattern, not measured. Maps trust is high on pavement, then
+        drops at the trailhead and is low on dirt. Hikers switch to specialty
+        apps, which stay high on dirt.
       </p>
       <div className="problem-cliff__meta" aria-hidden="true">
         <p className="problem-cliff__kicker">Trust cliff, then app switch</p>
@@ -101,7 +101,7 @@ function TrustCliff() {
         className="problem-cliff__svg"
         viewBox="0 0 736 280"
         role="img"
-        aria-label="Maps owns pavement at 4.6, cliffs at the trailhead and fades to abandoned 2.4 on dirt; specialty apps take over at 4.1 after the switch"
+        aria-label="Assumed pattern, not measured. Maps trust is high on pavement, low on dirt, and specialty apps stay high after the switch"
       >
         <defs>
           <marker
@@ -129,13 +129,10 @@ function TrustCliff() {
           className="problem-cliff__axis"
         />
         <text className="problem-cliff__tick" x="36" y="58" textAnchor="end">
-          5
-        </text>
-        <text className="problem-cliff__tick" x="36" y="128" textAnchor="end">
-          3
+          High
         </text>
         <text className="problem-cliff__tick" x="36" y="198" textAnchor="end">
-          1
+          Low
         </text>
         <text
           className="problem-cliff__tick"
@@ -238,7 +235,7 @@ function TrustCliff() {
           y="58"
           textAnchor="middle"
         >
-          4.6
+          High
         </text>
 
         {/* Short faded stub: abandoned on dirt, not still navigating */}
@@ -258,7 +255,7 @@ function TrustCliff() {
           y="198"
           textAnchor="middle"
         >
-          2.4
+          Low
         </text>
         <text
           className="problem-cliff__tick"
@@ -292,7 +289,7 @@ function TrustCliff() {
           y="76"
           textAnchor="middle"
         >
-          4.1
+          High
         </text>
 
         <line
@@ -310,14 +307,6 @@ function TrustCliff() {
           textAnchor="middle"
         >
           Switch
-        </text>
-        <text
-          className="problem-cliff__tick"
-          x="318"
-          y="142"
-          textAnchor="middle"
-        >
-          79% dual-app
         </text>
 
         <text
@@ -350,7 +339,7 @@ function TrustCliff() {
           y="262"
           textAnchor="middle"
         >
-          Mean trust 1–5 · hypothesis
+          Assumed pattern, not measured
         </text>
       </svg>
     </figure>

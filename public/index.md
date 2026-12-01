@@ -1,15 +1,15 @@
 # Salaheddine Lafnouche — Product Designer
 
-Product Designer based in Khemisset, Morocco. Crafting seamless, 0-to-1 high-converting interfaces for complex AI and UX ecosystems. Google UX Design certified.
+Product Designer based in Khemisset, Morocco. Designing accessible, research-led products for AI and learning, from first idea to coded prototype. Google UX Design certified.
 
-**Key result:** 73% first-time user conversion rate on the YouScent generative AI system.
+**Research:** 12 people interviewed and tested on YouScent.
 
 ## Selected work
 
-- **Google Maps Hiking Mode** — Lead UX Designer. Backpacker-led native Maps Hiking mode for multi-day trail continuity; 79% dual-app same trip (Hypothesis). [Case study](https://salaheddinelafnouche.com/hiking-mode)
-- **YouScent SaaS** — Lead Product Designer. Custom fragrance atelier opened via a two-door compose flow and perfumer marketplace (SUS ≥ 80). [Case study](https://salaheddinelafnouche.com/youscent-saas)
-- **YouScent** — Product Designer. Emotion-led AI fragrance flow; 73% first-generation conversion for first-time users. [Case study](https://salaheddinelafnouche.com/youscent)
-- **Tech4U** — Founder & Lead UX. Soft Program with WCAG 2.1 AA adaptive pacing; +40% projected learner retention. [Case study](https://salaheddinelafnouche.com/tech4u)
+- **Google Maps Hiking Mode**: UX Designer. Unsolicited concept, not affiliated with Google. A Hiking travel mode for multi-day trips: trail-first map, corridor, day plan, offline pack, and bailout points, built as a clickable React prototype. [Case study](https://salaheddinelafnouche.com/hiking-mode)
+- **YouScent SaaS**: Product Designer. A four-step compose flow turns a memory into a formula, and a perfumer can claim the brief. [Case study](https://salaheddinelafnouche.com/youscent-saas)
+- **YouScent**: Product Designer. Emotion-led fragrance discovery, researched and tested with 12 participants. [Case study](https://salaheddinelafnouche.com/youscent)
+- **Tech4U**: Founder & UX Designer. A Soft Program for learners on irregular schedules, with a design system designed to WCAG 2.1 AA. [Case study](https://salaheddinelafnouche.com/tech4u)
 
 ## Site
 

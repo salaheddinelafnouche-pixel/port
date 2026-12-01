@@ -43,7 +43,7 @@ export function Ideation() {
                   </p>
                   <h3>{frame.title}</h3>
                   <p className="ideation-frame__job">{frame.job}</p>
-                  <p className="ideation-frame__finding">{frame.finding}</p>
+                  <p className="ideation-frame__finding">Assumption {frame.finding}</p>
                   {frame.happyPaths.length > 0 ? (
                     <div
                       className="ideation-frame__paths"

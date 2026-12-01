@@ -94,7 +94,7 @@ export const ProjectQuickViewModal: React.FC<ProjectQuickViewModalProps> = ({ pr
           </div>
 
           <div className="pv-modal-section">
-            <h3 className="pv-section-title">Key Outcomes &amp; Impact</h3>
+            <h3 className="pv-section-title">What this work shows</h3>
             <ul className="pv-results-list">
               {project.keyResults.map((result, idx) => (
                 <li key={idx} className="pv-result-item">

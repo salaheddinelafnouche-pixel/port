@@ -78,3 +78,5 @@ Is there anything we did not ask that matters for staying found and on plan when
 
 ## Note-taking
 Capture verbatim phrases for Says; tag inferences as Hypothesis until triangulated with survey and social listening.
+
+Fill the blanks in [interview-notes-template.md](interview-notes-template.md). Copy that file to `notes/p1.md` (and p2, p3, and so on) for each hiker. The same fields, in paste order for Google Forms, are in [google-form-interview.md](google-form-interview.md). You fill both. Hikers do not see them.

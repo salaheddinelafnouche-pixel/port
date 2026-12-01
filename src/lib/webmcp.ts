@@ -17,17 +17,17 @@ const PROJECTS = [
   {
     id: 'hiking-mode',
     title: 'Google Maps Hiking Mode',
-    role: 'Lead UX Designer',
+    role: 'UX Designer',
     summary:
-      'Backpacker-led native Maps Hiking mode for multi-day trail continuity; 79% dual-app same trip (Hypothesis).',
+      'Unsolicited concept, not affiliated with Google. A Hiking travel mode for multi-day trips: trail-first map, corridor, day plan, offline pack, and bailout points, built as a clickable React prototype.',
     url: `${SITE}/hiking-mode`,
   },
   {
     id: 'youscent-saas',
     title: 'YouScent SaaS',
-    role: 'Lead Product Designer (SaaS)',
+    role: 'Product Designer',
     summary:
-      'Custom fragrance atelier opened via a two-door compose flow and perfumer marketplace; designed to a SUS ≥ 80 usability bar.',
+      'A four-step compose flow turns a memory into a formula, and a perfumer can claim the brief.',
     url: `${SITE}/youscent-saas`,
   },
   {
@@ -35,15 +35,15 @@ const PROJECTS = [
     title: 'YouScent',
     role: 'Product Designer',
     summary:
-      'Emotion-led AI fragrance flow; 73% first-generation conversion for first-time users in testing.',
+      'Emotion-led fragrance discovery, researched and tested with 12 participants.',
     url: `${SITE}/youscent`,
   },
   {
     id: 'tech4u',
     title: 'Tech4U',
-    role: 'Founder & Lead UX Designer',
+    role: 'Founder & UX Designer',
     summary:
-      'Inclusive ed-tech Soft Program with WCAG 2.1 AA adaptive pacing; +40% projected learner retention.',
+      'A Soft Program for learners on irregular schedules, with a design system designed to WCAG 2.1 AA.',
     url: `${SITE}/tech4u`,
   },
 ];
