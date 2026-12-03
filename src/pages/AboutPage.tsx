@@ -210,11 +210,11 @@ export const AboutPage: React.FC = () => {
         'Screen reader & contrast audits',
         'Iterate from empirical proof'
       ],
-      metric: 'Figma prototype tested with 12 participants',
+      metric: 'Four steps from a memory to a sealed formula',
       example: {
         src: '/assets/youscent-saas-thumb.png',
         alt: 'YouScent SaaS atelier compose flow',
-        caption: 'Usability sessions on the atelier compose flow.',
+        caption: 'Compose flow: memory, archetypes, and setting, then a formula a perfumer can claim.',
         projectLabel: 'YouScent SaaS',
         projectLink: '/youscent-saas',
         fit: 'cover' as const,
@@ -390,7 +390,7 @@ export const AboutPage: React.FC = () => {
             <li className="who-iam-proof-item" data-reveal>
               <span className="who-iam-proof-metric">E2E</span>
               <h3 className="who-iam-proof-title">End-to-End Craft</h3>
-              <p className="who-iam-proof-text">Research → Figma tokens → WCAG 2.1 AA → live React. What ships is what we tested.</p>
+              <p className="who-iam-proof-text">Research, Figma, and a WCAG 2.1 AA system, through to a coded prototype when the project needs one.</p>
             </li>
           </RevealStagger>
         </div>

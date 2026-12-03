@@ -21,7 +21,7 @@ Narrative scroll: **Happy path → Ideation (`#ideation`) → Solution**.
 - `#ideation` renders WF01–08 as **hand-drawn pencil sketches on paper** (not phone screens) — the build brief (job, finding, H chips).
 - `#solution` productizes those behaviors as hi-fi Google Maps Hiking Mode features.
 
-Site assets: [`../../case-study/public/wireframes/`](../../case-study/public/wireframes/). Figma low-fi page (LF01–LF08) should mirror these when MCP quota allows — see [`figma.md`](figma.md).
+Site assets: [`../../public/wireframes/`](../../public/wireframes/). Figma low-fi page (LF01–LF08) should mirror these when MCP quota allows — see [`figma.md`](figma.md).
 
 ## Final solution on the case-study site
 
@@ -37,7 +37,7 @@ Site assets: [`../../case-study/public/wireframes/`](../../case-study/public/wir
 | Offline pack | H1 | Corridor ready pack before signal drops |
 | Safety strip | H3 | Next water, offline bailout, calm share + advisory |
 
-Hi-fi phone SVGs: [`../../case-study/public/solution/`](../../case-study/public/solution/).
+Hi-fi phone SVGs: [`../../public/solution/`](../../public/solution/).
 
 ## Happy paths in the low-fi flow
 H1–H3 behaviors are also embedded in ideation wireframes WF03–08:

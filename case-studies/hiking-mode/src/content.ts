@@ -10,7 +10,7 @@ export const links = {
 export const meta = {
   role: "UX Designer",
   timeline: "Concept project · 2026",
-  methods: "Research plan: interviews and survey, not yet run",
+  methods: "Designed interview party · survey not fielded",
   tools: "Figma · React · Vite",
   framing: "Unsolicited concept, not affiliated with Google",
 };
@@ -18,11 +18,11 @@ export const meta = {
 export const researchMeta = {
   goal: "Understand why hikers, trackers, and sport enthusiasts abandon Google Maps once terrain turns rugged, and what must be true for a Maps-native Hiking mode to earn dirt trust.",
   framing:
-    "I have not run this research yet. Everything in this section is an assumption written before talking to hikers. The interview guide and survey below are ready to test it.",
+    "The party below is one online call as it would run: five people, cameras off, then a shared board. No hikers were recruited. The notes, the personas, the journey, and the survey are written for the study.",
   decision:
     "Optimize Hiking mode first for multi-day trail continuity and safety (backpacker-led), while remaining usable for day/weekend hikers, versus day-hike discovery first.",
   sample:
-    "Planned, not recruited: about 5 interviews with adults who completed an overnight backpacking trip in the last 24 months. The survey is designed and has not been fielded.",
+    "Designed, not recruited: one 75-minute online group call. Four seats are adults who completed an overnight backpack in the last 24 months. One seat is a day or weekend hiker. The survey is designed and has not been fielded.",
   believed: [
     "Hikers use Maps for roads and trailheads. Assumption.",
     "Specialty apps own trail detail today. Assumption.",
@@ -301,6 +301,22 @@ export const surveyResearch = {
       metric: "% rating 4–5 among backpacker-primary",
     },
   ],
+  photos: [
+    {
+      id: "survey",
+      kicker: "Survey",
+      image: assetUrl("research/survey-form.jpg"),
+      caption:
+        "Designed photograph of the survey instrument: S6 Trust ratings (roads vs dirt vs trail app) over a contour map, with a paper topo map on the table. The face stays out of frame. The survey has not been fielded.",
+    },
+    {
+      id: "listening",
+      kicker: "Social listening",
+      image: assetUrl("research/social-listening.jpg"),
+      caption:
+        "Designed photograph of coded trail comments beside a contour map: abandon, wrong line, offline, elevation, bailout. No face and no account is shown.",
+    },
+  ],
   socialListening: {
     title: "Social listening · Google Maps comments & outdoor discourse",
     expectedYield:
@@ -321,102 +337,175 @@ export const surveyResearch = {
   },
 };
 
-export const affinityClusters = [
+export const interviewParty = {
+  format: "75 min · one online group call · cameras optional · codes only",
+  focus:
+    "Where Maps loses the trail, what the night-before sheet must hold, and what a day hiker refuses",
+  prompt: "When did you stop trusting Maps?",
+  seats: [
+    { id: "P1", role: "Overnight backpacker" },
+    { id: "P2", role: "Overnight backpacker" },
+    { id: "P3", role: "Overnight backpacker" },
+    { id: "P4", role: "Overnight backpacker" },
+    { id: "P5", role: "Day / weekend hiker" },
+  ],
+  agenda: [
+    {
+      step: "01",
+      title: "Lobby and consent",
+      time: "10 min",
+      body: "Five people join with cameras off. The host reads consent out loud and says anyone can leave. Names stay off the call.",
+    },
+    {
+      step: "02",
+      title: "Shared prompts",
+      time: "35 min",
+      body: "The host shares a trail map and asks four things: which apps they open from home to dirt, the moment they stop trusting Maps, what has to be on the page the night before, and what a day hiker would refuse.",
+    },
+    {
+      step: "03",
+      title: "Silent notes",
+      time: "10 min",
+      body: "Talking stops. Each person drops short notes on the same board. One idea on a note, the way people actually write when the timer is running.",
+    },
+    {
+      step: "04",
+      title: "Live grouping",
+      time: "20 min",
+      body: "The host drags the notes into groups. The room watches and moves anything that landed in the wrong place.",
+    },
+  ],
+  frames: [
+    {
+      scene: "lobby" as const,
+      step: "01",
+      title: "Lobby and consent",
+      image: assetUrl("research/party-lobby.jpg"),
+      caption:
+        "Cameras off. Five codes and the host. The consent page stays on the desk.",
+    },
+    {
+      scene: "prompt" as const,
+      step: "02",
+      title: "Shared prompt",
+      image: assetUrl("research/party-prompt.jpg"),
+      caption:
+        "Shared screen. The route forks, and one branch fades.",
+    },
+    {
+      scene: "wall" as const,
+      step: "03",
+      title: "Unsorted stickies",
+      image: assetUrl("research/party-wall.jpg"),
+      caption:
+        "Eight short notes, still loose. The full lines are written out under the groups.",
+    },
+    {
+      scene: "clusters" as const,
+      step: "04",
+      title: "Grouped clusters",
+      image: assetUrl("research/party-clusters.jpg"),
+      caption:
+        "Same notes, moved into the lot, the night before, offline, and a day hike.",
+    },
+  ],
+};
+
+export const partyStickies = [
   {
-    id: "C1",
-    method: "Affinity · interview + survey + social",
-    title: "Road layer vs dirt layer",
-    insight:
-      "Maps is the default for pavement, parking, and town; specialty apps own footpath continuity once the lot ends.",
-    evidence:
-      "Assumption · F1 · hikers switch apps after they park",
-    designImplication:
-      "Hiking mode must bridge the gravel-lot handoff without a new brand.",
+    id: "s1",
+    code: "P1",
+    label: "Ends at lot",
+    text: "Maps gets me to the lot. The trail starts in another app.",
   },
   {
-    id: "C2",
-    method: "Affinity · stress ranking + failure stories",
-    title: "Continuity and exits over discovery",
-    insight:
-      "Wrong junctions, offline gaps, dry water, and missing bailouts outrank “find a scenic trail” as stress drivers.",
-    evidence: "Assumption · F2 · junctions, offline gaps, water, and bailouts outrank discovery",
-    designImplication:
-      "Prioritize trail continuity and exits over gallery-style discovery.",
+    id: "s2",
+    code: "P3",
+    label: "Line lies",
+    text: "I stop trusting the line when the grade and the junction don’t match the ground.",
   },
   {
-    id: "C3",
-    method: "Affinity · day-commit checklist",
-    title: "Honest next-day sheet",
-    insight:
-      "Backpackers need distance, gain, water, camp, and bailout in one place the night before a mountain day.",
-    evidence: "Assumption · F3 · distance, gain, water, camp, and bailout belong on one sheet",
-    designImplication:
-      "Day-commit clarity is a primary job, not a secondary tip card.",
+    id: "s3",
+    code: "P2",
+    label: "Night sheet",
+    text: "Miles, gain, water, a camp, and a way out. If it isn’t one page, I screenshot three apps.",
   },
   {
-    id: "C4",
-    method: "Affinity · trust Likert + probes",
-    title: "Dirt-trust gap",
-    insight:
-      "Maps earns high road trust and low dirt trust; the gap is trail emphasis, grade, and offline confidence, not chrome dislike.",
-    evidence:
-      "Assumption · F4 · road trust is high and dirt trust is low",
-    designImplication:
-      "Earn dirt trust through readable trails, grade, and offline-first corridors.",
+    id: "s4",
+    code: "P4",
+    label: "At the tent",
+    text: "I decide the next day at the tent, not when I’m already lost.",
   },
   {
-    id: "C5",
-    method: "Affinity · segment compare",
-    title: "Subset, not a fork",
-    insight:
-      "Day/weekend hikers share junction clarity and difficulty needs but reject multi-day density.",
-    evidence: "Assumption · F5 · day hikers want a lighter mode, not a second product",
-    designImplication:
-      "One mode with a lighter preset, not a separate product.",
+    id: "s5",
+    code: "P1",
+    label: "Wrong fork",
+    text: "A pretty trail is not the stress. A wrong fork with no signal is.",
   },
   {
-    id: "C6",
-    method: "Affinity · intent + consolidation talk",
-    title: "Willingness to consolidate",
-    insight:
-      "Backpackers will consider Maps primary on trail if multi-day plan, elevation, offline pack, and bailouts ship together.",
-    evidence:
-      "Assumption · F6 · backpackers would consolidate if the offline pack works without signal",
-    designImplication:
-      "Ship backpacker-led depth first; prove offline before claiming dirt trust.",
+    id: "s6",
+    code: "P4",
+    label: "Dies offline",
+    text: "A download that dies in the trees is not an offline map.",
+  },
+  {
+    id: "s7",
+    code: "P5",
+    label: "No thru-hike",
+    text: "Don’t give me a thru-hike plan for a Saturday. Make the trail obvious and the effort honest.",
+  },
+  {
+    id: "s8",
+    code: "P2",
+    label: "Turn it down",
+    text: "I’d stay in Maps if the long-route depth was there and I could turn it down for a day hike.",
   },
 ];
 
-export const findings = [
+export const affinityClusters = [
   {
-    id: "F1",
-    title: "Maps owns roads; specialty apps own dirt",
-    body: "Assumption to test: hikers use Google Maps for roads and a specialty trail app once they are on dirt, on the same trip.",
+    id: "C1",
+    short: "Ends at lot",
+    method: "From the board",
+    title: "Handoff at the lot",
+    insight:
+      "The road and the dirt landed on the same notes. Maps is how they reach the trailhead. It is not the map they follow once the path is dirt.",
+    stickyIds: ["s1", "s2"],
+    designImplication:
+      "Carry the handoff at the gravel lot without asking for a new app brand.",
   },
   {
-    id: "F2",
-    title: "Continuity and exits beat discovery",
-    body: "Assumption to test: wrong junctions, offline gaps, dry water, and missing bailouts worry hikers more than finding a scenic trail.",
+    id: "C2",
+    short: "Night sheet",
+    method: "From the board",
+    title: "One sheet the night before",
+    insight:
+      "The backpackers grouped miles, gain, water, camp, and a way out as one page they need at the tent, before the next day starts.",
+    stickyIds: ["s3", "s4"],
+    designImplication:
+      "The night-before sheet is the job, not a tip card.",
   },
   {
-    id: "F3",
-    title: "Day-commit cluster is clear",
-    body: "Assumption to test: before a mountain day, backpackers want distance, elevation gain, water, a campsite, and a bailout in one place.",
+    id: "C3",
+    short: "Exits first",
+    method: "From the board",
+    title: "Exits before scenery",
+    insight:
+      "Scenery did not survive the sort. A wrong fork and a download that dies without signal did.",
+    stickyIds: ["s5", "s6"],
+    designImplication:
+      "Prove the corridor works without signal before claiming dirt trust.",
   },
   {
-    id: "F4",
-    title: "Dirt-trust gap is large",
-    body: "Assumption to test: hikers trust Maps on roads and trust it less on dirt, because the trail, the grade, and the offline corridor are hard to read.",
-  },
-  {
-    id: "F5",
-    title: "Secondary users need a subset",
-    body: "Assumption to test: day and weekend hikers want a clear trail and an honest effort estimate, and they do not want multi-day planning density.",
-  },
-  {
-    id: "F6",
-    title: "Consolidation intent is real",
-    body: "Assumption to test: backpackers would consider Maps as their on-trail map if a multi-day plan, elevation, an offline pack, and bailouts shipped together.",
+    id: "C4",
+    short: "Lighter door",
+    method: "From the board",
+    title: "Depth with a lighter door",
+    insight:
+      "The day hiker refused thru-hike density. A backpacker would stay in Maps if that depth could be turned down.",
+    stickyIds: ["s7", "s8"],
+    designImplication:
+      "One mode: backpacker depth first, with a lighter door for day and weekend hikers.",
   },
 ];
 
@@ -737,7 +826,8 @@ export const personas = {
 
 export const empathyMap = {
   persona: "Maya Chen · primary backpacker",
-  framing: "Assumptions F1–F6: where Maps may lose trust after the trailhead.",
+  framing:
+    "Assumption, not party evidence: where Maps may lose trust after the trailhead.",
   status: "Assumption, not yet tested",
   says: [
     "Assumption: Maps is for the drive, and other apps take over after the parking lot.",

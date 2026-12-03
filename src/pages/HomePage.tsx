@@ -14,13 +14,18 @@ export const HomePage: React.FC = () => {
 
   const canAutoNavigateRef = useRef(false);
 
-  const handleSmoothNavigate = () => {
-    if (hasNavigatedRef.current || !canAutoNavigateRef.current) return;
+  const openProjects = () => {
+    if (hasNavigatedRef.current) return;
     hasNavigatedRef.current = true;
     setIsTransitioning(true);
     setTimeout(() => {
       navigate('/projects');
     }, 300);
+  };
+
+  const handleSmoothNavigate = () => {
+    if (!canAutoNavigateRef.current) return;
+    openProjects();
   };
 
   useEffect(() => {
@@ -110,7 +115,7 @@ export const HomePage: React.FC = () => {
             <div className="hero-mystical-actions">
               <button
                 type="button"
-                onClick={handleSmoothNavigate}
+                onClick={openProjects}
                 className="btn-primary glass-btn-primary"
                 style={{ cursor: 'pointer', border: 'none' }}
               >

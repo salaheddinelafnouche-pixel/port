@@ -29,7 +29,8 @@ Hypothesis: Day/weekend hikers shared junction clarity and difficulty/time needs
 Hypothesis: 68% of backpacker-primary rated 4–5 likelihood to use a Maps Hiking mode with multi-day plan, elevation, offline pack, and bailouts as primary on-trail map. Interviews conditioned trust on “works without signal” and “shows where I can bail.”
 
 ## Affinity clusters (see affinity-clusters.md)
-C1 Road vs dirt · C2 Continuity/exits · C3 Day-commit sheet · C4 Dirt-trust gap · C5 Subset not fork · C6 Consolidation intent — each maps to F1–F6.
+
+F1–F6 above are the pre-party hypothesis. The case study page replaces that list with four hypothetical clusters from the designed interview party. See [interview-party.md](interview-party.md).
 
 ## Pain points & edge cases
 Journey breaks P1–P6 and rugged extremes E1–E7 (clustered into suffering themes T1–T3) are documented in `pain-points-and-edge-cases.md` and rendered in the case-study Research section. Happy paths H1–H3 invert those themes into features that meet the need and appear on the case-study site before Solution.

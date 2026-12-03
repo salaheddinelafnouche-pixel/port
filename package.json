@@ -7,8 +7,10 @@
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "dev:client": "vite",
     "dev:server": "tsx watch server/index.ts",
-    "build": "tsc && vite build",
+    "build:hiking": "npm run build --prefix case-studies/hiking-mode",
+    "build": "npm run build:hiking && tsc && vite build",
     "lint": "tsc",
+    "test": "tsx --test lib/clientIp.test.ts src/lib/scrollTarget.test.ts",
     "preview": "vite preview",
     "start": "tsx server/index.ts"
   },

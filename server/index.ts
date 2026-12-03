@@ -9,13 +9,13 @@ import {
   isRateLimited,
   oneLine,
   parseContactBody,
+  trustedClientIp,
 } from '../lib/contact.ts';
 
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5050;
-const MAX_STORED_SUBMISSIONS = 100;
 
 app.set('trust proxy', 1);
 
@@ -32,19 +32,9 @@ app.use(express.json({ limit: '20kb' }));
 
 const TARGET_EMAIL = process.env.TARGET_EMAIL || 'portfolio@salaheddinelafnouche.com';
 
-interface ContactSubmission {
-  id: string;
-  name: string;
-  email: string;
-  message: string;
-  scope: string[];
-  createdAt: string;
-}
-
-const contactSubmissions: ContactSubmission[] = [];
-
 function clientIp(req: Request): string {
-  return req.ip || req.socket.remoteAddress || 'unknown';
+  // Prefer platform headers (Vercel); fall back to Express trust-proxy IP / socket.
+  return trustedClientIp(req.headers, req.ip || req.socket.remoteAddress);
 }
 
 // API Routes
@@ -70,20 +60,8 @@ app.post('/api/contact', async (req: Request, res: Response) => {
   }
 
   const { fields } = parsed;
-  const newSubmission: ContactSubmission = {
-    id: 'msg_' + Date.now(),
-    name: fields.name,
-    email: fields.email,
-    message: fields.message,
-    scope: fields.scopeList,
-    createdAt: new Date().toISOString(),
-  };
-
-  contactSubmissions.push(newSubmission);
-  if (contactSubmissions.length > MAX_STORED_SUBMISSIONS) {
-    contactSubmissions.shift();
-  }
-  console.log(`Contact submission stored (${newSubmission.id})`);
+  const submittedAt = new Date();
+  console.log('Contact submission accepted');
 
   const mail = createMailTransporter();
   if (!mail) {
@@ -100,15 +78,15 @@ app.post('/api/contact', async (req: Request, res: Response) => {
       replyTo: oneLine(fields.email),
       to: TARGET_EMAIL,
       subject: `Portfolio inquiry from ${oneLine(fields.name)}`,
-      html: buildContactEmailHtml(fields, new Date(newSubmission.createdAt).toLocaleString()),
+      html: buildContactEmailHtml(fields, submittedAt.toLocaleString()),
     });
     console.log(`Contact email sent to ${TARGET_EMAIL}`);
     return res.json({
       success: true,
       message: "Thanks! I'll be in touch within 24 hours.",
     });
-  } catch {
-    console.error('Failed to send contact email');
+  } catch (err) {
+    console.error('Failed to send contact email', err);
     return res.status(502).json({
       success: false,
       error: 'The message could not be sent right now.',

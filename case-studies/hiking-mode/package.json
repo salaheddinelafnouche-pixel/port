@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "VITE_PROTOTYPE_URL=/hiking-mode/prototype/index.html tsc -b && vite build",
+    "clean:assets": "rm -f ../../public/hiking-mode/assets/index-*.js ../../public/hiking-mode/assets/index-*.css",
+    "build": "VITE_PROTOTYPE_URL=/hiking-mode/prototype/index.html tsc -b && npm run clean:assets && vite build",
     "build:prototype": "npm --prefix web run build",
     "build:all": "npm run build:prototype && npm run build",
-    "build:portfolio": "VITE_PROTOTYPE_URL=/hiking-mode/prototype/index.html tsc -b && vite build",
+    "build:portfolio": "VITE_PROTOTYPE_URL=/hiking-mode/prototype/index.html tsc -b && npm run clean:assets && vite build",
     "lint": "oxlint",
     "preview": "vite preview"
   },

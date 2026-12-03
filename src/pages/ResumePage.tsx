@@ -70,11 +70,7 @@ export const ResumePage: React.FC = () => {
         {/* Summary */}
         <section style={{ marginBottom: '14px' }}>
           <p style={{ fontSize: '12.5px', lineHeight: 1.5, fontStyle: 'italic', color: 'var(--ink-soft)' }}>
-<<<<<<< HEAD
             <strong>UX Designer</strong> who runs end-to-end design from <strong>discovery</strong> and <strong>user research</strong> through <strong>user journeys</strong>, <strong>wireframes</strong>, and <strong>Figma prototypes</strong> to <strong>usability testing</strong>. Google UX Design certified. Builds <strong>visual design</strong> and <strong>design systems</strong> designed to <strong>WCAG 2.1 AA</strong>, with a coding background that supports clickable React prototypes.
-=======
-            <strong>Google-certified Product Designer</strong> &amp; former military educator with a <strong>coding background</strong>. Skilled in turning complex briefs into intuitive digital products <strong>designed to WCAG 2.1 AA</strong>, driven by <strong>user research</strong> and <strong>rapid prototyping</strong>.
->>>>>>> new-form
           </p>
         </section>
 
@@ -96,15 +92,9 @@ export const ResumePage: React.FC = () => {
               </div>
               <p className="entry-desc">Two-sided atelier for memory-led formulas and perfumer briefs</p>
               <ul className="entry-bullets">
-<<<<<<< HEAD
                 <li>Designed end to end a <strong>two-sided atelier</strong> where a memory and up to three archetype colors become an exact formula sealed with a <strong>verification hash</strong>.</li>
                 <li>Simplified the perfumer <strong>user journey</strong> so a brief can be claimed and blended by hand.</li>
                 <li>Mapped plans from Freemium through Perfumery House, with <strong>custom IFRA export</strong> on the House plan. New accounts start with five complimentary credits.</li>
-=======
-                <li>Designed a <strong>two-sided atelier</strong> where a memory and up to three archetype colors become an exact formula sealed with a <strong>verification hash</strong>.</li>
-                <li>Shaped the perfumer side so a brief can be claimed and blended by hand.</li>
-                <li>Published plans from Freemium through Perfumery House, with <strong>custom IFRA export</strong> on the House plan. New accounts start with five complimentary credits.</li>
->>>>>>> new-form
               </ul>
             </div>
           </div>
@@ -119,15 +109,9 @@ export const ResumePage: React.FC = () => {
               </div>
               <p className="entry-desc">AI Fragrance Discovery Platform (Consumer App)</p>
               <ul className="entry-bullets">
-<<<<<<< HEAD
                 <li>Simplified a discovery <strong>user journey</strong> with an <strong>emotion-driven input model</strong> that replaces fragrance jargon with memory-based prompts.</li>
                 <li>Led <strong>user research</strong> with <strong>12 participants</strong> across four user segments and audited <strong>4 competitors</strong> to find where fragrance discovery breaks down.</li>
                 <li>Produced wireframes and a <strong>Figma prototype</strong>, then ran <strong>usability testing</strong> with <strong>12 participants</strong>, focusing on how the AI explains its choices and how users adjust note percentages.</li>
-=======
-                <li>Designed an <strong>emotion-driven input model</strong> that replaces fragrance jargon with memory-based prompts.</li>
-                <li>Interviewed <strong>12 participants</strong> across four user segments and audited <strong>4 competitors</strong> to find where fragrance discovery breaks down.</li>
-                <li>Tested the <strong>Figma prototype</strong> with <strong>12 participants</strong>, focusing on how the AI explains its choices and how users adjust note percentages.</li>
->>>>>>> new-form
               </ul>
             </div>
           </div>
@@ -142,15 +126,9 @@ export const ResumePage: React.FC = () => {
               </div>
               <p className="entry-desc">Adaptive EdTech Platform</p>
               <ul className="entry-bullets">
-<<<<<<< HEAD
                 <li>Ran <strong>user research</strong> on why learners with irregular schedules drop out of fixed-pace online courses. In that research, <strong>89% had dropped out</strong> and <strong>73% had irregular schedules</strong>.</li>
                 <li>Produced prototypes for a <strong>&quot;Soft Program&quot; feature</strong> that dynamically scales UI density and lesson pacing according to daily cognitive bandwidth.</li>
                 <li>Built a high-contrast <strong>design system</strong> for consistent <strong>visual design</strong>, designed to <strong>WCAG 2.1 AA</strong>.</li>
-=======
-                <li>Researched why learners with irregular schedules drop out of fixed-pace online courses. In that research, <strong>89% had dropped out</strong> and <strong>73% had irregular schedules</strong>.</li>
-                <li>Prototyped a <strong>"Soft Program" feature</strong> enabling users to dynamically scale UI density and lesson pacing according to daily cognitive bandwidth.</li>
-                <li>Built a high-contrast <strong>design system designed to WCAG 2.1 AA</strong>.</li>
->>>>>>> new-form
               </ul>
             </div>
           </div>
@@ -193,36 +171,8 @@ export const ResumePage: React.FC = () => {
               <p className="entry-desc">Hiking travel mode in Google Maps patterns for multi-day trips</p>
               <ul className="entry-bullets">
                 <li>Designed a <strong>Hiking travel mode</strong> end to end in Google Maps patterns: trail-first map, multi-day corridor, day plan, offline pack, and bailout points.</li>
-                <li>Wrote the research plan, interview guide, and survey to test <strong>six assumptions</strong> about why hikers leave Maps at the trailhead.</li>
+                <li>Wrote the research plan, interview guide, and survey to test <strong>six assumptions</strong> about why hikers leave Maps at the trailhead. Research is a designed interview party — not fieldwork; the survey has not been fielded.</li>
                 <li>Mapped <strong>user journeys</strong> into three key paths, then built <strong>8 low-fi wireframes</strong> and an <strong>8-screen clickable React prototype</strong>.</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <hr className="section-divider" />
-
-        <section style={{ marginBottom: '14px' }}>
-          <h2 style={{ fontSize: '13px', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--accent)', marginBottom: '10px' }}>
-            Concept Project
-          </h2>
-          <p style={{ fontSize: '12.5px', lineHeight: 1.5, marginBottom: '10px' }}>
-            Unsolicited concept, not affiliated with Google.
-          </p>
-
-          <div className="entry">
-            <div className="entry-date">Concept project · 2026</div>
-            <div className="entry-content">
-              <div className="entry-title-line">
-                <span className="entry-role">UX Designer</span>
-                <span className="entry-pipe">|</span>
-                <span className="entry-org">Google Maps Hiking Mode</span>
-              </div>
-              <p className="entry-desc">Hiking travel mode in Google Maps patterns for multi-day trips</p>
-              <ul className="entry-bullets">
-                <li>Designed a <strong>Hiking travel mode</strong> in Google Maps patterns for multi-day hikers: trail-first map, multi-day corridor, day plan, offline pack, and bailout points.</li>
-                <li>Wrote the research plan, interview guide, and survey to test <strong>six assumptions</strong> about why hikers leave Maps at the trailhead.</li>
-                <li>Built <strong>8 low-fi wireframes</strong> and an <strong>8-screen clickable React prototype</strong> covering three key paths.</li>
               </ul>
             </div>
           </div>

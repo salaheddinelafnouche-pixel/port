@@ -2,10 +2,10 @@ import {
   affinityClusters,
   edgeCases,
   empathyMap,
-  findings,
-  interviewGuide,
+  interviewParty,
   journeyEmotions,
   journeyMap,
+  partyStickies,
   personas,
   researchMeta,
   sufferingThemes,
@@ -31,239 +31,165 @@ function isDipStage(short: string) {
 
 export function Research() {
   const { maya, jordan } = personas;
-  const questionCount =
-    interviewGuide.warmups.length +
-    interviewGuide.topics.reduce((n, t) => n + t.questions.length, 0);
+  const stickyById = new Map(partyStickies.map((sticky) => [sticky.id, sticky]));
+  const notesFor = (ids: string[]) =>
+    ids.flatMap((id) => {
+      const note = stickyById.get(id);
+      return note ? [note] : [];
+    });
+  const surveyIds = surveyResearch.questions.map((q) => q.id);
+  const surveyRange = `${surveyIds[0]}–${surveyIds[surveyIds.length - 1]}`;
+  const surveyQuestions = [
+    ...new Set(
+      surveyResearch.questions.flatMap((q) => q.theme.match(/RQ\d+/g) ?? []),
+    ),
+  ];
 
   return (
     <section className="section section--forest" id="research">
       <div className="section__inner">
         <Reveal>
           <p className="eyebrow eyebrow--light">Research</p>
-          <h2>Empathize · mixed methods on rugged abandonment</h2>
+          <h2>Five people, one call, one board</h2>
           <p className="lead lead--light">{researchMeta.goal}</p>
           <p className="research-copy">{researchMeta.framing}</p>
         </Reveal>
 
-        <details className="research-background">
-          <summary>
-            <span className="research-background__label">
-              Research background
-            </span>
-            <span className="research-background__hint">
-              Decision, sample, then the instruments
-            </span>
-          </summary>
+        <Reveal className="research-block">
+          <p className="research-kicker">Interview party</p>
+          <h3>One call, seventy-five minutes</h3>
+          <p className="research-copy">
+            {interviewParty.format}. {interviewParty.focus}.
+          </p>
+        </Reveal>
 
-          <Reveal className="research-block">
-            <p className="research-kicker">Not fielded yet</p>
-            <h3>What the interviews have to decide</h3>
-            <dl className="research-meta">
-              <div>
-                <dt>Decision</dt>
-                <dd>{researchMeta.decision}</dd>
-              </div>
-              <div>
-                <dt>Sample</dt>
-                <dd>{researchMeta.sample}</dd>
-              </div>
-              <div>
-                <dt>Already believed</dt>
-                <dd>
-                  <ul className="research-list">
-                    {researchMeta.believed.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-              <div>
-                <dt>Must learn</dt>
-                <dd>
-                  <ul className="research-list">
-                    {researchMeta.mustLearn.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            </dl>
-          </Reveal>
+        <ul className="party-roster">
+          {interviewParty.seats.map((seat) => (
+            <li key={seat.id}>
+              <span>{seat.id}</span>
+              {seat.role}
+            </li>
+          ))}
+          <li>
+            <span>Host</span>
+            Facilitator
+          </li>
+        </ul>
 
-          <Reveal className="research-block">
-            <p className="research-kicker">Instrument 01 · Interview guide</p>
-            <h3>{questionCount} questions · warm-ups, topics, and probes</h3>
-            <p className="research-copy">
-              {interviewGuide.format}. Focus: {interviewGuide.focus}.
-            </p>
-          </Reveal>
+        <ol className="party-log">
+          {interviewParty.agenda.map((step) => {
+            const frame = interviewParty.frames.find(
+              (item) => item.step === step.step,
+            );
+            return (
+              <li key={step.step}>
+                <div className="party-log__note">
+                  <p className="party-log__time">
+                    {step.step} · {step.time}
+                  </p>
+                  <h4>{step.title}</h4>
+                  <p>{step.body}</p>
+                </div>
+                {frame ? (
+                  <figure className="party-frame">
+                    <img
+                      className="party-frame__art"
+                      src={frame.image}
+                      alt=""
+                      width={960}
+                      height={540}
+                      loading="lazy"
+                    />
+                    <figcaption>{frame.caption}</figcaption>
+                  </figure>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
 
-          <div className="interview-warmups">
-            <Reveal>
-              <h4 className="research-subhead">Warm-up</h4>
+        <Reveal className="research-block research-block--gap">
+          <p className="research-kicker">After the sort</p>
+          <h3>Four groups on the board</h3>
+          <p className="research-copy">
+            The short notes from the call, written out. The room moved them
+            into these four groups.
+          </p>
+        </Reveal>
+
+        <div className="cluster-grid">
+          {affinityClusters.map((c, i) => (
+            <Reveal
+              key={c.id}
+              className="cluster-card"
+              delay={i * 40}
+              as="article"
+            >
+              <span className="probe-card__id">{c.id}</span>
+              <p className="cluster-card__method">{c.method}</p>
+              <h4>{c.title}</h4>
+              <p>{c.insight}</p>
+              <ul className="cluster-stickies">
+                {notesFor(c.stickyIds).map((note) => (
+                  <li key={note.id}>
+                    <span>{note.code}</span>
+                    {note.text}
+                  </li>
+                ))}
+              </ul>
+              <p className="cluster-card__impl">
+                <strong>Design:</strong> {c.designImplication}
+              </p>
             </Reveal>
-            {interviewGuide.warmups.map((q, i) => (
-              <Reveal
-                key={q.id}
-                className="probe-card"
-                delay={i * 40}
-                as="article"
-              >
-                <span className="probe-card__id">{q.id}</span>
-                <h5>{q.question}</h5>
-                <ul>
-                  {q.probes.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </Reveal>
+          ))}
+        </div>
+
+        <Reveal className="research-block research-block--gap">
+          <p className="research-kicker">
+            Instrument 02 · Survey and social listening
+          </p>
+          <h3>
+            {surveyIds.length} items ({surveyRange}) covering{" "}
+            {surveyQuestions[0]}–{surveyQuestions[surveyQuestions.length - 1]}
+          </h3>
+          <p className="research-copy">Designed, not fielded.</p>
+          <p className="research-copy">{surveyResearch.purpose}</p>
+        </Reveal>
+
+        <div className="party-frames">
+          {surveyResearch.photos.map((photo) => (
+            <figure key={photo.id} className="party-frame">
+              <img
+                className="party-frame__art"
+                src={photo.image}
+                alt=""
+                width={960}
+                height={600}
+                loading="lazy"
+              />
+              <figcaption>
+                <span className="party-frame__title">{photo.kicker}</span>
+                <span className="party-frame__caption">{photo.caption}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <Reveal>
+          <h4 className="research-subhead">Screening</h4>
+          <ul className="research-list">
+            {surveyResearch.screening.map((s) => (
+              <li key={s}>{s}</li>
             ))}
-          </div>
+          </ul>
+        </Reveal>
 
-          <div className="interview-topics">
-            {interviewGuide.topics.map((topic, ti) => (
-              <Reveal key={topic.topic} className="topic-block" delay={ti * 50}>
-                <div className="topic-block__head">
-                  <h4>{topic.topic}</h4>
-                  <span className="topic-block__rq">{topic.rq}</span>
-                </div>
-                <div className="topic-block__qs">
-                  {topic.questions.map((q) => (
-                    <article
-                      key={q.id}
-                      className="probe-card probe-card--nested"
-                    >
-                      <span className="probe-card__id">{q.id}</span>
-                      <h5>{q.question}</h5>
-                      <p className="probe-card__label">Follow-up probes</p>
-                      <ul>
-                        {q.probes.map((p) => (
-                          <li key={p}>{p}</li>
-                        ))}
-                      </ul>
-                    </article>
-                  ))}
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal className="research-close">
-            <p className="probe-card__label">Close</p>
-            <p className="research-copy">{interviewGuide.close}</p>
-          </Reveal>
-
-          <Reveal className="research-block research-block--gap">
-            <p className="research-kicker">
-              Instrument 02 · Survey & social listening
-            </p>
-            <h3>Same goals, sized at scale</h3>
-            <p className="research-copy">{surveyResearch.purpose}</p>
-          </Reveal>
-
-          <Reveal>
-            <h4 className="research-subhead">Screening</h4>
-            <ul className="research-list">
-              {surveyResearch.screening.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </Reveal>
-
-          <div className="survey-grid">
-            {surveyResearch.questions.map((q, i) => (
-              <Reveal
-                key={q.id}
-                className="survey-card"
-                delay={i * 35}
-                as="article"
-              >
-                <div className="survey-card__meta">
-                  <span className="probe-card__id">{q.id}</span>
-                  <span className="survey-card__theme">{q.theme}</span>
-                </div>
-                <h5>{q.prompt}</h5>
-                <p>
-                  <span className="survey-card__metric">Metric</span> {q.metric}
-                </p>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal className="social-panel" as="article">
-            <h4>{surveyResearch.socialListening.title}</h4>
-            <p className="research-copy">
-              {surveyResearch.socialListening.expectedYield}
-            </p>
-            <div className="social-panel__cols">
-              <div>
-                <p className="probe-card__label">Sources</p>
-                <ul className="research-list">
-                  {surveyResearch.socialListening.sources.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="probe-card__label">Coding focus</p>
-                <ul className="research-list">
-                  {surveyResearch.socialListening.codingFocus.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal className="research-block research-block--gap">
-            <p className="research-kicker">Synthesis · UCD clustering</p>
-            <h3>Assumption clusters to test</h3>
-            <p className="research-copy">
-              These six clusters are assumptions grouped by theme. They are not
-              a map of real interview notes. They are here to be tested.
-            </p>
-          </Reveal>
-
-          <div className="cluster-grid">
-            {affinityClusters.map((c, i) => (
-              <Reveal
-                key={c.id}
-                className="cluster-card"
-                delay={i * 40}
-                as="article"
-              >
-                <span className="probe-card__id">{c.id}</span>
-                <p className="cluster-card__method">{c.method}</p>
-                <h4>{c.title}</h4>
-                <p>{c.insight}</p>
-                <p className="cluster-card__evidence">{c.evidence}</p>
-                <p className="cluster-card__impl">
-                  <strong>Design:</strong> {c.designImplication}
-                </p>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal className="research-block research-block--gap">
-            <p className="research-kicker">Assumptions F1–F6</p>
-            <h3>Written before any hiker interviews</h3>
-          </Reveal>
-
-          <div className="findings">
-            {findings.map((f, i) => (
-              <Reveal
-                key={f.id}
-                className="finding"
-                delay={i * 50}
-                as="article"
-              >
-                <span className="finding__id">{f.id}</span>
-                <h3>{f.title}</h3>
-                <p>{f.body}</p>
-              </Reveal>
-            ))}
-          </div>
-        </details>
+        <Reveal>
+          <h4 className="research-subhead">Social listening</h4>
+          <p className="research-copy">
+            {surveyResearch.socialListening.expectedYield}
+          </p>
+        </Reveal>
 
         {/* Personas */}
         <Reveal className="research-block research-block--gap">

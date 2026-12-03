@@ -15,19 +15,43 @@ import { YouScentSaaSPage } from './pages/YouScentSaaSPage';
 import { Tech4UPage } from './pages/Tech4UPage';
 import { HikingModePage } from './pages/HikingModePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { elementIdFromHash } from './lib/scrollTarget';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      const element = document.querySelector(hash);
+    const id = elementIdFromHash(hash);
+    if (!id) {
+      window.scrollTo(0, 0);
+      return;
+    }
+
+    let cancelled = false;
+    let attempts = 0;
+    let timer = 0;
+
+    const tryScroll = () => {
+      if (cancelled) return;
+      const element = document.getElementById(id);
       if (element) {
         element.scrollIntoView({ behavior: 'smooth' });
         return;
       }
-    }
-    window.scrollTo(0, 0);
+      // Target may mount after route paint (lazy sections / case-study shells).
+      if (attempts < 12) {
+        attempts += 1;
+        timer = window.setTimeout(tryScroll, 50);
+        return;
+      }
+      window.scrollTo(0, 0);
+    };
+
+    tryScroll();
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, [pathname, hash]);
 
   return null;

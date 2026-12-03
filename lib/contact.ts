@@ -73,6 +73,7 @@ export function parseContactBody(body: unknown): ContactParseResult {
   return { ok: true, fields: { name, email, message, scopeList } };
 }
 
+// Best-effort only: Map state is per process. On Vercel each cold start resets it.
 const contactHits = new Map<string, number[]>();
 
 export function isRateLimited(ip: string): boolean {
@@ -162,4 +163,27 @@ export function buildContactEmailHtml(fields: ContactFields, submittedAt: string
 export function corsOrigin(origin: string | undefined): string | null {
   if (!origin) return null;
   return ALLOWED_ORIGINS.has(origin) ? origin : null;
+}
+
+function headerValue(value: string | string[] | undefined): string {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return typeof raw === 'string' ? raw.trim() : '';
+}
+
+// Vercel sets x-real-ip and x-vercel-forwarded-for and overwrites client copies.
+// The first X-Forwarded-For hop is whatever the sender wrote, so it is not a rate-limit key.
+export function trustedClientIp(
+  headers: Record<string, string | string[] | undefined>,
+  socketAddress?: string | null,
+): string {
+  const realIp = headerValue(headers['x-real-ip']);
+  if (realIp) return realIp;
+
+  const vercelForwarded = headerValue(headers['x-vercel-forwarded-for']);
+  if (vercelForwarded) {
+    const client = vercelForwarded.split(',')[0]?.trim();
+    if (client) return client;
+  }
+
+  return socketAddress?.trim() || 'unknown';
 }

@@ -1,6 +1,6 @@
 # Interview guide: Google Maps Hiking Mode
 
-Status: Synthesized case study instrument (not conducted with real participants)
+Status: Synthesized case study instrument (not conducted with real participants). The case study page shows one designed online group session, the interview party, instead of running this script. This file stays the question bank. See [interview-party.md](interview-party.md).
 
 ## Format
 45–60 minutes remote or in-person; semi-structured; record with consent; anonymise.

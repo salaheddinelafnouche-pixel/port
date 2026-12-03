@@ -238,7 +238,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
         if (response.ok && data.success) {
           markSent();
           delivered = true;
-        } else if (response.status === 400 || response.status === 429) {
+        } else {
+          // Any HTTP response from /api/contact means the API handled the request.
+          // Do not fall through to FormSubmit on 4xx/5xx (would bypass rate limits).
           setStatusType('error');
           setStatusText(data.error || 'Please check the form and try again.');
           delivered = true;

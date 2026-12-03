@@ -6,14 +6,11 @@ import {
   isRateLimited,
   oneLine,
   parseContactBody,
+  trustedClientIp,
 } from '../lib/contact.ts';
 
 function clientIp(req: Request): string {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.length > 0) {
-    return forwarded.split(',')[0].trim();
-  }
-  return req.socket?.remoteAddress || 'unknown';
+  return trustedClientIp(req.headers, req.socket?.remoteAddress);
 }
 
 function applyCors(req: Request, res: Response) {
@@ -35,6 +32,11 @@ export default async function handler(req: Request, res: Response) {
 
   if (req.method !== 'POST') {
     return res.status(405).json({ success: false, error: 'Method not allowed' });
+  }
+
+  const contentLength = Number(req.headers['content-length'] || 0);
+  if (contentLength > 20_480) {
+    return res.status(413).json({ success: false, error: 'Request body is too large.' });
   }
 
   if (isRateLimited(clientIp(req))) {
@@ -74,8 +76,8 @@ export default async function handler(req: Request, res: Response) {
       success: true,
       message: "Thanks! I'll be in touch within 24 hours.",
     });
-  } catch {
-    console.error('Vercel API contact error');
+  } catch (err) {
+    console.error('Vercel API contact error', err);
     return res.status(502).json({
       success: false,
       error: 'The message could not be sent right now.',
