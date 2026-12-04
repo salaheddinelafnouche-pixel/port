@@ -9,6 +9,8 @@ export default defineConfig({
   plugins: [react()],
   base: '/hiking-mode/prototype/',
   build: {
+    // esbuild/oxc 0.28+ cannot downlevel destructuring; keep transpile on es2022.
+    target: 'es2022',
     outDir: path.resolve(__dirname, '../../../public/hiking-mode/prototype'),
     emptyOutDir: true,
   },
