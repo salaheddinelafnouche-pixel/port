@@ -15,6 +15,14 @@ export const ContactPage: React.FC = () => {
             <a href="mailto:portfolio@salaheddinelafnouche.com">portfolio@salaheddinelafnouche.com</a>
             {' · '}
             <a href="tel:+212629335434">+212 629 335 434</a>
+            {' · '}
+            <a
+              href="https://www.linkedin.com/in/salah-eddine-lafnouche-66881525b"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
           </p>
         </div>
       </section>

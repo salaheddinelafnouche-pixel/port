@@ -52,16 +52,20 @@ export const ResumePage: React.FC = () => {
         <header className="resume-header">
           <h1 className="resume-name" style={{ marginBottom: '4px' }}>Salaheddine Lafnouche</h1>
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: 600, color: 'var(--accent)', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '8px' }}>
-            UX Designer
+            Product Designer
           </p>
           <div className="resume-contact">
             <a href="https://salaheddinelafnouche.com/" target="_blank" rel="noopener noreferrer">
               salaheddinelafnouche.com
             </a>
             <span className="sep">&bull;</span>
-            <a href="mailto:salaheddinelafnouche@gmail.com">salaheddinelafnouche@gmail.com</a>
+            <a href="mailto:portfolio@salaheddinelafnouche.com">portfolio@salaheddinelafnouche.com</a>
             <span className="sep">&bull;</span>
-            <a href="tel:+212629335434">+212 629335434</a>
+            <a href="tel:+212629335434">+212 629 335 434</a>
+            <span className="sep">&bull;</span>
+            <a href="https://www.linkedin.com/in/salah-eddine-lafnouche-66881525b" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
             <span className="sep">&bull;</span>
             <span>Khemisset, Morocco</span>
           </div>
@@ -70,7 +74,7 @@ export const ResumePage: React.FC = () => {
         {/* Summary */}
         <section style={{ marginBottom: '14px' }}>
           <p style={{ fontSize: '12.5px', lineHeight: 1.5, fontStyle: 'italic', color: 'var(--ink-soft)' }}>
-            <strong>UX Designer</strong> who runs end-to-end design from <strong>discovery</strong> and <strong>user research</strong> through <strong>user journeys</strong>, <strong>wireframes</strong>, and <strong>Figma prototypes</strong> to <strong>usability testing</strong>. Google UX Design certified. Builds <strong>visual design</strong> and <strong>design systems</strong> designed to <strong>WCAG 2.1 AA</strong>, with a coding background that supports clickable React prototypes.
+            <strong>Product Designer</strong> who takes 0-to-1 products from <strong>discovery</strong> and <strong>user research</strong> through <strong>user journeys</strong>, <strong>wireframes</strong>, and accessible <strong>Figma prototypes</strong> — plus clickable React builds when validation needs to be real. Google UX Design certified. Builds <strong>visual design</strong> and <strong>design systems</strong> designed to <strong>WCAG 2.1 AA</strong>.
           </p>
         </section>
 
