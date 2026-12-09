@@ -62,10 +62,15 @@
 </head>
 <body>
 <!-- Back to Case Study Button -->
-<a href="tech4u-cs.html" style="position: absolute; top: 24px; left: 24px; background: #191919; color: #ffffff; padding: 12px 24px; border-radius: 99px; text-decoration: none; font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+<a id="case-study-back" href="tech4u-cs.html" style="position: absolute; top: 24px; left: 24px; background: #191919; color: #ffffff; padding: 12px 24px; border-radius: 99px; text-decoration: none; font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
   Back to Case Study
 </a>
+<script>
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.getElementById('case-study-back').style.display = 'none';
+  }
+</script>
 <div id="root"></div>
 <script type="text/babel">
 const { useState, useEffect, useRef, useCallback } = React;
@@ -292,6 +297,7 @@ function HomeScreen({ go, user, selectedCat, setSelectedCat }) {
   const featured = COURSES[0]; // React
   const capacityCourse = COURSES[1]; // ML
   const courses = selectedCat === 'ALL' ? COURSES.slice(2) : COURSES.filter(c => c.category === selectedCat);
+  const soft = !!user?.softMode;
 
   return (
     <div style={{ height:'100%', overflowY:'auto' }}>
@@ -317,7 +323,9 @@ function HomeScreen({ go, user, selectedCat, setSelectedCat }) {
         </div>
         <div style={{ flex:1 }}>
           <h3 style={{ fontSize:18, fontWeight:900, color:T.text, textTransform:'uppercase', lineHeight:1.1, marginBottom:6 }}>CONTINUE<br/>REACT DEV</h3>
-          <p style={{ fontSize:12, color:T.muted, fontWeight:500 }}>Module ends in <span style={{ color:T.yellow }}>2:59:12</span> hours.</p>
+          <p style={{ fontSize:12, color: soft ? T.text : T.muted, fontWeight: soft ? 700 : 500 }}>
+            {soft ? 'Low-pressure day. No deadline on this screen.' : <>Module ends in <span style={{ color:T.yellow }}>2:59:12</span> hours.</>}
+          </p>
         </div>
         <div style={{ width:36, height:36, borderRadius:'50%', background:T.text, color:T.textDark, display:'flex', alignItems:'center', justifyContent:'center' }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -325,32 +333,35 @@ function HomeScreen({ go, user, selectedCat, setSelectedCat }) {
       </div>
 
       {/* Massive Colored Card (Mimicking VENUE CAPACITY) */}
-      <div style={{ margin:'0 24px 24px', borderRadius:32, background:T.purple, padding:'24px', cursor:'pointer', position:'relative', minHeight:280, display:'flex', flexDirection:'column' }} onClick={() => go('course', capacityCourse)}>
+      <div style={{ margin:'0 24px 24px', borderRadius:32, background:T.purple, padding:'24px', cursor:'pointer', position:'relative', minHeight: soft ? 0 : 280, display:'flex', flexDirection:'column' }} onClick={() => go('course', capacityCourse)}>
         <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start' }}>
           <h2 style={{ fontSize:28, fontWeight:900, color:T.text, textTransform:'uppercase', lineHeight:1 }}>{capacityCourse.title.split(' ')[0]}<br/>{capacityCourse.title.split(' ').slice(1).join(' ')}</h2>
           <div style={{ background:'rgba(0,0,0,0.1)', padding:'8px 16px', borderRadius:99, fontSize:12, fontWeight:800, color:T.text }}>
             IN PROGRESS
           </div>
         </div>
-        
-        <div style={{ flex:1 }} />
-        
-        {/* Mock Chart Area */}
-        <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', height:100, marginBottom:24, opacity:0.8 }}>
-           <div style={{ width:'12%', background:T.text, height:'40%', borderRadius:'4px 4px 0 0' }} />
-           <div style={{ width:'12%', background:T.text, height:'70%', borderRadius:'4px 4px 0 0' }} />
-           <div style={{ width:'12%', background:T.text, height:'100%', borderRadius:'4px 4px 0 0' }} />
-           <div style={{ width:'12%', background:T.text, height:'60%', borderRadius:'4px 4px 0 0' }} />
-           <div style={{ width:'12%', background:T.text, height:'30%', borderRadius:'4px 4px 0 0' }} />
-           <div style={{ width:'12%', background:T.text, height:'85%', borderRadius:'4px 4px 0 0' }} />
-           <div style={{ width:'12%', background:T.text, height:'50%', borderRadius:'4px 4px 0 0' }} />
-        </div>
-        
-        <div style={{ background:T.card, borderRadius:99, padding:'8px', display:'flex', justifyContent:'space-around' }}>
-          <div style={{ display:'flex', alignItems:'center', gap:6 }}><div style={{ width:12, height:12, borderRadius:'50%', background:T.coral }} /> <span style={{ fontSize:11, fontWeight:700, color:T.text }}>ML</span></div>
-          <div style={{ display:'flex', alignItems:'center', gap:6 }}><div style={{ width:12, height:12, borderRadius:'50%', background:T.yellow }} /> <span style={{ fontSize:11, fontWeight:700, color:T.text }}>AI</span></div>
-          <div style={{ display:'flex', alignItems:'center', gap:6 }}><div style={{ width:12, height:12, borderRadius:'50%', background:T.green }} /> <span style={{ fontSize:11, fontWeight:700, color:T.text }}>Data</span></div>
-        </div>
+
+        {soft ? (
+          <p style={{ fontSize:14, fontWeight:700, color:T.text, marginTop:24 }}>Progress chart hidden on a low-pressure day.</p>
+        ) : (
+          <>
+            <div style={{ flex:1 }} />
+            <div style={{ display:'flex', alignItems:'flex-end', justifyContent:'space-between', height:100, marginTop:24, marginBottom:24, opacity:0.8 }}>
+              <div style={{ width:'12%', background:T.text, height:'40%', borderRadius:'4px 4px 0 0' }} />
+              <div style={{ width:'12%', background:T.text, height:'70%', borderRadius:'4px 4px 0 0' }} />
+              <div style={{ width:'12%', background:T.text, height:'100%', borderRadius:'4px 4px 0 0' }} />
+              <div style={{ width:'12%', background:T.text, height:'60%', borderRadius:'4px 4px 0 0' }} />
+              <div style={{ width:'12%', background:T.text, height:'30%', borderRadius:'4px 4px 0 0' }} />
+              <div style={{ width:'12%', background:T.text, height:'85%', borderRadius:'4px 4px 0 0' }} />
+              <div style={{ width:'12%', background:T.text, height:'50%', borderRadius:'4px 4px 0 0' }} />
+            </div>
+            <div style={{ background:T.card, borderRadius:99, padding:'8px', display:'flex', justifyContent:'space-around' }}>
+              <div style={{ display:'flex', alignItems:'center', gap:6 }}><div style={{ width:12, height:12, borderRadius:'50%', background:T.coral }} /> <span style={{ fontSize:11, fontWeight:700, color:T.text }}>ML</span></div>
+              <div style={{ display:'flex', alignItems:'center', gap:6 }}><div style={{ width:12, height:12, borderRadius:'50%', background:T.yellow }} /> <span style={{ fontSize:11, fontWeight:700, color:T.text }}>AI</span></div>
+              <div style={{ display:'flex', alignItems:'center', gap:6 }}><div style={{ width:12, height:12, borderRadius:'50%', background:T.green }} /> <span style={{ fontSize:11, fontWeight:700, color:T.text }}>Data</span></div>
+            </div>
+          </>
+        )}
       </div>
 
       {/* Categories */}
@@ -706,6 +717,13 @@ function App() {
     if (user.highContrast) document.documentElement.style.filter = 'contrast(1.2)';
     else document.documentElement.style.filter = 'none';
   }, [user.highContrast]);
+
+  useEffect(() => {
+    const rootEl = document.getElementById('root');
+    if (!rootEl) return;
+    const scale = user.textSize === 3 ? 1.16 : user.textSize === 2 ? 1.08 : 1;
+    rootEl.style.zoom = scale === 1 ? '' : String(scale);
+  }, [user.textSize]);
 
   useEffect(() => {
     if (params.get('screenshotMode') === 'true') {

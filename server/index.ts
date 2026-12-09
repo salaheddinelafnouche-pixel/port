@@ -140,7 +140,7 @@ const mcpProjects = [
     title: 'Tech4U',
     role: 'Founder & UX Designer',
     summary:
-      'A Soft Program for learners on irregular schedules, with a design system designed to WCAG 2.1 AA.',
+      'Soft Program lets a learner set up to 9 low-pressure days a month. On those days the home screen hides the countdown and the progress chart.',
     url: `${MCP_SITE}/tech4u`,
   },
 ];

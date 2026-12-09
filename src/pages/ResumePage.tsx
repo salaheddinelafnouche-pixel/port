@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { CONTACT, IDENTITY, SITE_URL } from '../data/contact';
 import { useTheme } from '../hooks/useTheme';
 
 export const ResumePage: React.FC = () => {
@@ -50,31 +51,31 @@ export const ResumePage: React.FC = () => {
 
       <div className="sheet">
         <header className="resume-header">
-          <h1 className="resume-name" style={{ marginBottom: '4px' }}>Salaheddine Lafnouche</h1>
+          <h1 className="resume-name" style={{ marginBottom: '4px' }}>{IDENTITY.name}</h1>
           <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', fontWeight: 600, color: 'var(--accent)', letterSpacing: '2px', textTransform: 'uppercase', marginBottom: '8px' }}>
-            Product Designer
+            {IDENTITY.title}
           </p>
           <div className="resume-contact">
-            <a href="https://salaheddinelafnouche.com/" target="_blank" rel="noopener noreferrer">
+            <a href={`${SITE_URL}/`} target="_blank" rel="noopener noreferrer">
               salaheddinelafnouche.com
             </a>
             <span className="sep">&bull;</span>
-            <a href="mailto:portfolio@salaheddinelafnouche.com">portfolio@salaheddinelafnouche.com</a>
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
             <span className="sep">&bull;</span>
-            <a href="tel:+212629335434">+212 629 335 434</a>
+            <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>
             <span className="sep">&bull;</span>
-            <a href="https://www.linkedin.com/in/salah-eddine-lafnouche-66881525b" target="_blank" rel="noopener noreferrer">
-              LinkedIn
+            <a href={CONTACT.linkedInUrl} target="_blank" rel="noopener noreferrer">
+              {CONTACT.linkedInLabel}
             </a>
             <span className="sep">&bull;</span>
-            <span>Khemisset, Morocco</span>
+            <span>{IDENTITY.location}</span>
           </div>
         </header>
 
         {/* Summary */}
         <section style={{ marginBottom: '14px' }}>
           <p style={{ fontSize: '12.5px', lineHeight: 1.5, fontStyle: 'italic', color: 'var(--ink-soft)' }}>
-            <strong>Product Designer</strong> who takes 0-to-1 products from <strong>discovery</strong> and <strong>user research</strong> through <strong>user journeys</strong>, <strong>wireframes</strong>, and accessible <strong>Figma prototypes</strong> — plus clickable React builds when validation needs to be real. Google UX Design certified. Builds <strong>visual design</strong> and <strong>design systems</strong> designed to <strong>WCAG 2.1 AA</strong>.
+            <strong>{IDENTITY.title}</strong> who takes 0-to-1 products from <strong>discovery</strong> and <strong>user research</strong> through <strong>user journeys</strong>, <strong>wireframes</strong>, and accessible <strong>Figma prototypes</strong> — plus clickable React builds when validation needs to be real. Google UX Design certified. Builds <strong>visual design</strong> and <strong>design systems</strong> designed to <strong>WCAG 2.1 AA</strong>.
           </p>
         </section>
 
@@ -130,9 +131,9 @@ export const ResumePage: React.FC = () => {
               </div>
               <p className="entry-desc">Adaptive EdTech Platform</p>
               <ul className="entry-bullets">
-                <li>Ran <strong>user research</strong> on why learners with irregular schedules drop out of fixed-pace online courses. In that research, <strong>89% had dropped out</strong> and <strong>73% had irregular schedules</strong>.</li>
-                <li>Produced prototypes for a <strong>&quot;Soft Program&quot; feature</strong> that dynamically scales UI density and lesson pacing according to daily cognitive bandwidth.</li>
-                <li>Built a high-contrast <strong>design system</strong> for consistent <strong>visual design</strong>, designed to <strong>WCAG 2.1 AA</strong>.</li>
+                <li>Ran <strong>user research</strong> with learners who had left fixed-pace online courses and whose schedules were irregular.</li>
+                <li>Prototyped <strong>Soft Program</strong>: a learner can set up to <strong>9 low-pressure days</strong> a month. On those days the home screen hides the countdown and the progress chart.</li>
+                <li>Moved navigation to a <strong>bottom tab bar</strong> and set body text to white on near-black, with dark text on the yellow, green, and coral cards.</li>
               </ul>
             </div>
           </div>

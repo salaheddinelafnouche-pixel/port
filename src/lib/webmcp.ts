@@ -1,15 +1,17 @@
-const SITE = 'https://salaheddinelafnouche.com';
+import { CONTACT as CONTACT_DATA, IDENTITY, SITE_URL } from '../data/contact';
+
+const SITE = SITE_URL;
 
 const PROFILE = {
-  name: 'Salaheddine Lafnouche',
-  role: 'Product Designer',
-  location: 'Khemisset, Morocco',
+  name: IDENTITY.name,
+  role: IDENTITY.title,
+  location: IDENTITY.location,
   url: SITE,
   sameAs: [
-    'https://www.linkedin.com/in/salah-eddine-lafnouche-66881525b',
-    'https://www.behance.net/salah-elafnouc',
-    'https://dribbble.com/salah-elafnouc',
-    'https://www.credly.com/badges/aee2e68f-151f-4859-891a-6eafb2865cf8/public_url',
+    CONTACT_DATA.linkedInUrl,
+    CONTACT_DATA.behanceUrl,
+    CONTACT_DATA.dribbbleUrl,
+    CONTACT_DATA.credlyUrl,
   ],
 };
 
@@ -43,14 +45,15 @@ const PROJECTS = [
     title: 'Tech4U',
     role: 'Founder & UX Designer',
     summary:
-      'A Soft Program for learners on irregular schedules, with a design system designed to WCAG 2.1 AA.',
+      'Soft Program lets a learner set up to 9 low-pressure days a month. On those days the home screen hides the countdown and the progress chart.',
     url: `${SITE}/tech4u`,
   },
 ];
 
 const CONTACT = {
-  email: 'portfolio@salaheddinelafnouche.com',
-  telephone: '+212629335434',
+  email: CONTACT_DATA.email,
+  telephone: CONTACT_DATA.phoneTel,
+  linkedIn: CONTACT_DATA.linkedInUrl,
   contactUrl: `${SITE}/contact`,
 };
 
@@ -94,7 +97,7 @@ export function registerWebMcpTools(): void {
     },
     {
       name: 'get_contact',
-      description: 'Returns email, phone, and contact page URL.',
+      description: 'Returns email, phone, LinkedIn, and contact page URL.',
       inputSchema: { type: 'object', properties: {}, additionalProperties: false },
       execute: () => textResult(CONTACT),
     },

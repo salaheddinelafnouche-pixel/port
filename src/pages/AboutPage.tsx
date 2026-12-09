@@ -240,7 +240,7 @@ export const AboutPage: React.FC = () => {
       example: {
         src: '/assets/tech4u-thumb.png',
         alt: 'Tech4U adaptive learning platform',
-        caption: 'WCAG 2.1 AA system tokens handed off for production.',
+        caption: 'Soft Program prototype: the home countdown and progress chart hide on a low-pressure day.',
         projectLabel: 'Tech4U',
         projectLink: '/tech4u',
         fit: 'cover' as const,

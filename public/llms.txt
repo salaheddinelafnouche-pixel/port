@@ -16,7 +16,7 @@
 - [Google Maps Hiking Mode](https://salaheddinelafnouche.com/hiking-mode): UX Designer. Unsolicited concept, not affiliated with Google. A Hiking travel mode for multi-day trips: trail-first map, corridor, day plan, offline pack, and bailout points, built as a clickable React prototype.
 - [YouScent SaaS](https://salaheddinelafnouche.com/youscent-saas): Product Designer. A four-step compose flow turns a memory into a formula, and a perfumer can claim the brief.
 - [YouScent](https://salaheddinelafnouche.com/youscent): Product Designer. Emotion-led fragrance discovery, researched and tested with 12 participants.
-- [Tech4U](https://salaheddinelafnouche.com/tech4u): Founder & UX Designer. A Soft Program for learners on irregular schedules, with a design system designed to WCAG 2.1 AA.
+- [Tech4U](https://salaheddinelafnouche.com/tech4u): Founder & UX Designer. Soft Program lets a learner set up to 9 low-pressure days a month. On those days the home screen hides the countdown and the progress chart.
 
 ## Contact
 

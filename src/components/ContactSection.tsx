@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { CONTACT } from '../data/contact';
 
 interface ScopeOption {
   id: string;
@@ -106,7 +107,7 @@ const SCOPE_OPTIONS: ScopeOption[] = [
   },
 ];
 
-const CONTACT_EMAIL = 'portfolio@salaheddinelafnouche.com';
+const CONTACT_EMAIL = CONTACT.email;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const SCOPE_ASSESSMENTS = [
@@ -479,6 +480,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             <button className="email-copy" onClick={handleCopyEmail} aria-live="polite">
               {emailCopied ? 'Copied' : CONTACT_EMAIL}
             </button>
+            {' · '}
+            <a href={CONTACT.linkedInUrl} target="_blank" rel="noopener noreferrer">
+              {CONTACT.linkedInLabel}
+            </a>
           </p>
         </div>
       </div>

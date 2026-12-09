@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { CONTACT, IDENTITY } from '../data/contact';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -15,14 +16,14 @@ export const Footer: React.FC = () => {
         <div className="footer-grid">
           <div className="footer-brand">
             <p className="footer-logo" style={{ fontSize: '1.5rem', letterSpacing: 'normal', marginBottom: 0 }}>
-              Salaheddine Lafnouche
+              {IDENTITY.name}
             </p>
             <p className="footer-bio" style={{ fontStyle: 'italic' }}>
-              Product Designer &amp; former military educator building inclusive, resilient systems.
+              {IDENTITY.title} &amp; former military educator building inclusive, resilient systems.
             </p>
             <div className="footer-status">
               <span className="status-dot"></span>
-              <span>Khemisset, Morocco &middot; open to roles</span>
+              <span>{IDENTITY.location} &middot; open to roles</span>
             </div>
           </div>
 
@@ -33,6 +34,7 @@ export const Footer: React.FC = () => {
               <li><Link to="/projects">Projects</Link></li>
               <li><Link to="/about">About</Link></li>
               <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/resume">Resume</Link></li>
               <li><Link to="/terms">Terms</Link></li>
             </ul>
           </div>
@@ -41,17 +43,17 @@ export const Footer: React.FC = () => {
             <p className="footer-nav-title">Social</p>
             <ul className="footer-nav-list" role="list">
               <li>
-                <a href="https://www.linkedin.com/in/salah-eddine-lafnouche-66881525b" target="_blank" rel="noopener noreferrer">
-                  LinkedIn
+                <a href={CONTACT.linkedInUrl} target="_blank" rel="noopener noreferrer">
+                  {CONTACT.linkedInLabel}
                 </a>
               </li>
               <li>
-                <a href="https://www.behance.net/salah-elafnouc" target="_blank" rel="noopener noreferrer">
+                <a href={CONTACT.behanceUrl} target="_blank" rel="noopener noreferrer">
                   Behance
                 </a>
               </li>
               <li>
-                <a href="https://dribbble.com/salah-elafnouc" target="_blank" rel="noopener noreferrer">
+                <a href={CONTACT.dribbbleUrl} target="_blank" rel="noopener noreferrer">
                   Dribbble
                 </a>
               </li>
@@ -61,11 +63,11 @@ export const Footer: React.FC = () => {
 
         <div className="footer-bottom">
           <p className="footer-copy">
-            &copy; 2026 Salaheddine Lafnouche. All rights reserved.
+            &copy; 2026 {IDENTITY.name}. All rights reserved.
             {' · '}
-            <a href="mailto:portfolio@salaheddinelafnouche.com">Email</a>
+            <a href={`mailto:${CONTACT.email}`}>Email</a>
             {' · '}
-            <a href="tel:+212629335434">Phone</a>
+            <a href={`tel:${CONTACT.phoneTel}`}>Phone</a>
             {' · '}
             <Link to="/terms">Terms</Link>
           </p>

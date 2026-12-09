@@ -4,6 +4,7 @@ import { ParticleCanvas } from '../components/ParticleCanvas';
 import { ProjectCard } from '../components/ProjectCard';
 import { RevealStagger } from '../components/Reveal';
 import { ContactSection } from '../components/ContactSection';
+import { CONTACT, IDENTITY } from '../data/contact';
 import { PROJECTS } from '../data/projects';
 
 export const HomePage: React.FC = () => {
@@ -98,7 +99,7 @@ export const HomePage: React.FC = () => {
             </h1>
 
             <p className="hero-sub-editorial">
-              Designing accessible, research-led products for AI and learning, from first idea to coded prototype.
+              {IDENTITY.oneLiner}
             </p>
 
             <div className="hero-stat-card glass-stat-card" role="region" aria-label="12 people interviewed and tested on YouScent">
@@ -124,13 +125,15 @@ export const HomePage: React.FC = () => {
               <Link to="/contact" className="btn-ghost-mystical glass-btn-ghost">Get in Touch</Link>
             </div>
             <p className="hero-sub-editorial" style={{ marginTop: '1rem', fontSize: '0.95rem' }}>
-              <a href="mailto:portfolio@salaheddinelafnouche.com">portfolio@salaheddinelafnouche.com</a>
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
               {' · '}
-              <a href="tel:+212629335434">+212 629 335 434</a>
+              <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a>
+              {' · '}
+              <a href={CONTACT.linkedInUrl} target="_blank" rel="noopener noreferrer">
+                {CONTACT.linkedInLabel}
+              </a>
               {' · '}
               <Link to="/about">About</Link>
-              {' · '}
-              <Link to="/terms">Terms</Link>
             </p>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { CONTACT, IDENTITY } from '../data/contact';
 
 export const TermsPage: React.FC = () => {
   return (
@@ -15,7 +16,7 @@ export const TermsPage: React.FC = () => {
           <article style={{ marginTop: '2.5rem', lineHeight: 1.7 }}>
             <h2 className="section-title" style={{ fontSize: '1.35rem' }}>Terms of use</h2>
             <p>
-              This website showcases the professional work of Salaheddine Lafnouche. Content, case studies, and visuals are provided for informational and hiring purposes. You may not copy, redistribute, or present this work as your own without prior written permission.
+              This website showcases the professional work of {IDENTITY.name}. Content, case studies, and visuals are provided for informational and hiring purposes. You may not copy, redistribute, or present this work as your own without prior written permission.
             </p>
             <p>
               Project names, client brands, and third-party marks remain the property of their respective owners and appear here only to document professional experience.
@@ -32,7 +33,7 @@ export const TermsPage: React.FC = () => {
             <h2 className="section-title" style={{ fontSize: '1.35rem', marginTop: '2rem' }}>Contact</h2>
             <p>
               Questions about these terms:{' '}
-              <a href="mailto:portfolio@salaheddinelafnouche.com">portfolio@salaheddinelafnouche.com</a>
+              <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
               {' · '}
               <Link to="/contact">Contact page</Link>
             </p>
