@@ -164,9 +164,10 @@ export function Learnings() {
             </a>
             <a
               className="btn btn--outline"
-              href={links.prototypeLocal}
-              target="_top"
-              title="Opens the Hi-Fi prototype — use H1–H3 chips to walk Corridor, Fork, Recover"
+              href={links.prototype}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Opens the Figma prototype at 01 Home Search"
             >
               Walk H1–H3 in prototype
             </a>

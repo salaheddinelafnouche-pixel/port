@@ -34,9 +34,10 @@ export function Nav() {
         </details>
         <a
           className="nav__cta"
-          href={links.prototypeLocal}
-          target="_top"
-          title="Opens the Hi-Fi prototype — walk H1–H3 (Corridor, Fork, Recover)"
+          href={links.prototype}
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Opens the Figma prototype at 01 Home Search"
         >
           Open Prototype
         </a>

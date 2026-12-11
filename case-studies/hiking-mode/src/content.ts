@@ -1,9 +1,10 @@
 import { assetUrl } from "./assetUrl";
 
 export const links = {
-  figma: "https://www.figma.com/design/j4pcwkgYmAAmifmdROaYfQ",
-  prototypeLocal:
-    import.meta.env.VITE_PROTOTYPE_URL || "/hiking-mode/prototype/index.html",
+  figma:
+    "https://www.figma.com/design/lJbbSHQsLn4NLGppNWyQY2/Editor?node-id=1580-837&t=B4KXuoaeiMQDy6nO-11",
+  prototype:
+    "https://www.figma.com/proto/lJbbSHQsLn4NLGppNWyQY2/Editor?node-id=1580-499&t=B4KXuoaeiMQDy6nO-11&scaling=scale-down&content-scaling=fixed&page-id=854%3A1318&starting-point-node-id=1580%3A499",
   docs: "../docs/case-study/README.md",
 };
 
@@ -754,7 +755,7 @@ export const learningAssumption = {
 
 export const learningInvite = {
   title: "Open for designers and engineers",
-  body: "Critique the framing, reuse the stress-to-capability pattern, or push on the open assumption. In the web prototype, walk H1–H3 chips (Corridor → Fork → Recover) to see the must-works live.",
+  body: "Critique the framing, reuse the stress-to-capability pattern, or push on the open assumption. In the Figma prototype, start at 01 Home Search and click through. Hotspots on the map, offline pack, and safety screens open H2, H1, and H3.",
 };
 
 export const personas = {
