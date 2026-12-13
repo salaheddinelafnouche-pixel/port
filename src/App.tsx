@@ -61,12 +61,13 @@ export const App: React.FC = () => {
   const { pathname } = useLocation();
   useScrollEffects();
 
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   const isStandaloneCaseStudy =
-    pathname === '/youscent' ||
-    pathname === '/youscent-saas' ||
-    pathname === '/tech4u' ||
-    pathname === '/hiking-mode';
-  const isResume = pathname === '/resume';
+    path === '/youscent' ||
+    path === '/youscent-saas' ||
+    path === '/tech4u' ||
+    path === '/hiking-mode';
+  const isResume = path === '/resume';
 
   return (
     <>

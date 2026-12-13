@@ -19,6 +19,16 @@ const SPA_ROUTES = new Set([
   '/hiking-mode',
 ]);
 
+const CASE_STUDY_DIRS = ['/youscent/', '/youscent-saas/', '/tech4u/', '/hiking-mode/'];
+
+function isCaseStudyAsset(url: string) {
+  return CASE_STUDY_DIRS.some((prefix) => url.startsWith(prefix) && url !== prefix);
+}
+
+function spaShellPath(url: string) {
+  return url.length > 1 && url.endsWith('/') ? url.slice(0, -1) : url;
+}
+
 function sendNotFound(res: Connect.ServerResponse, root: string, dist = false) {
   const notFound = path.resolve(root, dist ? 'dist/404.html' : 'public/404.html');
   res.statusCode = 404;
@@ -59,17 +69,14 @@ function agentReadyPlugin(): Plugin {
             url.startsWith('/node_modules') ||
             url.startsWith('/assets') ||
             url.startsWith('/api') ||
-            url.startsWith('/youscent/') ||
-            url.startsWith('/youscent-saas/') ||
-            url.startsWith('/tech4u/') ||
-            url.startsWith('/hiking-mode/') ||
+            isCaseStudyAsset(url) ||
             (url.includes('.') && url !== '/index.html')
           ) {
             next();
             return;
           }
 
-          if (SPA_ROUTES.has(url) || url === '/index.html') {
+          if (SPA_ROUTES.has(spaShellPath(url)) || url === '/index.html') {
             // MPA mode: rewrite allowlisted client routes to the React shell
             if (url !== '/' && url !== '/index.html') {
               req.url = '/index.html';
@@ -107,17 +114,14 @@ function agentReadyPlugin(): Plugin {
           if (
             url.startsWith('/assets') ||
             url.startsWith('/api') ||
-            url.startsWith('/youscent/') ||
-            url.startsWith('/youscent-saas/') ||
-            url.startsWith('/tech4u/') ||
-            url.startsWith('/hiking-mode/') ||
+            isCaseStudyAsset(url) ||
             (url.includes('.') && url !== '/index.html')
           ) {
             next();
             return;
           }
 
-          if (SPA_ROUTES.has(url) || url === '/index.html') {
+          if (SPA_ROUTES.has(spaShellPath(url)) || url === '/index.html') {
             if (url !== '/' && url !== '/index.html') {
               req.url = '/index.html';
             }

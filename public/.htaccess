@@ -32,6 +32,14 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:Accept} text/markdown [NC]
   RewriteRule ^index\.html$ /index.md [L]
 
+  # These routes are also real folders (the case study files). The passthrough
+  # below would serve that folder and skip the React shell. Match the original
+  # request only, so /youscent-saas/index.html (the iframe) still loads the study.
+  # REQUEST_URI guard stops the internal rewrite from looping back onto itself.
+  RewriteCond %{REQUEST_URI} !^/index\.html$ [NC]
+  RewriteCond %{THE_REQUEST} \s/(youscent-saas|hiking-mode|tech4u|youscent)/?(\?|\s) [NC]
+  RewriteRule ^ /index.html [L]
+
   # Do not rewrite real files or directories
   RewriteCond %{REQUEST_FILENAME} -f [OR]
   RewriteCond %{REQUEST_FILENAME} -d [OR]
