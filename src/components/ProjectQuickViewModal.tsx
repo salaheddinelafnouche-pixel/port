@@ -9,13 +9,19 @@ interface ProjectQuickViewModalProps {
 
 export const ProjectQuickViewModal: React.FC<ProjectQuickViewModalProps> = ({ project, onClose }) => {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!project) return;
 
-    const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
 
     document.body.style.overflow = 'hidden';
@@ -27,7 +33,7 @@ export const ProjectQuickViewModal: React.FC<ProjectQuickViewModalProps> = ({ pr
       window.removeEventListener('keydown', handleKeyDown);
       previouslyFocused?.focus();
     };
-  }, [project, onClose]);
+  }, [project]);
 
   if (!project) return null;
 

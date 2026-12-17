@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,100..1000;1,100..1000&family=DM+Serif+Display&family=Outfit:wght@400..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,100..1000;1,100..1000&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap"
         rel="stylesheet">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -34,7 +34,8 @@
                 extend: {
                     fontFamily: {
                         sans: ['"DM Sans"', 'sans-serif'],
-                        serif: ['"Outfit"', 'sans-serif'],
+                        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+                        display: ['"Outfit"', 'sans-serif'],
                         mono: ['"JetBrains Mono"', 'monospace'],
                     },
                     colors: {
@@ -66,9 +67,9 @@
     <style>
         .section-label {
             font-family: "JetBrains Mono", monospace;
-            font-size: 10px;
+            font-size: 12px;
             text-transform: uppercase;
-            letter-spacing: 0.4em;
+            letter-spacing: 0.2em;
             color: #C64C1B;
             font-weight: 700;
             margin-bottom: 1rem;
@@ -76,17 +77,31 @@
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.02);
-            backdrop-filter: blur(24px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 32px;
+            background: rgba(255, 249, 240, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid #E8DCD4;
+            border-radius: 24px;
             overflow: hidden;
-            transition: border-color 0.5s ease, background 0.5s ease;
+            transition: border-color 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
         }
 
         .glass-card:hover {
-            background: rgba(255, 255, 255, 0.04);
-            border-color: rgba(198, 76, 27, 0.3);
+            background: rgba(255, 249, 240, 0.92);
+            border-color: rgba(198, 76, 27, 0.35);
+            box-shadow: 0 12px 32px rgba(27, 18, 15, 0.06);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .glass-card,
+            .ambient-orb,
+            .animate-pulse-slow,
+            .animate-bounce,
+            .animate-float,
+            .animate-ping {
+                animation: none !important;
+                transition: none !important;
+            }
         }
 
         .noise-overlay {
@@ -122,19 +137,56 @@
             transition: width 0.1s ease-out;
         }
 
-        /* Section Watermarks */
+        /* Section Watermarks — kept subtle so they don't steal scroll space */
         .watermark {
             position: absolute;
-            top: 0;
-            right: 0;
+            top: 0.5rem;
+            right: 0.5rem;
             font-family: 'DM Serif Display', serif;
-            font-size: 24rem;
+            font-size: clamp(6rem, 18vw, 12rem);
             line-height: 1;
-            color: white;
-            opacity: 0.015;
+            color: #1B120F;
+            opacity: 0.035;
             pointer-events: none;
             user-select: none;
-            transform: translateY(-20%);
+        }
+
+        /* Slim hero fact chips */
+        .hero-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-chip {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            padding: 0.55rem 0.9rem;
+            border: 1px solid #E8DCD4;
+            border-radius: 999px;
+            background: rgba(255, 249, 240, 0.85);
+            font-size: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .hero-chip strong {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: #C64C1B;
+            font-weight: 700;
+        }
+
+        /* When embedded in the portfolio iframe, show back link in case-study nav */
+        html.is-embedded .nav-back-projects {
+            display: inline-flex !important;
+        }
+
+        html.is-embedded #nav {
+            top: 0;
         }
 
         /* Lightbox modal */
@@ -195,16 +247,22 @@
     <!-- Navigation Header -->
     <nav id="nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-6 px-6 sm:px-12">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center gap-12">
+            <div class="flex items-center gap-8 sm:gap-12">
+                <a href="/projects" target="_top"
+                    class="nav-back-projects hidden items-center gap-2 text-[12px] font-bold uppercase tracking-[0.14em] text-text-primary hover:text-accent transition-colors"
+                    aria-label="Back to Projects">
+                    ← Projects
+                </a>
                 <a href="/" target="_top" class="block group" aria-label="Go to homepage">
                     <!-- Graceful image load failure fallback using styled text logo -->
                     <img src="logo.svg?v=6" alt="YouScent Logo"
                         class="logo-img h-8 sm:h-10 w-auto object-contain transition-all duration-500 group-hover:brightness-125"
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                     <span
-                        class="hidden font-serif text-2xl text-accent tracking-widest font-bold uppercase">YouScent</span>
+                        class="hidden font-serif text-2xl text-accent tracking-widest uppercase">YouScent</span>
                 </a>
-                <div class="hidden lg:flex gap-8 text-[10px] uppercase tracking-[0.3em] font-bold text-text-secondary">
+                <div class="hidden lg:flex gap-8 text-[12px] uppercase tracking-[0.2em] font-bold text-text-secondary">
+                    <a href="#record" class="hover:text-accent transition-colors">Record</a>
                     <a href="#empathy" class="hover:text-accent transition-colors">Empathy & Discovery</a>
                     <a href="#search" class="hover:text-accent transition-colors">Research</a>
                     <a href="#framework" class="hover:text-accent transition-colors">The Framework</a>
@@ -214,7 +272,7 @@
 
             <div class="flex items-center gap-6">
                 <a href="youscent-app.html"
-                    class="hidden sm:inline-block px-6 py-2.5 border border-border rounded-full text-[10px] uppercase tracking-widest font-bold hover:bg-secondary hover:border-accent transition-all">Launch
+                    class="hidden sm:inline-block px-6 py-2.5 border border-border rounded-full text-[12px] uppercase tracking-widest font-bold hover:bg-secondary hover:border-accent transition-all">Launch
                     Prototype</a>
 
                 <!-- Mobile Navigation Toggle -->
@@ -235,7 +293,7 @@
         class="fixed inset-y-0 right-0 w-80 bg-primary/95 backdrop-blur-2xl border-l border-border z-50 transform translate-x-full transition-transform duration-500 ease-out flex flex-col p-10 lg:hidden"
         aria-hidden="true">
         <div class="flex justify-between items-center mb-12">
-            <span class="font-serif text-lg text-accent tracking-widest font-bold">NAVIGATION</span>
+            <span class="font-serif text-lg text-accent tracking-widest">NAVIGATION</span>
             <button id="mobile-menu-close"
                 class="p-2 text-text-primary hover:text-accent focus:outline-none focus:ring-2 focus:ring-accent rounded"
                 aria-label="Close Navigation Menu">
@@ -246,6 +304,7 @@
             </button>
         </div>
         <div class="flex flex-col gap-6 text-sm uppercase tracking-widest font-bold text-text-primary">
+            <a href="#record" class="mobile-nav-link hover:text-accent py-2 border-b border-border">Record</a>
             <a href="#empathy" class="mobile-nav-link hover:text-accent py-2 border-b border-border">Empathy &
                 Discovery</a>
             <a href="#search" class="mobile-nav-link hover:text-accent py-2 border-b border-border">Research</a>
@@ -265,72 +324,44 @@
 
         <!-- Hero / Executive Snapshot -->
         <section
-            class="relative min-h-screen flex items-center pt-32 overflow-hidden px-6 sm:px-12 bg-[radial-gradient(circle_at_50%_0%,#0f172a,transparent_50%)]">
+            class="relative min-h-[90vh] flex items-center pt-28 pb-16 overflow-hidden px-6 sm:px-12 bg-[radial-gradient(ellipse_at_50%_-10%,rgba(27,18,15,0.14),transparent_55%),radial-gradient(ellipse_at_90%_20%,rgba(198,76,27,0.12),transparent_45%)]">
             <div class="max-w-7xl mx-auto w-full absolute top-24 left-6 sm:left-12 z-20">
-                <div class="font-mono text-xs text-accent-light/80">
+                <div class="font-mono text-xs text-text-secondary">
                     <a href="/" target="_top" class="hover:text-accent transition-colors no-underline">Portfolio</a> &rsaquo;
                     <a href="/projects" target="_top" class="hover:text-accent transition-colors no-underline">Projects</a> &rsaquo;
                     <span class="opacity-70">YouScent</span>
                 </div>
             </div>
 
-
-
-
-            <div class="ambient-orb w-[600px] h-[600px] bg-accent/15 top-[-100px] right-[-100px] animate-pulse-slow">
+            <div class="ambient-orb w-[520px] h-[520px] bg-accent/20 top-[-120px] right-[-80px] animate-pulse-slow">
             </div>
-            <div class="ambient-orb w-[400px] h-[400px] bg-accent/5 bottom-[10%] left-[-100px]"></div>
-            <div class="max-w-7xl mx-auto w-full relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="ambient-orb w-[360px] h-[360px] bg-[#1B120F]/10 bottom-[8%] left-[-80px]"></div>
+            <div class="max-w-7xl mx-auto w-full relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
                 <div>
                     <div class="flex items-center gap-3 mb-6">
                         <span class="w-12 h-[1px] bg-accent"></span>
-                        <span class="text-[10px] uppercase tracking-[0.5em] text-accent font-bold">Strategic Framework ·
-                            AI Personalization</span>
+                        <span class="text-[12px] uppercase tracking-[0.25em] text-accent font-bold">Prototype · Nov 2025 – Jan 2026</span>
                     </div>
                     <h1
-                        class="text-4xl sm:text-6xl mb-8 leading-[1.15] tracking-tight font-serif text-text-primary font-bold">
+                        class="text-4xl sm:text-6xl mb-6 leading-[1.12] tracking-tight font-serif text-text-primary">
                         Capturing <span class="text-accent italic">Emotion</span> in a <span
                             class="text-accent italic">Bottle</span>.
                     </h1>
-                    <p class="text-lg sm:text-xl font-serif text-text-primary/80 mb-10 max-w-xl leading-relaxed">
+                    <p class="text-lg sm:text-xl font-sans text-text-primary/80 mb-8 max-w-xl leading-relaxed">
                         YouScent is an AI-powered platform that translates personal memories into custom fragrances. A
                         UX journey bridging the gap between digital interaction and sensory reality.
-                    </p>                    <!-- Fast Facts Grid -->
-                    <div class="grid grid-cols-2 gap-4 max-w-lg mb-10 pb-6 border-b border-accent/20">
-                        <div class="p-5 glass-card">
-                            <span
-                                class="block text-[8px] uppercase tracking-[0.2em] mb-1 text-accent font-bold">Velocity</span>
-                            <span class="text-sm text-text-primary font-medium">12-Week Design Process</span>
-                        </div>
-                        <div class="p-5 glass-card">
-                            <span class="block text-[8px] uppercase tracking-[0.2em] mb-1 text-accent font-bold">Research</span>
-                            <span class="text-sm text-text-primary font-medium">12 participants</span>
-                        </div>
-                        <div class="p-5 glass-card">
-                            <span
-                                class="block text-[8px] uppercase tracking-[0.2em] mb-1 text-accent font-bold">Prototype</span>
-                            <span class="text-sm text-text-primary font-medium">Figma prototype testing</span>
-                        </div>
-                        <div class="p-5 glass-card">
-                            <span class="block text-[8px] uppercase tracking-[0.2em] mb-1 text-accent font-bold">Primary
-                                Obstacle</span>
-                            <span class="text-sm text-text-primary font-medium">Olfactory Inarticulation</span>
-                        </div>
-                        <div class="p-5 glass-card">
-                            <span class="block text-[8px] uppercase tracking-[0.2em] mb-1 text-accent font-bold">My
-                                Role</span>
-                            <span class="text-sm text-text-primary font-medium">Product Designer</span>
-                        </div>
-                        <div class="p-5 glass-card">
-                            <span class="block text-[8px] uppercase tracking-[0.2em] mb-1 text-accent font-bold">Tools
-                                Used</span>
-                            <span class="text-sm text-text-primary font-medium">Figma, Tailwind, Gemini</span>
-                        </div>
+                    </p>
+
+                    <!-- Slim fact chips — full metadata lives in Record -->
+                    <div class="hero-chips" aria-label="Project snapshot">
+                        <span class="hero-chip"><strong>Velocity</strong> ~12 weeks</span>
+                        <span class="hero-chip"><strong>Research</strong> 12 participants</span>
+                        <span class="hero-chip"><strong>Role</strong> Sole designer</span>
                     </div>
 
                     <a href="#empathy"
-                        class="inline-flex items-center gap-3 px-8 py-4 bg-accent text-[#FFF9F0] rounded-full font-bold text-xs uppercase tracking-widest hover:bg-accent/90 transition-all shadow-[0_15px_30px_rgba(200,121,65,0.15)] group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent focus:ring-offset-surface-dark">
+                        class="inline-flex items-center gap-3 px-8 py-4 bg-accent text-[#FFF9F0] rounded-full font-bold text-xs uppercase tracking-widest hover:bg-accent/90 transition-all shadow-[0_15px_30px_rgba(200,121,65,0.15)] group focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-accent focus:ring-offset-primary">
                         Begin With Empathy
                         <svg class="w-4 h-4 group-hover:translate-x-2 transition-transform" fill="none"
                             stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -367,7 +398,7 @@
                         <div
                             class="glass-card p-6 sm:p-8 bg-primary/90 backdrop-blur-xl border-border shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
                             <span class="text-4xl sm:text-5xl font-sans text-accent block mb-2 leading-none">12</span>
-                            <span class="text-[9px] uppercase tracking-[0.4em] font-bold text-text-secondary">Participants</span>
+                            <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-text-secondary">Participants</span>
                             <p class="mt-4 text-xs opacity-60 leading-relaxed font-sans italic sm:max-w-[250px]">
                                 "Finally, a system that understands intent, not just arbitrary chemistry attributes."
                             </p>
@@ -377,9 +408,9 @@
             </div>
 
             <div class="mt-12 text-center reveal">
-                <a href="#empathy"
+                <a href="#record"
                     class="inline-flex flex-col items-center gap-2 text-text-secondary hover:text-accent transition-colors group">
-                    <span class="text-[10px] uppercase tracking-[0.3em]">Next Chapter</span>
+                    <span class="text-[12px] uppercase tracking-[0.2em]">Next Chapter</span>
                     <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                             d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
@@ -388,14 +419,75 @@
             </div>
         </section>
 
+        <section id="record" class="relative py-20 px-6 sm:px-12 border-t border-border bg-secondary" aria-labelledby="record-title">
+            <div class="max-w-7xl mx-auto">
+                <span class="section-label">The record</span>
+                <h2 id="record-title" class="text-3xl sm:text-5xl mb-6 max-w-4xl font-serif text-text-primary leading-tight">
+                    Who did the work, when, and what is live.
+                </h2>
+                <p class="text-base text-text-secondary leading-relaxed max-w-3xl mb-12">
+                    This case is the consumer prototype. The live shop is a later product, in the YouScent SaaS case study.
+                </p>
+                <dl class="grid md:grid-cols-3 gap-8 mb-10">
+                    <div class="pt-4 border-t border-border">
+                        <dt class="font-mono text-[12px] uppercase tracking-[0.2em] text-accent font-bold mb-2">Who</dt>
+                        <dd class="m-0 text-text-primary leading-relaxed">Salaheddine Lafnouche. Sole product designer. No collaborators. The 12 participants informed the prototype. They did not design or build it.</dd>
+                    </div>
+                    <div class="pt-4 border-t border-border">
+                        <dt class="font-mono text-[12px] uppercase tracking-[0.2em] text-accent font-bold mb-2">When</dt>
+                        <dd class="m-0 text-text-primary leading-relaxed">Nov 2025 – Jan 2026. About twelve weeks.</dd>
+                    </div>
+                    <div class="pt-4 border-t border-border">
+                        <dt class="font-mono text-[12px] uppercase tracking-[0.2em] text-accent font-bold mb-2">Live</dt>
+                        <dd class="m-0 text-text-primary leading-relaxed font-semibold">Not a live shop. Nothing in this case was published as youscent.shop.</dd>
+                    </div>
+                </dl>
+                <dl class="grid sm:grid-cols-3 gap-6 mb-16">
+                    <div class="p-5 glass-card">
+                        <dt class="font-mono text-[12px] uppercase tracking-[0.2em] text-accent font-bold mb-1">Prototype</dt>
+                        <dd class="m-0 text-sm text-text-primary">Figma prototype testing</dd>
+                    </div>
+                    <div class="p-5 glass-card">
+                        <dt class="font-mono text-[12px] uppercase tracking-[0.2em] text-accent font-bold mb-1">Primary obstacle</dt>
+                        <dd class="m-0 text-sm text-text-primary">Olfactory inarticulation</dd>
+                    </div>
+                    <div class="p-5 glass-card">
+                        <dt class="font-mono text-[12px] uppercase tracking-[0.2em] text-accent font-bold mb-1">Tools</dt>
+                        <dd class="m-0 text-sm text-text-primary">Figma, Tailwind, Gemini</dd>
+                    </div>
+                </dl>
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="font-mono text-[12px] uppercase tracking-[0.2em] text-accent font-bold mb-4">In this case</h3>
+                        <ul class="list-disc pl-5 space-y-3 text-text-secondary leading-relaxed">
+                            <li>Semi-structured research and usability tests with 12 participants, plus a 4-competitor audit.</li>
+                            <li>Personas, the pre-YouScent journey, and the Memory · Personality · Emotion model.</li>
+                            <li>Paper wireframes, the Figma prototype, and the clickable AI Scent Lab: welcome, emotion, memory, archetype, volume of presence, generation, and result.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-mono text-[12px] uppercase tracking-[0.2em] text-accent font-bold mb-4">Not the live shop</h3>
+                        <ul class="list-disc pl-5 space-y-3 text-text-secondary leading-relaxed">
+                            <li>One person. People could describe a memory, but not a note pyramid.</li>
+                            <li>The AI Scent Lab, the Figma test, and the paper wireframes are prototypes.</li>
+                            <li>The live atelier — compose, consultant, and plans — is the YouScent SaaS case, from Feb 2026.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-x-8 gap-y-3 mt-12">
+                    <a href="youscent-app.html" class="text-accent font-bold">AI Scent Lab prototype</a>
+                    <a href="/youscent-saas" target="_top" class="text-accent font-bold">Live atelier case study</a>
+                </div>
+            </div>
+        </section>
 
         <!-- 01 Empathy & Discovery -->
         <section id="empathy"
-            class="relative pt-16 pb-32 px-6 sm:px-12 bg-accent/[0.01] overflow-hidden border-t border-border">
+            class="relative py-20 px-6 sm:px-12 bg-accent/[0.01] overflow-hidden border-t border-border">
             <div class="watermark">01</div>
             <div class="max-w-7xl mx-auto relative z-10">
                 <span class="section-label">01 · Empathy & Discovery</span>
-                <h2 class="text-3xl sm:text-5xl mb-16 max-w-4xl font-serif text-text-primary leading-tight font-bold">
+                <h2 class="text-3xl sm:text-5xl mb-10 max-w-4xl font-serif text-text-primary leading-tight">
                     The friction of
                     sensory translation in e-commerce.</h2>
 
@@ -412,19 +504,15 @@
                             chypre, aldehydes, or vetiver.
                         </p>
                         <p class="text-base text-text-secondary leading-relaxed">
-                            <strong>YouScent</strong> was developed to bridge this gap. We conceptualized an AI-powered
+                            <strong>YouScent</strong> was developed to bridge this gap. I conceptualized an AI-powered
                             translation engine that allows users to express their identity in natural, personal
                             language, mapping stories directly to structured fragrance compositions.
                         </p>
-                        <div class="pt-6">
+                        <div class="pt-4">
                             <a href="youscent-app.html"
-                                class="inline-flex items-center gap-3 px-8 py-4 bg-accent text-[#FFF9F0] rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-accent/90 transition-all shadow-[0_0_20px_rgba(200,121,65,0.2)] hover:shadow-[0_0_30px_rgba(200,121,65,0.4)]">
-                                Launch Prototype
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                                    aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                                </svg>
+                                class="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-widest text-accent hover:text-text-primary transition-colors">
+                                Explore the prototype
+                                <span aria-hidden="true">→</span>
                             </a>
                         </div>
                     </div>
@@ -434,18 +522,18 @@
                         <div class="p-6 glass-card flex flex-col justify-between aspect-square group">
                             <div>
                                 <span
-                                    class="text-[8px] font-mono text-accent block mb-1 uppercase tracking-widest">Momentum</span>
+                                    class="text-[11px] font-mono text-accent block mb-1 uppercase tracking-widest">Momentum</span>
                                 <div class="flex items-baseline gap-1">
                                     <span class="text-4xl font-sans text-text-primary leading-none">12</span>
                                     <span
-                                        class="text-[9px] uppercase tracking-wider text-text-secondary font-bold">Weeks</span>
+                                        class="text-[11px] uppercase tracking-wider text-text-secondary font-bold">Weeks</span>
                                 </div>
                             </div>
                             <div>
                                 <div class="flex justify-between items-center mb-2">
                                     <span
-                                        class="text-[8px] uppercase tracking-widest text-text-secondary">Velocity</span>
-                                    <span class="text-[9px] font-mono text-accent">Sprints</span>
+                                        class="text-[11px] uppercase tracking-widest text-text-secondary">Velocity</span>
+                                    <span class="text-[11px] font-mono text-accent">Sprints</span>
                                 </div>
                                 <div class="h-0.5 w-full bg-secondary rounded-full overflow-hidden">
                                     <div class="h-full bg-accent w-full origin-left transition-all duration-1000"></div>
@@ -456,11 +544,11 @@
                         <div class="p-6 glass-card flex flex-col justify-between aspect-square">
                             <div>
                                 <span
-                                    class="text-[8px] font-mono text-accent block mb-1 uppercase tracking-widest">Interviews</span>
+                                    class="text-[11px] font-mono text-accent block mb-1 uppercase tracking-widest">Interviews</span>
                                 <div class="flex items-baseline gap-1">
                                     <span class="text-4xl font-sans text-text-primary leading-none">12</span>
                                     <span
-                                        class="text-[9px] uppercase tracking-wider text-text-secondary font-bold">Participants</span>
+                                        class="text-[11px] uppercase tracking-wider text-text-secondary font-bold">Participants</span>
                                 </div>
                             </div>
                             <div class="grid grid-cols-4 gap-1.5">
@@ -474,40 +562,40 @@
                         <div class="p-6 glass-card flex flex-col justify-between aspect-square">
                             <div>
                                 <span
-                                    class="text-[8px] font-mono text-accent block mb-1 uppercase tracking-widest">Competitors</span>
+                                    class="text-[11px] font-mono text-accent block mb-1 uppercase tracking-widest">Competitors</span>
                                 <div class="flex items-baseline gap-1">
                                     <span class="text-4xl font-sans text-text-primary leading-none">04</span>
                                     <span
-                                        class="text-[9px] uppercase tracking-wider text-text-secondary font-bold">Audited</span>
+                                        class="text-[11px] uppercase tracking-wider text-text-secondary font-bold">Audited</span>
                                 </div>
                             </div>
-                            <span class="text-[10px] text-text-primary/35 font-mono">Waft, Scentbird, Wikiparfum, Philyra</span>
+                            <span class="text-[12px] text-text-primary/35 font-mono">Waft, Scentbird, Wikiparfum, Philyra</span>
                         </div>
 
                         <div
                             class="p-6 glass-card bg-gradient-to-br from-accent/15 to-transparent border-border flex flex-col justify-between aspect-square">
                             <div>
                                 <span
-                                    class="text-[8px] font-mono text-accent block mb-1 uppercase tracking-widest">Scope</span>
+                                    class="text-[11px] font-mono text-accent block mb-1 uppercase tracking-widest">Scope</span>
                                 <div class="flex items-baseline gap-1">
                                     <span class="text-4xl font-sans text-text-primary leading-none">03</span>
                                     <span
-                                        class="text-[9px] uppercase tracking-wider text-text-secondary font-bold">Layers</span>
+                                        class="text-[11px] uppercase tracking-wider text-text-secondary font-bold">Layers</span>
                                 </div>
                             </div>
-                            <span class="text-[10px] text-accent font-sans italic">MPE Architecture</span>
+                            <span class="text-[12px] text-accent font-sans italic">MPE Architecture</span>
                         </div>
                     </div>
                 </div>
 
 
-                <div class="my-20 border-t border-border"></div>
+                <div class="my-12 border-t border-border"></div>
 
-                <h2 class="text-3xl sm:text-5xl mb-16 font-serif text-text-primary font-bold">Target Archetypes &
+                <h2 class="text-3xl sm:text-5xl mb-10 font-serif text-text-primary">Target Archetypes &
                     Journey Gaps.</h2>
 
                 <!-- Persona Switcher -->
-                <div class="mb-20">
+                <div class="mb-16 reveal-on-scroll">
                     <div class="flex justify-center gap-4 mb-10">
                         <button onclick="switchPersona('layla', this)"
                             class="persona-tab px-6 py-2 rounded-full text-xs font-mono tracking-widest uppercase border border-border bg-accent text-[#FFF9F0] transition-all">Layla</button>
@@ -527,8 +615,8 @@
                                     <img src="mockups/layla_profile.jpg" alt="Layla"
                                         class="w-full h-full object-cover grayscale">
                                 </div>
-                                <h3 class="text-2xl font-serif text-text-primary mt-4 font-bold">Layla, 27</h3>
-                                <span class="text-[9px] font-mono text-accent uppercase tracking-widest">Freelance
+                                <h3 class="text-2xl font-serif text-text-primary mt-4">Layla, 27</h3>
+                                <span class="text-[11px] font-mono text-accent uppercase tracking-widest">Freelance
                                     Photographer · The Poet</span>
                             </div>
                             <div class="md:col-span-2 space-y-6">
@@ -552,7 +640,7 @@
                                     </div>
                                 </div>
                                 <div
-                                    class="border-t border-border pt-4 grid grid-cols-3 gap-2 text-[10px] font-mono opacity-50">
+                                    class="border-t border-border pt-4 grid grid-cols-3 gap-2 text-[12px] font-mono opacity-50">
                                     <div>LOC: Casablanca, Morocco</div>
                                     <div>ANCHORS: Tender, Ethereal</div>
                                     <div>BUY UNSEEN: Medium</div>
@@ -567,8 +655,8 @@
                                 <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-stone-900 border border-border">
                                     <img src="mockups/karim_profile.jpg" alt="Karim" class="w-full h-full object-cover grayscale">
                                 </div>
-                                <h3 class="text-2xl font-serif text-text-primary mt-4 font-bold">Karim, 33</h3>
-                                <span class="text-[9px] font-mono text-accent uppercase tracking-widest">Brand
+                                <h3 class="text-2xl font-serif text-text-primary mt-4">Karim, 33</h3>
+                                <span class="text-[11px] font-mono text-accent uppercase tracking-widest">Brand
                                     Strategist · The Architect</span>
                             </div>
                             <div class="md:col-span-2 space-y-6">
@@ -592,7 +680,7 @@
                                     </div>
                                 </div>
                                 <div
-                                    class="border-t border-border pt-4 grid grid-cols-3 gap-2 text-[10px] font-mono opacity-50">
+                                    class="border-t border-border pt-4 grid grid-cols-3 gap-2 text-[12px] font-mono opacity-50">
                                     <div>LOC: Marrakech, Morocco</div>
                                     <div>ANCHORS: Bold, Grounded</div>
                                     <div>BUY UNSEEN: High</div>
@@ -608,8 +696,8 @@
                                     <img src="amina_profile.jpg" alt="Amina"
                                         class="w-full h-full object-cover grayscale">
                                 </div>
-                                <h3 class="text-2xl font-serif text-text-primary mt-4 font-bold">Amina, 41</h3>
-                                <span class="text-[9px] font-mono text-accent uppercase tracking-widest">Primary School
+                                <h3 class="text-2xl font-serif text-text-primary mt-4">Amina, 41</h3>
+                                <span class="text-[11px] font-mono text-accent uppercase tracking-widest">Primary School
                                     Teacher · The Nomad</span>
                             </div>
                             <div class="md:col-span-2 space-y-6">
@@ -632,7 +720,7 @@
                                     </div>
                                 </div>
                                 <div
-                                    class="border-t border-border pt-4 grid grid-cols-3 gap-2 text-[10px] font-mono opacity-50">
+                                    class="border-t border-border pt-4 grid grid-cols-3 gap-2 text-[12px] font-mono opacity-50">
                                     <div>LOC: Tangier, Morocco</div>
                                     <div>ANCHORS: Calm, Playful</div>
                                     <div>BUY UNSEEN: Low</div>
@@ -679,14 +767,14 @@
                                     <div
                                         class="flex-1 p-6 glass-card bg-gradient-to-b from-emerald-500/10 to-transparent border-t-emerald-500/40 flex flex-col justify-between group-hover:-translate-y-2 transition-transform duration-300 ">
                                         <div>
-                                            <h4 class="font-serif text-text-primary text-center text-lg mb-3 font-bold">
+                                            <h4 class="font-serif text-text-primary text-center text-lg mb-3">
                                                 Trigger</h4>
                                             <p class="text-[11px] text-text-primary leading-relaxed text-center">Sees
                                                 visual advertisement, smells someone on street, or runs out of current
                                                 bottle.</p>
                                         </div>
                                         <div
-                                            class="mt-6 py-2 px-3 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-center text-[10px] font-mono text-accent uppercase tracking-widest flex items-center justify-center gap-2">
+                                            class="mt-6 py-2 px-3 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-center text-[12px] font-mono text-accent uppercase tracking-widest flex items-center justify-center gap-2">
                                             <span>✨</span> Inspired
                                         </div>
                                     </div>
@@ -701,13 +789,13 @@
                                     <div
                                         class="flex-1 p-6 glass-card bg-gradient-to-b from-rose-500/10 to-transparent border-t-rose-500/40 flex flex-col justify-between group-hover:-translate-y-2 transition-transform duration-300 ">
                                         <div>
-                                            <h4 class="font-serif text-text-primary text-center text-lg mb-3 font-bold">
+                                            <h4 class="font-serif text-text-primary text-center text-lg mb-3">
                                                 Exploration</h4>
                                             <p class="text-[11px] text-text-primary leading-relaxed text-center">Visits
                                                 boutique counters, reads forums, searches "fresh perfume" on Google.</p>
                                         </div>
                                         <div
-                                            class="mt-6 py-2 px-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-center text-[10px] font-mono text-rose-400 uppercase tracking-widest flex items-center justify-center gap-2">
+                                            class="mt-6 py-2 px-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-center text-[12px] font-mono text-rose-400 uppercase tracking-widest flex items-center justify-center gap-2">
                                             <span>😰</span> Choice Paralysis
                                         </div>
                                     </div>
@@ -722,14 +810,14 @@
                                     <div
                                         class="flex-1 p-6 glass-card bg-gradient-to-b from-rose-500/10 to-transparent border-t-rose-500/40 flex flex-col justify-between group-hover:-translate-y-2 transition-transform duration-300 ">
                                         <div>
-                                            <h4 class="font-serif text-text-primary text-center text-lg mb-3 font-bold">
+                                            <h4 class="font-serif text-text-primary text-center text-lg mb-3">
                                                 Evaluation</h4>
                                             <p class="text-[11px] text-text-primary leading-relaxed text-center">Sprays
                                                 5–8
                                                 testers on paper strips. Forgets which was which in 10 minutes.</p>
                                         </div>
                                         <div
-                                            class="mt-6 py-2 px-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-center text-[10px] font-mono text-rose-400 uppercase tracking-widest flex items-center justify-center gap-2">
+                                            class="mt-6 py-2 px-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-center text-[12px] font-mono text-rose-400 uppercase tracking-widest flex items-center justify-center gap-2">
                                             <span>👃</span> Nose-Blind
                                         </div>
                                     </div>
@@ -744,14 +832,14 @@
                                     <div
                                         class="flex-1 p-6 glass-card bg-gradient-to-b from-accent/10 to-transparent border-t-accent/40 flex flex-col justify-between group-hover:-translate-y-2 transition-transform duration-300 ">
                                         <div>
-                                            <h4 class="font-serif text-text-primary text-center text-lg mb-3 font-bold">
+                                            <h4 class="font-serif text-text-primary text-center text-lg mb-3">
                                                 Decision</h4>
                                             <p class="text-[11px] text-text-primary leading-relaxed text-center">Buys
                                                 out
                                                 of obligation, fatigue, or pressure. Spends $120+ blindly.</p>
                                         </div>
                                         <div
-                                            class="mt-6 py-2 px-3 rounded-lg bg-accent/15 border border-accent/30 text-center text-[10px] font-mono text-accent uppercase tracking-widest flex items-center justify-center gap-2">
+                                            class="mt-6 py-2 px-3 rounded-lg bg-accent/15 border border-accent/30 text-center text-[12px] font-mono text-accent uppercase tracking-widest flex items-center justify-center gap-2">
                                             <span>😤</span> Resigned
                                         </div>
                                     </div>
@@ -766,7 +854,7 @@
                                     <div
                                         class="flex-1 p-6 glass-card bg-gradient-to-b from-rose-500/10 to-transparent border-t-rose-500/40 flex flex-col justify-between group-hover:-translate-y-2 transition-transform duration-300 ">
                                         <div>
-                                            <h4 class="font-serif text-text-primary text-center text-lg mb-3 font-bold">
+                                            <h4 class="font-serif text-text-primary text-center text-lg mb-3">
                                                 Post-Purchase
                                             </h4>
                                             <p class="text-[11px] text-text-primary leading-relaxed text-center">
@@ -774,7 +862,7 @@
                                                 that dry-down does not match initial paper strip scent. Remorse.</p>
                                         </div>
                                         <div
-                                            class="mt-6 py-2 px-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-center text-[10px] font-mono text-rose-400 uppercase tracking-widest flex items-center justify-center gap-2">
+                                            class="mt-6 py-2 px-3 rounded-lg bg-rose-500/15 border border-rose-500/30 text-center text-[12px] font-mono text-rose-400 uppercase tracking-widest flex items-center justify-center gap-2">
                                             <span>😞</span> Remorse
                                         </div>
                                     </div>
@@ -805,7 +893,7 @@
                                                     d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                             </svg>
                                             <span
-                                                class="text-[9px] font-mono text-rose-400 uppercase tracking-widest">Drop-off
+                                                class="text-[11px] font-mono text-rose-400 uppercase tracking-widest">Drop-off
                                                 1</span>
                                         </div>
                                         <p
@@ -834,7 +922,7 @@
                                                     d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                             </svg>
                                             <span
-                                                class="text-[9px] font-mono text-rose-400 uppercase tracking-widest">Drop-off
+                                                class="text-[11px] font-mono text-rose-400 uppercase tracking-widest">Drop-off
                                                 2</span>
                                         </div>
                                         <p
@@ -866,7 +954,7 @@
                                                     d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                                             </svg>
                                             <span
-                                                class="text-[9px] font-mono text-rose-400 uppercase tracking-widest">Drop-off
+                                                class="text-[11px] font-mono text-rose-400 uppercase tracking-widest">Drop-off
                                                 3</span>
                                         </div>
                                         <p
@@ -878,13 +966,13 @@
                         </div>
                     </div>
                 </div>
-                <div class="my-20 border-t border-border"></div>
+                <div class="my-12 border-t border-border"></div>
 
-                <h2 class="text-3xl sm:text-5xl mb-12 font-serif text-text-primary font-bold">Deconstructing the
+                <h2 class="text-3xl sm:text-5xl mb-12 font-serif text-text-primary">Deconstructing the
                     Olfactory Relationship.
                 </h2>
                 <p class="text-lg text-text-primary mb-16 leading-relaxed max-w-3xl">
-                    To build a meaningful translation layer, we conducted semi-structured interviews with <strong>12
+                    To build a meaningful translation layer, I conducted semi-structured interviews with <strong>12
                         participants</strong> across four curated archetypes.
                 </p>
 
@@ -979,7 +1067,7 @@
                     <div
                         class="inline-flex items-center gap-3 mb-8 px-6 py-2 rounded-full border border-border bg-secondary relative z-10">
                         <div class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></div>
-                        <span class="text-[9px] font-mono uppercase tracking-[0.3em] text-accent">The Defined
+                        <span class="text-[11px] font-mono uppercase tracking-[0.2em] text-accent">The Defined
                             Problem</span>
                     </div>
 
@@ -999,14 +1087,14 @@
         </section>
 
         <!-- 02 Research & Market Intelligence -->
-        <section id="search" class="relative py-32 px-6 sm:px-12 bg-[#FAF3EA] border-t border-[#D6C4B3]">
+        <section id="search" class="relative py-20 px-6 sm:px-12 bg-[#FAF3EA] border-t border-[#D6C4B3]">
             <div class="watermark">02</div>
             <div class="max-w-7xl mx-auto relative z-10">
                 <span
                     class="text-accent font-sans text-xs uppercase tracking-widest block mb-4 flex items-center gap-2 font-bold">
                     02 · Research & Market Intelligence
                 </span>
-                <h2 class="text-4xl sm:text-5xl mb-16 font-sans text-text-primary font-bold tracking-tight">Analysis of
+                <h2 class="text-4xl sm:text-5xl mb-10 font-sans text-text-primary font-bold tracking-tight">Analysis of
                     the Competitive Void.</h2>
 
                 <!-- Competitor Table -->
@@ -1014,7 +1102,7 @@
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs min-w-[900px] border-collapse">
                             <thead
-                                class="bg-[#F9F5F0] border-b border-[#D6C4B3] text-[10px] uppercase tracking-[0.1em] text-[#8C7A6B] font-sans font-bold relative">
+                                class="bg-[#F9F5F0] border-b border-[#D6C4B3] text-[12px] uppercase tracking-[0.1em] text-[#8C7A6B] font-sans font-bold relative">
                                 <tr>
                                     <th class="py-6 px-8">Competitor</th>
                                     <th class="py-6 px-8">Primary Focus</th>
@@ -1039,7 +1127,7 @@
                                     </td>
                                     <td class="py-6 px-8">
                                         <span
-                                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F3E8D5] text-[#8C7A6B] font-bold text-[10px] whitespace-nowrap">
+                                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F3E8D5] text-[#8C7A6B] font-bold text-[12px] whitespace-nowrap">
                                             Custom Notes Building
                                         </span>
                                     </td>
@@ -1062,7 +1150,7 @@
                                     </td>
                                     <td class="py-6 px-8">
                                         <span
-                                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F3E8D5] text-[#8C7A6B] font-bold text-[10px] whitespace-nowrap">
+                                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F3E8D5] text-[#8C7A6B] font-bold text-[12px] whitespace-nowrap">
                                             Catalog Subscriptions
                                         </span>
                                     </td>
@@ -1086,7 +1174,7 @@
                                     </td>
                                     <td class="py-6 px-8">
                                         <span
-                                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F3E8D5] text-[#8C7A6B] font-bold text-[10px] whitespace-nowrap">
+                                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F3E8D5] text-[#8C7A6B] font-bold text-[12px] whitespace-nowrap">
                                             Analytical Mapping
                                         </span>
                                     </td>
@@ -1109,7 +1197,7 @@
                                     </td>
                                     <td class="py-6 px-8">
                                         <span
-                                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F3E8D5] text-[#8C7A6B] font-bold text-[10px] whitespace-nowrap">
+                                            class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F3E8D5] text-[#8C7A6B] font-bold text-[12px] whitespace-nowrap">
                                             AI B2B Engine
                                         </span>
                                     </td>
@@ -1133,11 +1221,11 @@
 
         <!-- 03 The Framework -->
         <section id="framework"
-            class="relative py-32 px-6 sm:px-12 bg-accent/[0.01] overflow-hidden border-t border-border">
+            class="relative py-20 px-6 sm:px-12 bg-accent/[0.01] overflow-hidden border-t border-border">
             <div class="watermark">03</div>
             <div class="max-w-7xl mx-auto relative z-10">
                 <span class="section-label">03 · The Framework</span>
-                <h2 class="text-3xl sm:text-5xl mb-16 font-serif text-text-primary font-bold">The Memory · Personality ·
+                <h2 class="text-3xl sm:text-5xl mb-10 font-serif text-text-primary">The Memory · Personality ·
                     Emotion (MPE)
                     Model.</h2>
 
@@ -1156,7 +1244,7 @@
                             <span class="text-xl font-sans">M</span>
                         </div>
                         <h3 class="text-lg font-serif text-text-primary mb-1">Memory Path</h3>
-                        <span class="text-blue-400/60 text-[10px] font-mono tracking-widest uppercase mb-3">Top
+                        <span class="text-blue-400/60 text-[12px] font-mono tracking-widest uppercase mb-3">Top
                             Notes</span>
                         <p class="text-[12px] text-text-primary leading-relaxed">Captures autobiographical details to
                             form the lightest, most volatile top notes.</p>
@@ -1172,7 +1260,7 @@
                         <div class="flex-1">
                             <h3 class="text-lg font-serif text-text-primary mb-1">Personality Pulse</h3>
                             <span
-                                class="text-rose-400/60 text-[10px] font-mono tracking-widest uppercase mb-3 block">Heart
+                                class="text-rose-400/60 text-[12px] font-mono tracking-widest uppercase mb-3 block">Heart
                                 Notes</span>
                             <p class="text-[12px] text-text-primary leading-relaxed">Captures active self-concept
                                 through archetypes, establishing the enduring heart.</p>
@@ -1185,7 +1273,7 @@
                         <div class="flex-1 order-2 md:order-1">
                             <h3 class="text-lg font-serif text-text-primary mb-1">Emotional Echo</h3>
                             <span
-                                class="text-emerald-400/60 text-[10px] font-mono tracking-widest uppercase mb-3 block">Base
+                                class="text-emerald-400/60 text-[12px] font-mono tracking-widest uppercase mb-3 block">Base
                                 Notes</span>
                             <p class="text-[12px] text-text-primary leading-relaxed">Translates selected state anchors
                                 into the heavy, fixative base notes.</p>
@@ -1207,7 +1295,7 @@
                     <div
                         class="mb-12 border-b border-border pb-8 relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
                         <div>
-                            <h3 class="text-2xl font-serif text-text-primary mb-3 font-bold">Bridging Arbitrary
+                            <h3 class="text-2xl font-serif text-text-primary mb-3">Bridging Arbitrary
                                 Knowledge to Meaningful
                                 UX</h3>
                             <p class="text-sm text-text-primary">How YouScent replaces dense perfumery terms with
@@ -1215,7 +1303,7 @@
                                 mental models.</p>
                         </div>
                         <div
-                            class="hidden md:flex gap-4 text-[9px] font-mono tracking-widest uppercase text-text-secondary">
+                            class="hidden md:flex gap-4 text-[11px] font-mono tracking-widest uppercase text-text-secondary">
                             <span class="flex items-center gap-2">
                                 <div class="w-2 h-2 rounded-full bg-secondary"></div> Old Paradigm
                             </span>
@@ -1259,7 +1347,7 @@
 
                             <div
                                 class="w-full md:w-[45%] p-5 rounded-2xl bg-secondary border border-border group-hover:bg-secondary group-hover:shadow-[0_0_20px_rgba(200,121,65,0.1)] transition-all duration-300">
-                                <h4 class="font-serif italic text-accent text-[15px] mb-1.5 font-bold">"Initial hook,
+                                <h4 class="font-serif italic text-accent text-[15px] mb-1.5">"Initial hook,
                                     Core
                                     narrative, Lingering echo"</h4>
                                 <p class="text-[11px] text-text-primary/70 leading-relaxed">Mapped directly to memory,
@@ -1299,7 +1387,7 @@
 
                             <div
                                 class="w-full md:w-[45%] p-5 rounded-2xl bg-secondary border border-border group-hover:bg-secondary group-hover:shadow-[0_0_20px_rgba(200,121,65,0.1)] transition-all duration-300">
-                                <h4 class="font-serif italic text-accent text-[15px] mb-1.5 font-bold">"Volume of
+                                <h4 class="font-serif italic text-accent text-[15px] mb-1.5">"Volume of
                                     Presence"</h4>
                                 <p class="text-[11px] text-text-primary/70 leading-relaxed">Visualized on a spatial
                                     scale from
@@ -1340,7 +1428,7 @@
 
                             <div
                                 class="w-full md:w-[45%] p-5 rounded-2xl bg-secondary border border-border group-hover:bg-secondary group-hover:shadow-[0_0_20px_rgba(200,121,65,0.1)] transition-all duration-300">
-                                <h4 class="font-serif italic text-accent text-[15px] mb-1.5 font-bold">"Smoky Wood",
+                                <h4 class="font-serif italic text-accent text-[15px] mb-1.5">"Smoky Wood",
                                     "Warm Earth",
                                     "Fresh Air"</h4>
                                 <p class="text-[11px] text-text-primary/70 leading-relaxed">Text inputs translate user
@@ -1379,7 +1467,7 @@
 
                             <div
                                 class="w-full md:w-[45%] p-5 rounded-2xl bg-secondary border border-border group-hover:bg-secondary group-hover:shadow-[0_0_20px_rgba(200,121,65,0.1)] transition-all duration-300">
-                                <h4 class="font-serif italic text-accent text-[15px] mb-1.5 font-bold">"Impact Slider"
+                                <h4 class="font-serif italic text-accent text-[15px] mb-1.5">"Impact Slider"
                                 </h4>
                                 <p class="text-[11px] text-text-primary/70 leading-relaxed">Integrated into a single
                                     spatial
@@ -1389,16 +1477,16 @@
                     </div>
                 </div>
 
-                <div class="my-20 border-t border-border"></div>
+                <div class="my-12 border-t border-border"></div>
 
                 <!-- Market Gap Diagram (Positioning the Opportunity) -->
                 <div class="grid lg:grid-cols-2 gap-12 items-center">
                     <div>
-                        <h3 class="text-2xl font-serif text-text-primary mb-6 font-bold">Positioning the Opportunity
+                        <h3 class="text-2xl font-serif text-text-primary mb-6">Positioning the Opportunity
                         </h3>
                         <p class="text-sm text-text-primary leading-relaxed mb-6">
                             By mapping competitors against their input type (emotional narratives vs. technical
-                            ingredients) and output style (curated catalog matches vs. generated unique molecules), we
+                            ingredients) and output style (curated catalog matches vs. generated unique molecules), I
                             isolated YouScent's unique value proposition.
                         </p>
                         <p class="text-sm text-text-primary leading-relaxed">
@@ -1432,21 +1520,21 @@
 
                         <!-- Labels -->
                         <div
-                            class="text-[9px] font-mono text-center uppercase tracking-[0.2em] text-accent font-bold relative z-10 bg-primary/80 backdrop-blur inline-block mx-auto px-4 py-1 rounded-full border border-border shadow-[0_4px_12px_rgba(200,121,65,0.08)]">
+                            class="text-[11px] font-mono text-center uppercase tracking-[0.2em] text-accent font-bold relative z-10 bg-primary/80 backdrop-blur inline-block mx-auto px-4 py-1 rounded-full border border-border shadow-[0_4px_12px_rgba(200,121,65,0.08)]">
                             Emotional Input</div>
 
                         <div
                             class="flex justify-between relative z-10 w-full mt-auto mb-auto items-center pointer-events-none">
                             <span
-                                class="text-[9px] font-mono uppercase tracking-[0.2em] text-text-secondary bg-primary/80 backdrop-blur px-3 py-1 rounded-full border border-border">Catalog
+                                class="text-[11px] font-mono uppercase tracking-[0.2em] text-text-secondary bg-primary/80 backdrop-blur px-3 py-1 rounded-full border border-border">Catalog
                                 Match</span>
                             <span
-                                class="text-[9px] font-mono uppercase tracking-[0.2em] text-text-secondary bg-primary/80 backdrop-blur px-3 py-1 rounded-full border border-border">Unique
+                                class="text-[11px] font-mono uppercase tracking-[0.2em] text-text-secondary bg-primary/80 backdrop-blur px-3 py-1 rounded-full border border-border">Unique
                                 Formula</span>
                         </div>
 
                         <div
-                            class="text-[9px] font-mono text-center uppercase tracking-[0.2em] text-text-secondary relative z-10 bg-primary/80 backdrop-blur inline-block mx-auto px-4 py-1 rounded-full border border-border">
+                            class="text-[11px] font-mono text-center uppercase tracking-[0.2em] text-text-secondary relative z-10 bg-primary/80 backdrop-blur inline-block mx-auto px-4 py-1 rounded-full border border-border">
                             Technical Ingredient Input</div>
 
                         <!-- Competitor Dots -->
@@ -1455,7 +1543,7 @@
                                 class="w-2.5 h-2.5 bg-text-text-secondary/20 border border-text-text-secondary/40 rounded-full mb-2 group-hover:bg-accent group-hover:border-accent group-hover:scale-125 transition-all duration-300">
                             </div>
                             <span
-                                class="text-[9px] text-text-secondary font-mono tracking-widest group-hover:text-text-primary transition-colors">Scentbird</span>
+                                class="text-[11px] text-text-secondary font-mono tracking-widest group-hover:text-text-primary transition-colors">Scentbird</span>
                         </div>
 
                         <div
@@ -1464,7 +1552,7 @@
                                 class="w-2.5 h-2.5 bg-text-text-secondary/20 border border-text-text-secondary/40 rounded-full mb-2 group-hover:bg-accent group-hover:border-accent group-hover:scale-125 transition-all duration-300">
                             </div>
                             <span
-                                class="text-[9px] text-text-secondary font-mono tracking-widest group-hover:text-text-primary transition-colors">Waft</span>
+                                class="text-[11px] text-text-secondary font-mono tracking-widest group-hover:text-text-primary transition-colors">Waft</span>
                         </div>
 
                         <div
@@ -1473,7 +1561,7 @@
                                 class="w-2.5 h-2.5 bg-text-text-secondary/20 border border-text-text-secondary/40 rounded-full mb-2 group-hover:bg-accent group-hover:border-accent group-hover:scale-125 transition-all duration-300">
                             </div>
                             <span
-                                class="text-[9px] text-text-secondary font-mono tracking-widest group-hover:text-text-primary transition-colors">Philyra</span>
+                                class="text-[11px] text-text-secondary font-mono tracking-widest group-hover:text-text-primary transition-colors">Philyra</span>
                         </div>
 
                         <!-- Target Dot: YouScent -->
@@ -1493,9 +1581,9 @@
                     </div>
                 </div>
 
-                <div class="my-20 border-t border-border"></div>
+                <div class="my-12 border-t border-border"></div>
 
-                <h2 class="text-3xl sm:text-5xl mb-16 font-serif text-text-primary font-bold">Early Ideation, Wireframes
+                <h2 class="text-3xl sm:text-5xl mb-10 font-serif text-text-primary">Early Ideation, Wireframes
                     & Usability
                     Testing.</h2>
 
@@ -1529,14 +1617,14 @@
                             class="text-accent font-mono text-xs uppercase tracking-widest block mb-4 flex items-center gap-2">
                             <div class="w-1.5 h-1.5 bg-accent rounded-full"></div> Step 01
                         </span>
-                        <h3 class="text-3xl sm:text-4xl font-serif text-text-primary mb-6 leading-tight font-bold">
+                        <h3 class="text-3xl sm:text-4xl font-serif text-text-primary mb-6 leading-tight">
                             Conceptualizing the
                             Journey</h3>
-                        <p class="text-text-primary leading-relaxed text-sm mb-6">Before touching any interfaces, we
+                        <p class="text-text-primary leading-relaxed text-sm mb-6">Before touching any interfaces, I
                             needed
                             to map out the psychological journey. How does a user translate a distant memory into a
                             tangible, physical fragrance profile without knowing the names of any ingredients?</p>
-                        <p class="text-text-primary leading-relaxed text-sm">We used loose sketching to outline this
+                        <p class="text-text-primary leading-relaxed text-sm">I used loose sketching to outline this
                             emotional translation path, which eventually evolved into the core MPE framework.</p>
                     </div>
                 </div>
@@ -1548,7 +1636,7 @@
                             class="text-accent font-mono text-xs uppercase tracking-widest block mb-4 flex items-center justify-center gap-2">
                             <div class="w-1.5 h-1.5 bg-accent rounded-full"></div> Step 02
                         </span>
-                        <h3 class="text-3xl sm:text-4xl font-serif text-text-primary mb-6 font-bold">Rapid Prototyping
+                        <h3 class="text-3xl sm:text-4xl font-serif text-text-primary mb-6">Rapid Prototyping
                         </h3>
                         <p class="text-text-primary leading-relaxed text-sm">Translating abstract concepts into physical
                             screen real estate using low-fidelity paper wireframes.</p>
@@ -1564,11 +1652,11 @@
                                 onerror="this.style.display='none';">
                             <div
                                 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5 pt-16 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                <h4 class="text-[9px] uppercase tracking-widest text-accent mb-1.5 font-mono font-bold">
+                                <h4 class="text-[11px] uppercase tracking-widest text-accent mb-1.5 font-mono font-bold">
                                     Sketching
                                 </h4>
                                 <p
-                                    class="text-[10px] text-slate-100 drop-shadow-md leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+                                    class="text-[12px] text-slate-100 drop-shadow-md leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
                                     Initial paper sketches outlining the core flow.</p>
                             </div>
                         </div>
@@ -1582,11 +1670,11 @@
                                 onerror="this.style.display='none';">
                             <div
                                 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5 pt-16 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                <h4 class="text-[9px] uppercase tracking-widest text-accent mb-1.5 font-mono font-bold">
+                                <h4 class="text-[11px] uppercase tracking-widest text-accent mb-1.5 font-mono font-bold">
                                     Layouts
                                 </h4>
                                 <p
-                                    class="text-[10px] text-slate-100 drop-shadow-md leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+                                    class="text-[12px] text-slate-100 drop-shadow-md leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
                                     Exploring UI layouts and feature placements.</p>
                             </div>
                         </div>
@@ -1600,10 +1688,10 @@
                                 onerror="this.style.display='none';">
                             <div
                                 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5 pt-16 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                <h4 class="text-[9px] uppercase tracking-widest text-accent mb-1.5 font-mono font-bold">
+                                <h4 class="text-[11px] uppercase tracking-widest text-accent mb-1.5 font-mono font-bold">
                                     Interactions</h4>
                                 <p
-                                    class="text-[10px] text-slate-100 drop-shadow-md leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+                                    class="text-[12px] text-slate-100 drop-shadow-md leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
                                     Drafting interaction models for the wizard.</p>
                             </div>
                         </div>
@@ -1617,10 +1705,10 @@
                                 onerror="this.style.display='none';">
                             <div
                                 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-5 pt-16 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                                <h4 class="text-[9px] uppercase tracking-widest text-accent mb-1.5 font-mono font-bold">
+                                <h4 class="text-[11px] uppercase tracking-widest text-accent mb-1.5 font-mono font-bold">
                                     Logic</h4>
                                 <p
-                                    class="text-[10px] text-slate-100 drop-shadow-md leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
+                                    class="text-[12px] text-slate-100 drop-shadow-md leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
                                     Finalizing overall screen progression logic.</p>
                             </div>
                         </div>
@@ -1651,7 +1739,7 @@
                                 </h4>
                                 <p
                                     class="text-sm md:text-xl text-[#FFF9F0] drop-shadow-lg leading-relaxed font-sans">
-                                    Testing the structural logic. Rapid wireframing allowed us to validate the
+                                    Testing the structural logic. Rapid wireframing allowed me to validate the
                                     information architecture and interaction flow of the creation wizard early on.</p>
                                 <a href="https://www.figma.com/proto/lJbbSHQsLn4NLGppNWyQY2/Editor?node-id=160-4597&amp;scaling=scale-down&amp;page-id=23%3A2&amp;starting-point-node-id=160%3A4597"
                                     target="_blank" rel="noopener noreferrer"
@@ -1678,9 +1766,9 @@
                             class="text-accent font-mono text-xs uppercase tracking-widest block mb-4 flex items-center justify-center gap-2">
                             <div class="w-1.5 h-1.5 bg-accent rounded-full"></div> Step 04
                         </span>
-                        <h3 class="text-3xl sm:text-4xl font-serif text-text-primary mb-6 font-bold">Usability
+                        <h3 class="text-3xl sm:text-4xl font-serif text-text-primary mb-6">Usability
                             Observations</h3>
-                        <p class="text-text-primary leading-relaxed text-sm">We conducted iterative testing sessions to
+                        <p class="text-text-primary leading-relaxed text-sm">I conducted iterative testing sessions to
                             observe behavioral friction points in real-time as users navigated the prototype wizard.</p>
                     </div>
 
@@ -1694,7 +1782,7 @@
                                 onerror="this.style.display='none';">
                             <div
                                 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-8 pt-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 text-center">
-                                <h4 class="text-[9px] uppercase tracking-widest text-accent mb-2 font-mono font-bold">
+                                <h4 class="text-[11px] uppercase tracking-widest text-accent mb-2 font-mono font-bold">
                                     Session 01
                                 </h4>
                                 <p
@@ -1712,7 +1800,7 @@
                                 onerror="this.style.display='none';">
                             <div
                                 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-8 pt-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 text-center">
-                                <h4 class="text-[9px] uppercase tracking-widest text-accent mb-2 font-mono font-bold">
+                                <h4 class="text-[11px] uppercase tracking-widest text-accent mb-2 font-mono font-bold">
                                     Session 02
                                 </h4>
                                 <p
@@ -1730,7 +1818,7 @@
                                 onerror="this.style.display='none';">
                             <div
                                 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-8 pt-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 text-center">
-                                <h4 class="text-[9px] uppercase tracking-widest text-accent mb-2 font-mono font-bold">
+                                <h4 class="text-[11px] uppercase tracking-widest text-accent mb-2 font-mono font-bold">
                                     Session 03
                                 </h4>
                                 <p
@@ -1744,29 +1832,29 @@
                 <!-- Three Columns: Onboarding, Creation, Logic, Output -->
                 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <div class="p-6 glass-card">
-                        <span class="text-[9px] font-mono text-accent block mb-2">IA Step 01</span>
-                        <h4 class="font-serif text-text-primary text-sm mb-2 font-bold">Onboarding</h4>
+                        <span class="text-[11px] font-mono text-accent block mb-2">IA Step 01</span>
+                        <h4 class="font-serif text-text-primary text-sm mb-2">Onboarding</h4>
                         <p class="text-xs text-text-secondary leading-relaxed">Establish emotional safety, introducing
                             the
                             MPE translation system simply.</p>
                     </div>
                     <div class="p-6 glass-card">
-                        <span class="text-[9px] font-mono text-accent block mb-2">IA Step 02</span>
-                        <h4 class="font-serif text-text-primary text-sm mb-2 font-bold">Creation Wizard</h4>
+                        <span class="text-[11px] font-mono text-accent block mb-2">IA Step 02</span>
+                        <h4 class="font-serif text-text-primary text-sm mb-2">Creation Wizard</h4>
                         <p class="text-xs text-text-secondary leading-relaxed">Tacit sensory capture using emotional
                             anchors,
                             personal stories, and volume metrics.</p>
                     </div>
                     <div class="p-6 glass-card">
-                        <span class="text-[9px] font-mono text-accent block mb-2">IA Step 03</span>
-                        <h4 class="font-serif text-text-primary text-sm mb-2 font-bold">AI Formulation</h4>
+                        <span class="text-[11px] font-mono text-accent block mb-2">IA Step 03</span>
+                        <h4 class="font-serif text-text-primary text-sm mb-2">AI Formulation</h4>
                         <p class="text-xs text-text-secondary leading-relaxed">A transparent matching cycle detailing
                             *why*
                             raw ingredients represent the text stories.</p>
                     </div>
                     <div class="p-6 glass-card">
-                        <span class="text-[9px] font-mono text-accent block mb-2">IA Step 04</span>
-                        <h4 class="font-serif text-text-primary text-sm mb-2 font-bold">Formula Result</h4>
+                        <span class="text-[11px] font-mono text-accent block mb-2">IA Step 04</span>
+                        <h4 class="font-serif text-text-primary text-sm mb-2">Formula Result</h4>
                         <p class="text-xs text-text-secondary leading-relaxed">Custom presentation of the scent profile,
                             with
                             control to edit weights before buying.</p>
@@ -1778,25 +1866,25 @@
 
 
         <!-- 04 The Solution -->
-        <section id="solution" class="relative py-32 px-6 sm:px-12 bg-primary border-t border-border">
+        <section id="solution" class="relative py-20 px-6 sm:px-12 bg-primary border-t border-border">
             <div class="watermark">04</div>
             <div class="max-w-7xl mx-auto relative z-10">
                 <span class="section-label">04 · The Solution</span>
-                <h2 class="text-3xl sm:text-5xl mb-16 font-serif text-text-primary font-bold">Shifting the Mental Model.
+                <h2 class="text-3xl sm:text-5xl mb-10 font-serif text-text-primary">Shifting the Mental Model.
                 </h2>
 
                 <!-- Video Walkthrough -->
-                <div class="mb-24 flex flex-col gap-6">
+                <div class="mb-16 flex flex-col gap-6 reveal-on-scroll">
                     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                         <div>
-                            <span class="text-[9px] font-mono text-accent uppercase tracking-widest block mb-2 font-bold">High-Fidelity Cinematic Promo</span>
-                            <h3 class="text-2xl sm:text-3xl font-serif text-text-primary font-bold">End-to-End Scent Translation Video</h3>
+                            <span class="text-[11px] font-mono text-accent uppercase tracking-widest block mb-2 font-bold">High-Fidelity Cinematic Promo</span>
+                            <h3 class="text-2xl sm:text-3xl font-serif text-text-primary">End-to-End Scent Translation Video</h3>
                             <p class="text-xs text-text-secondary max-w-md mt-2">
                                 Experience a seamless transition from qualitative memory selection to custom AI-generated fragrance notes.
                             </p>
                         </div>
                         <div>
-                            <a href="youscent-video.html" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 bg-accent/10 border border-accent/20 rounded-full text-[10px] font-bold uppercase tracking-widest text-accent hover:bg-accent hover:text-white transition-all">
+                            <a href="youscent-video.html" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 bg-accent/10 border border-accent/20 rounded-full text-[12px] font-bold uppercase tracking-widest text-accent hover:bg-accent hover:text-white transition-all">
                                 Open in Video Lab ↗
                             </a>
                         </div>
@@ -1809,7 +1897,7 @@
                 </div>
 
                 <!-- Space-y for pivots -->
-                <div class="space-y-24">
+                <div class="space-y-16">
                     <!-- Pair 1 -->
                     <div class="grid lg:grid-cols-2 gap-12 items-center">
                         <div class="flex items-center gap-4">
@@ -1825,9 +1913,9 @@
                         </div>
                         <div>
                             <span
-                                class="text-[9px] font-mono text-accent uppercase tracking-widest block mb-2">Iteration
+                                class="text-[11px] font-mono text-accent uppercase tracking-widest block mb-2">Iteration
                                 01</span>
-                            <h3 class="text-xl font-serif text-text-primary mb-4 font-bold">From inputs forms to emotion
+                            <h3 class="text-xl font-serif text-text-primary mb-4">From inputs forms to emotion
                                 chips</h3>
                             <p class="text-xs text-text-primary leading-relaxed">
                                 Replacing rigid multiple-choice quiz questions with tactile, organic selection anchors
@@ -1840,9 +1928,9 @@
                     <div class="grid lg:grid-cols-2 gap-12 items-center">
                         <div class="space-y-4 lg:order-1 order-2">
                             <span
-                                class="text-[9px] font-mono text-accent uppercase tracking-widest block mb-2">Iteration
+                                class="text-[11px] font-mono text-accent uppercase tracking-widest block mb-2">Iteration
                                 02</span>
-                            <h3 class="text-xl font-serif text-text-primary mb-4 font-bold">From numeric values to
+                            <h3 class="text-xl font-serif text-text-primary mb-4">From numeric values to
                                 spatial presence</h3>
                             <p class="text-xs text-text-primary leading-relaxed">
                                 Eliminating chemical concentration choices (EDT/EDP) and replacing them with a sliding
@@ -1877,9 +1965,9 @@
                         </div>
                         <div>
                             <span
-                                class="text-[9px] font-mono text-accent uppercase tracking-widest block mb-2">Iteration
+                                class="text-[11px] font-mono text-accent uppercase tracking-widest block mb-2">Iteration
                                 03</span>
-                            <h3 class="text-xl font-serif text-text-primary mb-4 font-bold">From transactional checkout
+                            <h3 class="text-xl font-serif text-text-primary mb-4">From transactional checkout
                                 to editorial
                                 reveal</h3>
                             <p class="text-xs text-text-primary leading-relaxed">
@@ -1890,9 +1978,9 @@
                     </div>
                 </div>
 
-                <div class="my-20 border-t border-border"></div>
+                <div class="my-12 border-t border-border"></div>
 
-                <h2 class="text-3xl sm:text-5xl mb-24 font-serif text-text-primary font-bold">An Intimate Mobile &
+                <h2 class="text-3xl sm:text-5xl mb-24 font-serif text-text-primary">An Intimate Mobile &
                     Desktop Experience.
                 </h2>
 
@@ -1908,9 +1996,9 @@
                         </div>
                     </div>
                     <div class="space-y-6">
-                        <span class="text-[9px] font-mono text-accent uppercase tracking-widest block">Step 01:
+                        <span class="text-[11px] font-mono text-accent uppercase tracking-widest block">Step 01:
                             Welcome</span>
-                        <h3 class="text-2xl font-serif text-text-primary font-bold">The Invitation</h3>
+                        <h3 class="text-2xl font-serif text-text-primary">The Invitation</h3>
                         <p class="text-sm text-text-primary leading-relaxed">A clean, high-end editorial entry page sets
                             a
                             luxury tone, ensuring users feel they are embarking on a personal journey rather than
@@ -1920,9 +2008,9 @@
 
                 <div class="grid md:grid-cols-2 gap-16 items-center mb-32">
                     <div class="space-y-6 md:order-1 order-2">
-                        <span class="text-[9px] font-mono text-accent uppercase tracking-widest block">Step 02:
+                        <span class="text-[11px] font-mono text-accent uppercase tracking-widest block">Step 02:
                             Narrative input</span>
-                        <h3 class="text-2xl font-serif text-text-primary font-bold">Tactile Co-Creation</h3>
+                        <h3 class="text-2xl font-serif text-text-primary">Tactile Co-Creation</h3>
                         <p class="text-sm text-text-primary leading-relaxed">Open-text memory inputs and quick tags
                             allow
                             users to write or highlight moments (e.g. "Warm Rain on stones in Kyoto"), establishing
@@ -2171,7 +2259,7 @@
                     </div>
                 </div>
 
-                <div class="my-20 border-t border-border"></div>
+                <div class="my-12 border-t border-border"></div>
 
                 <div class="text-center max-w-2xl mx-auto mb-24 relative z-10">
                     <span
@@ -2179,7 +2267,7 @@
                         Project Lifecycle
                     </span>
                     <h2 class="text-4xl sm:text-5xl mb-6 font-sans text-text-primary font-bold tracking-tight">How the work unfolded.</h2>
-                    <p class="text-text-secondary leading-relaxed text-sm">A look back at the phases of this project.</p>
+                    <p class="text-text-secondary leading-relaxed text-sm">Three phases of the prototype, Nov 2025 – Jan 2026.</p>
                 </div>
 
                 <div class="relative max-w-5xl mx-auto px-4 sm:px-6 mb-32">
@@ -2199,8 +2287,7 @@
                                 class="absolute top-0 right-12 text-[8rem] font-sans font-black text-text-primary/[0.03] -translate-y-1/2 select-none pointer-events-none transition-colors duration-500">
                             </div>
                             <span
-                                class="font-sans font-bold text-accent text-[10px] uppercase tracking-[0.1em] block mb-2 relative z-10">Weeks
-                                01–02</span>
+                                class="font-sans font-bold text-accent text-[12px] tracking-[0.1em] block mb-2 relative z-10">Nov 2025</span>
                             <h4 class="font-sans font-bold text-text-primary text-2xl md:text-3xl mb-6 relative z-10">
                                 Discovery & Synthesis</h4>
                             <div
@@ -2228,8 +2315,7 @@
                                 class="absolute top-0 left-12 text-[8rem] font-sans font-black text-text-primary/[0.03] -translate-y-1/2 select-none pointer-events-none transition-colors duration-500">
                             </div>
                             <span
-                                class="font-sans font-bold text-accent text-[10px] uppercase tracking-[0.1em] block mb-2 relative z-10">Weeks
-                                05–06</span>
+                                class="font-sans font-bold text-accent text-[12px] tracking-[0.1em] block mb-2 relative z-10">Dec 2025</span>
                             <h4 class="font-sans font-bold text-text-primary text-2xl md:text-3xl mb-6 relative z-10">
                                 Framework Development</h4>
                             <div
@@ -2257,8 +2343,7 @@
                                 class="absolute top-0 right-12 text-[8rem] font-sans font-black text-text-primary/[0.03] -translate-y-1/2 select-none pointer-events-none transition-colors duration-500">
                             </div>
                             <span
-                                class="font-sans font-bold text-accent text-[10px] uppercase tracking-[0.1em] block mb-2 relative z-10">Weeks
-                                09–10</span>
+                                class="font-sans font-bold text-accent text-[12px] tracking-[0.1em] block mb-2 relative z-10">Jan 2026</span>
                             <h4 class="font-sans font-bold text-text-primary text-2xl md:text-3xl mb-6 relative z-10">
                                 Validation & Testing</h4>
                             <div
@@ -2291,7 +2376,7 @@
                         </svg>
                     </div>
                     <div class="flex flex-col">
-                        <span class="text-[9px] uppercase tracking-widest text-text-secondary">Go Back</span>
+                        <span class="text-[11px] uppercase tracking-widest text-text-secondary">Go Back</span>
                         <span class="font-sans text-sm text-text-primary group-hover:text-accent">Portfolio</span>
                     </div>
                 </a>
@@ -2301,19 +2386,19 @@
     </main>
 
     <!-- Footer -->
-    <footer class="relative py-32 px-6 bg-[#38261A] text-[#F3E8E0] overflow-hidden">
+    <footer class="relative py-20 px-6 bg-[#38261A] text-[#F3E8E0] overflow-hidden">
         <div class="max-w-5xl mx-auto text-center relative z-10">
             <!-- Brand & Tagline -->
-            <div class="mb-24 flex flex-col items-center">
-                <div class="flex justify-center mb-12">
+            <div class="mb-16 flex flex-col items-center">
+                <div class="flex justify-center mb-8">
                     <img src="logo.svg?v=6" alt="YouScent Logo"
-                        class="logo-img h-24 w-auto object-contain rounded-2xl shadow-xl"
+                        class="logo-img h-20 w-auto object-contain rounded-2xl shadow-xl"
                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
                     <span class="hidden font-sans font-bold text-4xl tracking-tight uppercase">YouScent</span>
                 </div>
 
                 <h2
-                    class="font-sans font-bold text-3xl sm:text-4xl lg:text-5xl italic tracking-tight leading-tight mb-8">
+                    class="font-serif text-3xl sm:text-4xl lg:text-5xl italic tracking-tight leading-tight mb-8">
                     "The nose remembers what <br class="hidden sm:block">the eyes forget."
                 </h2>
                 <div class="w-16 h-[2px] bg-accent mx-auto"></div>
@@ -2321,7 +2406,7 @@
 
             <div
                 class="flex flex-col md:flex-row items-center justify-between gap-8 border-t border-[#4A3525] pt-12 text-xs">
-                <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#D6C4B3]">Standalone UX Case
+                <span class="text-[12px] uppercase tracking-[0.2em] font-bold text-[#D6C4B3]">Standalone UX Case
                     Study</span>
 
                 <a href="youscent-app.html"
@@ -2336,7 +2421,7 @@
                     </span>
                 </a>
 
-                <span class="text-[10px] uppercase tracking-[0.2em] font-bold text-[#D6C4B3]">Designed by Salah-eddine
+                <span class="text-[12px] uppercase tracking-[0.2em] font-bold text-[#D6C4B3]">Designed by Salah-eddine
                     Lafnouche · 2026</span>
             </div>
 
@@ -2437,48 +2522,68 @@
             }
         }
 
-        // Simple Intersection Observer to apply fade effects
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('opacity-100', 'translate-y-0');
-                    entry.target.classList.remove('opacity-0', 'translate-y-6');
+        // Portfolio shell passes ?embed=1 so we show a single top chrome (← Projects)
+        if (new URLSearchParams(window.location.search).get('embed') === '1') {
+            document.documentElement.classList.add('is-embedded');
+        }
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function revealEl(el) {
+            el.classList.add('opacity-100', 'translate-y-0');
+            el.classList.remove('opacity-0', 'translate-y-6');
+        }
+
+        // Safer reveals: narrow selectors, never hide H2s, unobserve after reveal
+        if (!prefersReducedMotion) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        revealEl(entry.target);
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.01, rootMargin: '0px 0px -8% 0px' });
+
+            document.querySelectorAll('.reveal-on-scroll, .glass-card:not(.stat-card)').forEach(el => {
+                // Skip anything already in (or near) the first viewport
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.9) {
+                    return;
+                }
+                el.classList.add('opacity-0', 'translate-y-6', 'transition-all', 'duration-700', 'ease-out');
+                revealObserver.observe(el);
+            });
+
+            const statsObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            revealEl(entry.target);
+                            const progressEl = entry.target.querySelector('.stat-progress');
+                            if (progressEl && !progressEl.classList.contains('filled')) {
+                                progressEl.classList.add('filled');
+                                progressEl.style.width = progressEl.dataset.targetWidth;
+                            }
+                        }, Number(entry.target.dataset.delay) || 0);
+                        statsObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+
+            document.querySelectorAll('.stat-card').forEach((el, index) => {
+                el.classList.add('opacity-0', 'translate-y-6', 'transition-all', 'duration-700', 'ease-out');
+                el.dataset.delay = String(index * 120);
+                statsObserver.observe(el);
+            });
+        } else {
+            document.querySelectorAll('.stat-card .stat-progress').forEach(progressEl => {
+                if (progressEl.dataset.targetWidth) {
+                    progressEl.style.width = progressEl.dataset.targetWidth;
+                    progressEl.classList.add('filled');
                 }
             });
-        }, { threshold: 0.05 });
-
-        document.querySelectorAll('section > div > div, section > div > h2, .glass-card:not(.stat-card)').forEach(el => {
-            el.classList.add('opacity-0', 'translate-y-6', 'transition-all', 'duration-1000', 'ease-out');
-            observer.observe(el);
-        });
-
-        // Advanced Observer for Stat Cards (Staggered + Progress Bars)
-        const statsObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    // Staggered fade in
-                    setTimeout(() => {
-                        entry.target.classList.add('opacity-100', 'translate-y-0');
-                        entry.target.classList.remove('opacity-0', 'translate-y-6');
-
-                        // Animate progress bars
-                        const progressEl = entry.target.querySelector('.stat-progress');
-                        if (progressEl && !progressEl.classList.contains('filled')) {
-                            progressEl.classList.add('filled');
-                            progressEl.style.width = progressEl.dataset.targetWidth;
-                        }
-                    }, entry.target.dataset.delay || 0);
-
-                    statsObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.2 });
-
-        document.querySelectorAll('.stat-card').forEach((el, index) => {
-            el.classList.add('opacity-0', 'translate-y-6', 'transition-all', 'duration-1000', 'ease-out');
-            el.dataset.delay = index * 150; // 150ms stagger
-            statsObserver.observe(el);
-        });
+        }
 
         // Intersection Observer for autoplaying/pausing the promo video iframe
         const promoIframe = document.getElementById('promo-video-iframe');

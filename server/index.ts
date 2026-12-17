@@ -11,6 +11,7 @@ import {
   parseContactBody,
   trustedClientIp,
 } from '../lib/contact.ts';
+import { handleMcpHttpBody, mcpDescriptor } from '../lib/mcp.ts';
 
 dotenv.config();
 
@@ -95,183 +96,13 @@ app.post('/api/contact', async (req: Request, res: Response) => {
 });
 
 // --- MCP (SEP-1649 / streamable-http JSON-RPC surface) ---
-const MCP_SITE = 'https://salaheddinelafnouche.com';
-
-const mcpProfile = {
-  name: 'Salaheddine Lafnouche',
-  role: 'Product Designer',
-  location: 'Khemisset, Morocco',
-  url: MCP_SITE,
-  sameAs: [
-    'https://www.linkedin.com/in/salah-eddine-lafnouche-66881525b',
-    'https://www.behance.net/salah-elafnouc',
-    'https://dribbble.com/salah-elafnouc',
-    'https://www.credly.com/badges/aee2e68f-151f-4859-891a-6eafb2865cf8/public_url',
-  ],
-};
-
-const mcpProjects = [
-  {
-    id: 'hiking-mode',
-    title: 'Google Maps Hiking Mode',
-    role: 'UX Designer',
-    summary:
-      'Unsolicited concept, not affiliated with Google. A Hiking travel mode for multi-day trips: trail-first map, corridor, day plan, offline pack, and bailout points, built as a clickable React prototype.',
-    url: `${MCP_SITE}/hiking-mode`,
-  },
-  {
-    id: 'youscent-saas',
-    title: 'YouScent SaaS',
-    role: 'Product Designer',
-    summary:
-      'A four-step compose flow turns a memory into a formula, and a perfumer can claim the brief.',
-    url: `${MCP_SITE}/youscent-saas`,
-  },
-  {
-    id: 'youscent',
-    title: 'YouScent',
-    role: 'Product Designer',
-    summary:
-      'Emotion-led fragrance discovery, researched and tested with 12 participants.',
-    url: `${MCP_SITE}/youscent`,
-  },
-  {
-    id: 'tech4u',
-    title: 'Tech4U',
-    role: 'Founder & UX Designer',
-    summary:
-      'Soft Program lets a learner set up to 9 low-pressure days a month. On those days the home screen hides the countdown and the progress chart.',
-    url: `${MCP_SITE}/tech4u`,
-  },
-];
-
-const mcpContact = {
-  email: 'portfolio@salaheddinelafnouche.com',
-  telephone: '+212629335434',
-  contactUrl: `${MCP_SITE}/contact`,
-};
-
-const mcpTools = [
-  {
-    name: 'get_profile',
-    description: "Returns Salaheddine Lafnouche's name, role, location, and profile links.",
-    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-  },
-  {
-    name: 'list_projects',
-    description: 'Returns featured case studies with summaries and URLs.',
-    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-  },
-  {
-    name: 'get_contact',
-    description: 'Returns email, phone, and contact page URL.',
-    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
-  },
-];
-
-function mcpToolResult(data: unknown) {
-  return {
-    content: [{ type: 'text', text: JSON.stringify(data, null, 2) }],
-  };
-}
-
-function executeMcpTool(name: string) {
-  switch (name) {
-    case 'get_profile':
-      return mcpToolResult(mcpProfile);
-    case 'list_projects':
-      return mcpToolResult({ projects: mcpProjects });
-    case 'get_contact':
-      return mcpToolResult(mcpContact);
-    default:
-      return null;
-  }
-}
-
-function handleMcpJsonRpc(body: { jsonrpc?: string; id?: string | number | null; method?: string; params?: Record<string, unknown> }) {
-  const id = body.id ?? null;
-  const method = body.method;
-
-  if (method === 'initialize') {
-    return {
-      jsonrpc: '2.0',
-      id,
-      result: {
-        protocolVersion: '2025-06-18',
-        capabilities: { tools: {} },
-        serverInfo: {
-          name: 'salaheddinelafnouche-portfolio',
-          version: '1.0.0',
-        },
-      },
-    };
-  }
-
-  if (method === 'notifications/initialized' || method === 'initialized') {
-    return { jsonrpc: '2.0', id, result: {} };
-  }
-
-  if (method === 'tools/list') {
-    return {
-      jsonrpc: '2.0',
-      id,
-      result: { tools: mcpTools },
-    };
-  }
-
-  if (method === 'tools/call') {
-    const params = body.params || {};
-    const name = typeof params.name === 'string' ? params.name : '';
-    const result = executeMcpTool(name);
-    if (!result) {
-      return {
-        jsonrpc: '2.0',
-        id,
-        error: { code: -32602, message: `Unknown tool: ${name}` },
-      };
-    }
-    return { jsonrpc: '2.0', id, result };
-  }
-
-  if (method === 'ping') {
-    return { jsonrpc: '2.0', id, result: {} };
-  }
-
-  return {
-    jsonrpc: '2.0',
-    id,
-    error: { code: -32601, message: `Method not found: ${method ?? 'undefined'}` },
-  };
-}
-
 app.get('/api/mcp', (_req: Request, res: Response) => {
-  res.json({
-    name: 'salaheddinelafnouche-portfolio',
-    version: '1.0.0',
-    protocolVersion: '2025-06-18',
-    transport: 'streamable-http',
-    tools: mcpTools.map((t) => t.name),
-    documentationUrl: `${MCP_SITE}/llms.txt`,
-    serverCard: `${MCP_SITE}/.well-known/mcp/server-card.json`,
-  });
+  res.json(mcpDescriptor());
 });
 
 app.post('/api/mcp', (req: Request, res: Response) => {
-  const body = req.body;
-
-  if (Array.isArray(body)) {
-    return res.json(body.map((item) => handleMcpJsonRpc(item || {})));
-  }
-
-  if (body && typeof body === 'object') {
-    return res.json(handleMcpJsonRpc(body));
-  }
-
-  return res.status(400).json({
-    jsonrpc: '2.0',
-    id: null,
-    error: { code: -32700, message: 'Parse error: expected JSON-RPC object or batch' },
-  });
+  const result = handleMcpHttpBody(req.body);
+  return res.status(result.status).json(result.payload);
 });
 
 app.listen(PORT, () => {

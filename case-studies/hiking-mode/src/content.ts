@@ -124,7 +124,7 @@ export const interviewGuide = {
           question:
             "Tell me about a time navigation or day planning went wrong in steep, remote, or unsigned terrain.",
           probes: [
-            "Wrong fork, elevation surprise, dry water, offline gap, or no bailout?",
+            "Wrong fork, elevation surprise, a dry water source, offline gap, or no bailout?",
             "What information were you missing in that moment?",
             "How did you recover, and what did it cost you (time, water, nerves)?",
           ],
@@ -269,7 +269,7 @@ export const surveyResearch = {
       id: "S4",
       theme: "Stress events · RQ2",
       prompt:
-        "Which caused the most stress on trail? Pick up to 3: wrong junction, harder elevation, dry water, no bailout, map unavailable offline, conflicting apps, weather without a plan",
+        "Which caused the most stress on trail? Pick up to 3: wrong junction, harder elevation, a dry water source, no bailout, map unavailable offline, conflicting apps, no weather plan",
       metric: "Top-3 selection rate per failure mode among backpacker-primary",
     },
     {
@@ -330,7 +330,7 @@ export const surveyResearch = {
     ],
     codingFocus: [
       "Abandonment phrases: “switched to…”, “Maps took me off trail”, “useless after trailhead”",
-      "Failure modes: wrong turn, no offline, dry water, elevation surprise, no bailout",
+      "Failure modes: wrong turn, no offline, a dry water source, elevation surprise, no bailout",
       "Trust language: roads vs dirt; “would never rely on Maps in the mountains”",
       "Day-commit cues: miles, gain, water, camp, weather before sleep",
       "Consolidation desire: “wish Maps did hiking”, “too many apps”",
@@ -726,7 +726,7 @@ export const learnings = [
     id: "L2",
     title: "Stress drivers beat discovery",
     audience: "For product & eng",
-    body: "Wrong junctions, offline gaps, dry water, and missing bailouts beat “find a scenic trail.” Scope followed: continuity and exits first; discovery later.",
+    body: "Wrong junctions, offline gaps, dry water sources, and missing bailouts beat “find a scenic trail.” Scope followed: continuity and exits first; discovery later.",
     stealThis:
       "Rank stress before delight; ship what reduces fear on the hard path.",
   },
@@ -836,7 +836,7 @@ export const empathyMap = {
   ],
   thinks: [
     "Specialty apps are more trustworthy on dirt than Maps.",
-    "Wrong fork or dry water can cost a whole day.",
+    "Wrong fork or a dry water source can cost a whole day.",
   ],
   does: [
     "Plans in FarOut / AllTrails / GPX; uses Maps for town and parking.",
@@ -1042,7 +1042,7 @@ export const happyPaths = [
     theme: "T2",
     need: "Choose the right spur without app-switching",
     outcome:
-      "At an unsigned or snow-covered junction, footpaths stay readable, conflicts are labeled, and foreign blaze systems have a legend, one map, one clear recommended line.",
+      "At an unsigned or snow-covered junction, footpaths stay readable, conflicts are labeled, and foreign blaze systems have a legend — one map, one clear recommended line.",
     features: [
       "Trail-first footpaths with junction emphasis",
       "GPX vs Maps conflict callout with a clear recommended line",

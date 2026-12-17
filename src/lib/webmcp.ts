@@ -1,4 +1,5 @@
 import { CONTACT as CONTACT_DATA, IDENTITY, SITE_URL } from '../data/contact';
+import { PROJECTS as portfolioProjects } from '../data/projects';
 
 const SITE = SITE_URL;
 
@@ -15,40 +16,13 @@ const PROFILE = {
   ],
 };
 
-const PROJECTS = [
-  {
-    id: 'hiking-mode',
-    title: 'Google Maps Hiking Mode',
-    role: 'UX Designer',
-    summary:
-      'Unsolicited concept, not affiliated with Google. A Hiking travel mode for multi-day trips: trail-first map, corridor, day plan, offline pack, and bailout points, built as a clickable React prototype.',
-    url: `${SITE}/hiking-mode`,
-  },
-  {
-    id: 'youscent-saas',
-    title: 'YouScent SaaS',
-    role: 'Product Designer',
-    summary:
-      'A four-step compose flow turns a memory into a formula, and a perfumer can claim the brief.',
-    url: `${SITE}/youscent-saas`,
-  },
-  {
-    id: 'youscent',
-    title: 'YouScent',
-    role: 'Product Designer',
-    summary:
-      'Emotion-led fragrance discovery, researched and tested with 12 participants.',
-    url: `${SITE}/youscent`,
-  },
-  {
-    id: 'tech4u',
-    title: 'Tech4U',
-    role: 'Founder & UX Designer',
-    summary:
-      'Soft Program lets a learner set up to 9 low-pressure days a month. On those days the home screen hides the countdown and the progress chart.',
-    url: `${SITE}/tech4u`,
-  },
-];
+const PROJECTS = portfolioProjects.map((project) => ({
+  id: project.id,
+  title: project.title,
+  role: project.role,
+  summary: project.description,
+  url: `${SITE}${project.link}`,
+}));
 
 const CONTACT = {
   email: CONTACT_DATA.email,

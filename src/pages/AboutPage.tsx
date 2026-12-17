@@ -280,7 +280,7 @@ export const AboutPage: React.FC = () => {
             </div>
 
             <p className="about-hero-bio-lead">
-              Google-certified Product Designer applying military precision to build accessible, research-led products.
+              Google UX Design certified Product Designer applying military precision to build accessible, research-led products.
             </p>
 
             <ul className="about-hero-facts" role="list">
@@ -296,7 +296,7 @@ export const AboutPage: React.FC = () => {
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
-                Google UX Certified
+                Google UX Design certified
               </li>
               <li className="hero-fact">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -312,7 +312,7 @@ export const AboutPage: React.FC = () => {
                   <polyline points="2 17 12 22 22 17" />
                   <polyline points="2 12 12 17 22 12" />
                 </svg>
-                3 Yrs Military Instructor
+                3 Yrs Teaching · Military Cohorts
               </li>
             </ul>
           </Reveal>
@@ -371,7 +371,7 @@ export const AboutPage: React.FC = () => {
                 <span className="who-iam-arc-phase">Now</span>
               </div>
               <p className="who-iam-arc-text">
-                Today I&rsquo;m a Google-certified product designer shipping 0-to-1 work across AI, fragrance discovery, and adaptive learning.
+                Today I&rsquo;m a Google UX Design certified product designer shipping 0-to-1 work across AI, fragrance discovery, and adaptive learning.
               </p>
             </li>
           </RevealStagger>
@@ -547,10 +547,10 @@ export const AboutPage: React.FC = () => {
           <Reveal as="blockquote" className="testimonial-glass-card">
             <div className="testimonial-quote-mark" aria-hidden="true">“</div>
             <p className="testimonial-quote">
-              "It's really cool, especially with the sketchy style of the fonts and graphics. I also noticed the accessibility features, and they’re clearly well thought out. Great job on that."
+              It's really cool, especially with the sketchy style of the fonts and graphics. I also noticed the accessibility features, and they’re clearly well thought out. Great job on that.
             </p>
             <footer className="testimonial-author">
-              Velika, UX Designer at Coursera Community
+              Velika · UX designer, met via the Coursera community
             </footer>
           </Reveal>
         </div>

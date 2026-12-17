@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { CONTACT, IDENTITY, SITE_URL } from '../data/contact';
+import { YOUSCENT_ATELIER, YOUSCENT_CONSUMER } from '../data/youscentScan';
 import { useTheme } from '../hooks/useTheme';
 
 export const ResumePage: React.FC = () => {
@@ -75,7 +76,7 @@ export const ResumePage: React.FC = () => {
         {/* Summary */}
         <section style={{ marginBottom: '14px' }}>
           <p style={{ fontSize: '12.5px', lineHeight: 1.5, fontStyle: 'italic', color: 'var(--ink-soft)' }}>
-            <strong>{IDENTITY.title}</strong> who takes 0-to-1 products from <strong>discovery</strong> and <strong>user research</strong> through <strong>user journeys</strong>, <strong>wireframes</strong>, and accessible <strong>Figma prototypes</strong> — plus clickable React builds when validation needs to be real. Google UX Design certified. Builds <strong>visual design</strong> and <strong>design systems</strong> designed to <strong>WCAG 2.1 AA</strong>.
+            <strong>{IDENTITY.title}</strong> who takes 0-to-1 products from <strong>discovery</strong> and <strong>user research</strong> through <strong>user journeys</strong>, <strong>wireframes</strong>, and accessible <strong>Figma prototypes</strong> — plus clickable React builds when validation needs to be real. Google UX Design certified. Builds <strong>visual design</strong> and <strong>design systems</strong> to <strong>WCAG 2.1 AA</strong>.
           </p>
         </section>
 
@@ -91,11 +92,11 @@ export const ResumePage: React.FC = () => {
             <div className="entry-date">02/2026 – Present</div>
             <div className="entry-content">
               <div className="entry-title-line">
-                <span className="entry-role">Product Designer</span>
+                <span className="entry-role">{YOUSCENT_ATELIER.role}</span>
                 <span className="entry-pipe">|</span>
                 <span className="entry-org">YouScent Digital Perfume Atelier</span>
               </div>
-              <p className="entry-desc">Two-sided atelier for memory-led formulas and perfumer briefs</p>
+              <p className="entry-desc">{YOUSCENT_ATELIER.resumeDesc}</p>
               <ul className="entry-bullets">
                 <li>Designed end to end a <strong>two-sided atelier</strong> where a memory and up to three archetype colors become an exact formula sealed with a <strong>verification hash</strong>.</li>
                 <li>Simplified the perfumer <strong>user journey</strong> so a brief can be claimed and blended by hand.</li>
@@ -108,11 +109,11 @@ export const ResumePage: React.FC = () => {
             <div className="entry-date">11/2025 – 01/2026</div>
             <div className="entry-content">
               <div className="entry-title-line">
-                <span className="entry-role">Product Designer</span>
+                <span className="entry-role">{YOUSCENT_CONSUMER.role}</span>
                 <span className="entry-pipe">|</span>
                 <span className="entry-org">YouScent</span>
               </div>
-              <p className="entry-desc">AI Fragrance Discovery Platform (Consumer App)</p>
+              <p className="entry-desc">{YOUSCENT_CONSUMER.resumeDesc}</p>
               <ul className="entry-bullets">
                 <li>Simplified a discovery <strong>user journey</strong> with an <strong>emotion-driven input model</strong> that replaces fragrance jargon with memory-based prompts.</li>
                 <li>Led <strong>user research</strong> with <strong>12 participants</strong> across four user segments and audited <strong>4 competitors</strong> to find where fragrance discovery breaks down.</li>

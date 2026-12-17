@@ -1,3 +1,5 @@
+import { YOUSCENT_ATELIER, YOUSCENT_CONSUMER } from './youscentScan';
+
 export interface ImpactMetric {
   value: string;
   label: string;
@@ -44,27 +46,27 @@ export const PROJECTS: Project[] = [
     thumb: '/assets/hiking-mode-thumb.png',
     initials: 'HM',
     keyResults: [
-      'Four hypothetical clusters from a designed online interview party with five coded seats. Not fieldwork. The survey has not been fielded.',
+      'Research artifacts are simulated, not fielded: a scripted five-seat interview party (P1–P5), four hypothetical clusters, and a written survey that has not been run.',
       '8 low-fi wireframes and an 8-screen clickable React prototype covering three key paths.',
       'A lighter Day/Weekend preset so day hikers are not blocked by multi-day density.',
     ],
-    deliverables: ['Research Plan', 'Hypothetical Interview Party', 'Interview Guide and Survey', 'Low-fi Wireframes WF01–08', 'Hi-Fi React Prototype', 'Narrative Case Study Site'],
+    deliverables: ['Research Plan', 'Scripted Interview Party (simulated, not run)', 'Interview Guide and Survey', 'Low-fi Wireframes WF01–08', 'Hi-Fi React Prototype', 'Narrative Case Study Site'],
   },
   {
     id: 'youscent-saas',
     num: '02',
     title: 'YouScent SaaS',
     subtitle: 'Digital Perfume Atelier & Perfumer Marketplace',
-    role: 'Product Designer',
-    date: 'Feb 2026 – Present',
-    description: 'A four-step compose flow turns a memory into a formula, and a perfumer can claim the brief.',
+    role: YOUSCENT_ATELIER.role,
+    date: YOUSCENT_ATELIER.date,
+    description: YOUSCENT_ATELIER.description,
     problem: 'Custom fragrance sat behind perfumery jargon and a closed atelier. People could describe a memory, but they could not turn it into a formula a perfumer could claim.',
     solution: 'Designed two doors into one atelier: a four-step compose flow (memory, archetypes, setting, formula) and a brief marketplace with published perfumer plans.',
     impactMetric: {
       value: '4 steps',
       label: 'Memory to formula',
     },
-    tags: ['Interaction Design', 'Prototype', 'Marketplace'],
+    tags: ['Interaction Design', 'Shipped', 'Marketplace'],
     category: 'AI & Emotion SaaS',
     link: '/youscent-saas',
     thumb: '/assets/youscent-saas-thumb.png',
@@ -81,9 +83,9 @@ export const PROJECTS: Project[] = [
     num: '03',
     title: 'YouScent',
     subtitle: 'AI Fragrance Discovery Platform (Consumer App)',
-    role: 'Product Designer',
-    date: 'Nov 2025 – Jan 2026',
-    description: 'Emotion-led fragrance discovery, researched and tested with 12 participants.',
+    role: YOUSCENT_CONSUMER.role,
+    date: YOUSCENT_CONSUMER.date,
+    description: YOUSCENT_CONSUMER.description,
     problem: 'Fragrance jargon made discovery hard for shoppers who could describe a memory but not a note pyramid.',
     solution: 'Designed an emotion-driven discovery flow that turns memories into AI fragrance prompts, and tested it with a Figma prototype.',
     impactMetric: {
@@ -122,9 +124,9 @@ export const PROJECTS: Project[] = [
     thumb: '/assets/tech4u-thumb.png',
     initials: 'T4',
     keyResults: [
-      'In the research for this project, learners with irregular schedules had dropped out of fixed-pace courses.',
-      'Soft Program lets a learner set up to 9 low-pressure days a month. On those days the home countdown and the progress chart are hidden.',
-      'Testing moved navigation to a bottom tab bar, and body text to white on near-black.',
+      'Research with learners who had left fixed-pace courses; findings kept qualitative (no participant count in the notes).',
+      'Soft Program prototype: 9-day monthly cap; countdown and progress chart hidden on low-pressure days.',
+      'Usability sessions moved navigation to a bottom tab bar and body text to white on near-black.',
     ],
     deliverables: ['Design System', 'Adaptive Pacing Flow', 'User Research', 'High-Fi Prototypes'],
   },

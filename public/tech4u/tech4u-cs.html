@@ -33,6 +33,7 @@
         <span>Tech4U</span>
       </a>
       <div class="nav-links">
+        <a href="#record">Record</a>
         <a href="#problem">Problem</a>
         <a href="#research">Research</a>
         <a href="#solution">Solution</a>
@@ -85,20 +86,44 @@
         </div>
       </div>
 
-      <div class="bento-card fade-up"
-        style="background: var(--card); flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; padding: 32px 48px;">
-        <div>
-          <span class="label label-light" style="font-size: 0.8rem;">Role</span>
-          <p style="margin: 0; font-weight: 800;">Founder &amp; UX Designer</p>
+      <div id="record" class="record">
+        <span class="label label-light">The record</span>
+        <h2 style="font-size: clamp(1.8rem, 4vw, 3rem); max-width: 18ch;">Who did the work, when, and what is live.</h2>
+        <p style="max-width: 720px;">This case is the Soft Program prototype. It is not a shipped course platform.</p>
+        <div class="record-facts">
+          <div class="bento-card" style="background: var(--card); color: var(--text-main); padding: 32px;">
+            <span class="label label-light" style="font-size: 0.8rem;">Who</span>
+            <p style="margin: 0; font-size: 1.05rem;">Salaheddine Lafnouche. Founder and UX designer. Learners in the research informed the work. They did not design or build it. The notes do not record a participant count.</p>
+          </div>
+          <div class="bento-card" style="background: var(--yellow); color: var(--text-dark); padding: 32px;">
+            <span class="label label-dark" style="font-size: 0.8rem;">When</span>
+            <p style="margin: 0; font-size: 1.05rem;">Jun 2025 – Oct 2025. Tools in the prototype: Figma, React, and Gemini.</p>
+          </div>
+          <div class="bento-card" style="background: var(--coral); color: var(--text-dark); padding: 32px;">
+            <span class="label label-dark" style="font-size: 0.8rem;">Live</span>
+            <p style="margin: 0; font-size: 1.05rem; font-weight: 800;">Not live. Soft Program is in the coded prototype and the lo-fi Figma file.</p>
+          </div>
         </div>
-        <div>
-          <span class="label label-light" style="font-size: 0.8rem;">Timeline</span>
-          <p style="margin: 0; font-weight: 800;">Jun 2025 – Oct 2025</p>
+        <div class="grid-2">
+          <div class="bento-card" style="background: var(--card); color: var(--text-main); padding: 32px;">
+            <h3 style="font-size: 1.25rem;">In this prototype</h3>
+            <ul class="record-list">
+              <li>A learner can set up to 9 low-pressure days a month.</li>
+              <li>On those days the home screen hides the countdown and the progress chart.</li>
+              <li>Usability sessions replaced a nested menu with a bottom tab bar: Home, Search, Learn, Profile.</li>
+              <li>Body text is white on near-black. The yellow, green, and coral cards use dark text.</li>
+            </ul>
+          </div>
+          <div class="bento-card" style="background: var(--card); color: var(--text-main); padding: 32px;">
+            <h3 style="font-size: 1.25rem;">Not in the prototype</h3>
+            <ul class="record-list">
+              <li>A menstrual-cycle input was sketched and left out.</li>
+              <li>The contrast toggle is a prototype control. It applies a 1.2 contrast filter. It is not a shipped setting.</li>
+              <li>There is no live course product. The thing to open is the prototype.</li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <span class="label label-light" style="font-size: 0.8rem;">Stack</span>
-          <p style="margin: 0; font-weight: 800;">Figma, React, Gemini</p>
-        </div>
+        <a href="Tech4U.html?screen=home&amp;softMode=true" class="btn-primary" style="margin-top: 24px; align-self: flex-start;">Open the prototype</a>
       </div>
     </div>
   </section>
@@ -160,7 +185,7 @@
       </div>
 
       <h3 class="mt-10 mb-6 fade-up">Where Coursera and Udemy stop</h3>
-      <p class="fade-up" style="max-width: 760px;">Udemy is self-paced. Many Coursera courses let a learner reset a deadline. Neither product changes the home screen on a low-energy day. Soft Mode does: the countdown comes off, and the progress chart is hidden.</p>
+      <p class="fade-up" style="max-width: 760px;">Udemy is self-paced. Many Coursera courses let a learner reset a deadline. Neither product changes the home screen on a low-energy day. Soft Program does: the countdown comes off, and the progress chart is hidden. (The in-product toggle is labeled Soft Mode.)</p>
       <div class="table-wrapper fade-up mb-10">
         <table class="gap-table">
           <thead>
@@ -203,8 +228,8 @@
           <div class="bento-card mb-6 fade-up" style="background: var(--bg); color: var(--text-main); padding: 40px;">
             <h3 style="color: var(--purple);">The rule</h3>
             <p style="margin-bottom: 16px; font-size: 1.125rem;">Settings cap the month at 9 days. The slider stops at 9.</p>
-            <p style="margin-bottom: 16px; font-size: 1.125rem;">On a low-pressure day, Soft Mode removes the home countdown.</p>
-            <p style="margin: 0; font-size: 1.125rem;">On that same day, Soft Mode hides the progress chart.</p>
+            <p style="margin-bottom: 16px; font-size: 1.125rem;">On a low-pressure day, Soft Program removes the home countdown.</p>
+            <p style="margin: 0; font-size: 1.125rem;">On that same day, Soft Program hides the progress chart.</p>
           </div>
         </div>
       </div>
@@ -363,7 +388,7 @@
             <h3 style="color: var(--yellow);">What I changed</h3>
             <ul style="list-style: none; padding: 0;">
               <li style="margin-bottom: 16px; font-size: 1.125rem;"><strong>Bottom tab bar.</strong> The first menu was nested. I replaced it with a flat bottom tab bar: Home, Search, Learn, Profile.</li>
-              <li style="margin-bottom: 16px; font-size: 1.125rem;"><strong>Quieter Soft Mode home.</strong> On a low-pressure day the countdown and the progress chart come off the home screen.</li>
+              <li style="margin-bottom: 16px; font-size: 1.125rem;"><strong>Quieter Soft Program home.</strong> On a low-pressure day the countdown and the progress chart come off the home screen.</li>
               <li style="font-size: 1.125rem;"><strong>Higher-contrast palette.</strong> Some colors were hard to read. Body text moved to white on near-black, and the light accent cards use dark text.</li>
             </ul>
           </div>
