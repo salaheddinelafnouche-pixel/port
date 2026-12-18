@@ -15,6 +15,6 @@ export const IDENTITY = {
   name: 'Salaheddine Lafnouche',
   title: 'Product Designer',
   oneLiner:
-    'Product designer who takes 0-to-1 products from research and journeys to accessible Figma prototypes — and clickable React builds when validation needs to be real.',
+    'Research-led 0-to-1 product design. See the case studies below.',
   location: 'Khemisset, Morocco',
 } as const;

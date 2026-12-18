@@ -76,7 +76,7 @@ export const ResumePage: React.FC = () => {
         {/* Summary */}
         <section style={{ marginBottom: '14px' }}>
           <p style={{ fontSize: '12.5px', lineHeight: 1.5, fontStyle: 'italic', color: 'var(--ink-soft)' }}>
-            <strong>{IDENTITY.title}</strong> who takes 0-to-1 products from <strong>discovery</strong> and <strong>user research</strong> through <strong>user journeys</strong>, <strong>wireframes</strong>, and accessible <strong>Figma prototypes</strong> — plus clickable React builds when validation needs to be real. Google UX Design certified. Builds <strong>visual design</strong> and <strong>design systems</strong> to <strong>WCAG 2.1 AA</strong>.
+            <strong>{IDENTITY.title}</strong> who grounds 0-to-1 products in <strong>user research</strong>, <strong>interviews</strong>, <strong>journey mapping</strong>, and <strong>usability testing</strong> with real participants, then carries the evidence through <strong>wireframes</strong> and accessible <strong>Figma prototypes</strong>, plus clickable React builds when validation needs to be real. Google UX Design certified. Builds <strong>visual design</strong> and <strong>design systems</strong> to <strong>WCAG 2.1 AA</strong>.
           </p>
         </section>
 
