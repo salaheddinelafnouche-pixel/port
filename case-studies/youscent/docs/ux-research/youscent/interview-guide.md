@@ -1,6 +1,6 @@
 # Interview guide: YouScent
 
-Status: **Synthesized / Hypothesis** — script for representative research. Not a recording of live fieldwork.
+Status: **Interview script used for the live n=12 discovery round** — this file is the guide, not a transcript.
 
 Expands the four core protocol questions shown on the live case study into a full semi-structured guide with warm-ups and probes.
 

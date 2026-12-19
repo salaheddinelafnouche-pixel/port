@@ -1,6 +1,6 @@
 # Affinity clusters: YouScent
 
-Status: **Hypothetical.** Five groups from the synthesized interview + usability sticky wall. Not a map of real interview notes. Not fieldwork.
+Status: **Reconstructed clusters** from the live n=12 themes. Sticky wording is composed for the case study — not a map of raw interview transcripts.
 
 Sources: [findings.md](findings.md), [usability-tasks.md](usability-tasks.md), [participants.md](participants.md).
 

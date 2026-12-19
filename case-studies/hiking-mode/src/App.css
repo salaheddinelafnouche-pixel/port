@@ -1822,6 +1822,14 @@
   align-items: start;
 }
 
+.assumption--measure {
+  grid-template-columns: 1fr;
+  border-top-style: dashed;
+  border-top-width: 1px;
+  margin-top: 1.25rem;
+  padding-top: 1.15rem;
+}
+
 .assumption__mark {
   width: 2.5rem;
   height: 2.5rem;
@@ -1913,6 +1921,22 @@
 .research-copy {
   color: rgba(244, 247, 243, 0.78);
   max-width: 48rem;
+}
+
+.research-copy--muted {
+  color: rgba(244, 247, 243, 0.55);
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.journey-board__curve-note {
+  grid-column: 2;
+  margin: 0.35rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(244, 247, 243, 0.45);
 }
 
 .research-subhead {

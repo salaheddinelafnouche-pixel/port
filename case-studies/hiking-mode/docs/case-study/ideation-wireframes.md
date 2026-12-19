@@ -3,15 +3,15 @@
 ## Ideation summary
 We keep Google Maps structure (search, map canvas, travel modes, bottom sheets) and add Hiking as a first-class mode. New ideas sit on that chrome rather than inventing a separate hiking brand.
 
-| Idea | Maps chrome kept | Hiking addition | Finding |
+| Idea | Maps chrome kept | Hiking addition | Cluster |
 |------|------------------|-----------------|--------|
-| Mode entry | Travel mode row | Hiking icon beside Walk/Bike | F1, F6 |
-| Trail-first map | Basemap + blue dot | Emphasize footpaths; mute highways; difficulty tint | F2, F4 |
-| Long-route planner | Directions sheet pattern | Multi-day segments, daily miles/gain, stop types | F3, F6 |
-| Elevation sheet | Bottom sheet | Grade profile; steep flags | F2, F3 |
-| Safety strip | Compact map overlay | Share + nearest bailout + advisory | F2, F3 |
-| Offline pack | Download affordance | Corridor select + Ready offline state | F2, F4 |
-| Experience preset | Settings / chip | Backpacker (default) vs Day/Weekend | F5 |
+| Mode entry | Travel mode row | Hiking icon beside Walk/Bike | C1 |
+| Trail-first map | Basemap + blue dot | Emphasize footpaths; mute highways; difficulty tint | C1, C3 |
+| Long-route planner | Directions sheet pattern | Multi-day segments, daily miles/gain, stop types | C2 |
+| Elevation sheet | Bottom sheet | Grade profile; steep flags | C2, C3 |
+| Safety strip | Compact map overlay | Share + nearest bailout + advisory | C2, C3 |
+| Offline pack | Download affordance | Corridor select + Ready offline state (demo UI) | C3 |
+| Experience preset | Settings / chip | Backpacker (default) vs Day/Weekend | C4 |
 
 ## Live on the case-study site
 

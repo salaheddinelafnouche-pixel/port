@@ -1,10 +1,10 @@
 # Findings: Google Maps Hiking Mode
 
-Status: **Synthesized / Hypothesis** — invented for this case study. Not real fieldwork.
+Status: **Retired scenario A (never fielded)** — illustrative survey storyboard only. Do not treat percentages as results. The live case study uses the designed five-seat party and C1–C4 clusters instead.
 
-## Sample (synthesized)
-- Survey: n=124 completers (88 backpacker-primary, 36 day/weekend)
-- Interviews: n=8 (6 backpacker / long-distance, 2 day/weekend)
+## Sample (illustrative targets only — never collected)
+- Survey target storyboard: n≈124 completers (88 backpacker-primary, 36 day/weekend) — **not delivered**
+- Earlier plan also mentioned interviews n=8; the published narrative uses a **designed party of 5**, not eight field interviews
 
 ## Key findings
 
@@ -30,7 +30,7 @@ Hypothesis: 68% of backpacker-primary rated 4–5 likelihood to use a Maps Hikin
 
 ## Affinity clusters (see affinity-clusters.md)
 
-F1–F6 above are the pre-party hypothesis. The case study page replaces that list with four hypothetical clusters from the designed interview party. See [interview-party.md](interview-party.md).
+F1–F6 above are a retired survey storyboard for RQs S1–S8. The case study page and ideation chips use **C1–C4** from the designed interview party only. Rough map: F1→C1, F2/F4→C3, F3→C2, F5/F6→C4. See [interview-party.md](interview-party.md).
 
 ## Pain points & edge cases
 Journey breaks P1–P6 and rugged extremes E1–E7 (clustered into suffering themes T1–T3) are documented in `pain-points-and-edge-cases.md` and rendered in the case-study Research section. Happy paths H1–H3 invert those themes into features that meet the need and appear on the case-study site before Solution.

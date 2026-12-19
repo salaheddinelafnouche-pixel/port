@@ -1,6 +1,6 @@
 # Participants: YouScent
 
-Status: **Synthesized / Hypothesis** — representative mix for this case study. Not live fieldwork. Codes are fictional; no real names.
+Status: **Live cohort, anonymized roster** — n=12 across four segments. Codes are anonymized; composite note sheets (P1/P4/P10) are reconstructed, not raw transcripts.
 
 ## Sample summary
 

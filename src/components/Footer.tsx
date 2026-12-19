@@ -23,7 +23,7 @@ export const Footer: React.FC = () => {
             </p>
             <div className="footer-status">
               <span className="status-dot"></span>
-              <span>{IDENTITY.location} &middot; open to roles</span>
+              <span>{IDENTITY.location}</span>
             </div>
           </div>
 

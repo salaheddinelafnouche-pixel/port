@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ContactSection } from '../components/ContactSection';
 import { Reveal, RevealStagger } from '../components/Reveal';
+import { IDENTITY } from '../data/contact';
 
 const SECTION_LINKS = [
   {
@@ -223,7 +224,7 @@ export const AboutPage: React.FC = () => {
     {
       id: '04',
       title: 'Hand-Off',
-      subtitle: 'Bridge Figma tokens to production React & CSS.',
+      subtitle: 'Bridge Figma tokens to React prototypes and the shipped Next.js atelier.',
       icon: (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <polyline points="16 18 22 12 16 6" />
@@ -236,11 +237,11 @@ export const AboutPage: React.FC = () => {
         'Edge-case & state mapping',
         'Eng sync & post-launch QA'
       ],
-      metric: 'Two coded prototypes built from the designs',
+      metric: 'Two coded prototypes from the designs, plus YouScent SaaS shipped in Next.js',
       example: {
         src: '/assets/tech4u-thumb.png',
         alt: 'Tech4U adaptive learning platform',
-        caption: 'Soft Program prototype: the home countdown and progress chart hide on a low-pressure day.',
+        caption: 'Soft Mode hides countdown and progress chart; calendar auto-enable is still a design proposal.',
         projectLabel: 'Tech4U',
         projectLink: '/tech4u',
         fit: 'cover' as const,
@@ -280,7 +281,7 @@ export const AboutPage: React.FC = () => {
             </div>
 
             <p className="about-hero-bio-lead">
-              Google UX Design certified Product Designer applying military precision to build accessible, research-led products.
+              I&rsquo;m Google UX Design certified. I&rsquo;m a Product Designer applying military precision to build accessible, research-led products.
             </p>
 
             <ul className="about-hero-facts" role="list">
@@ -289,7 +290,7 @@ export const AboutPage: React.FC = () => {
                   <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                   <circle cx="12" cy="10" r="3" />
                 </svg>
-                Khemisset, Morocco
+                {IDENTITY.location}
               </li>
               <li className="hero-fact">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -371,7 +372,7 @@ export const AboutPage: React.FC = () => {
                 <span className="who-iam-arc-phase">Now</span>
               </div>
               <p className="who-iam-arc-text">
-                Today I&rsquo;m a Google UX Design certified product designer shipping 0-to-1 work across AI, fragrance discovery, and adaptive learning.
+                Today I&rsquo;m Google UX Design certified. I&rsquo;m a product designer shipping 0-to-1 work across AI.
               </p>
             </li>
           </RevealStagger>
@@ -390,7 +391,7 @@ export const AboutPage: React.FC = () => {
             <li className="who-iam-proof-item" data-reveal>
               <span className="who-iam-proof-metric">E2E</span>
               <h3 className="who-iam-proof-title">End-to-End Craft</h3>
-              <p className="who-iam-proof-text">Research, Figma, and a WCAG 2.1 AA system, through to a coded prototype when the project needs one.</p>
+              <p className="who-iam-proof-text">Research, Figma, and a WCAG 2.1 AA system, through React prototypes, plus Next.js on the live atelier.</p>
             </li>
           </RevealStagger>
         </div>

@@ -1,6 +1,6 @@
 # Decisions that changed: YouScent
 
-Status: **Synthesized / Hypothesis** — traceability from representative findings to product decisions reflected on the live case study. Not live fieldwork.
+Status: **Decisions from the live n=12 round** — mapped to reconstructed finding labels for the case study.
 
 Each row: **trigger finding(s)** → **decision changed** → **where it shows in the product / case study**.
 

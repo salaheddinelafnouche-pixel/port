@@ -1,15 +1,15 @@
 # Salaheddine Lafnouche — Product Designer
 
-Product Designer based in Khemisset, Morocco. Designing accessible, research-led products for AI and learning, from first idea to coded prototype. Google UX Design certified.
+Product Designer based in Khemisset, Morocco. Open for remote roles. Designing accessible, research-led products for AI and learning, from first idea to coded prototype. Google UX Design certified.
 
 **Research:** 12 people interviewed and tested on YouScent.
 
 ## Selected work
 
-- **Google Maps Hiking Mode**: UX Designer. Unsolicited concept, not affiliated with Google. A Hiking travel mode for multi-day trips: trail-first map, corridor, day plan, offline pack, and bailout points, built as a clickable React prototype. [Case study](https://salaheddinelafnouche.com/hiking-mode)
-- **YouScent SaaS**: Sole product designer and builder. Shipped at youscent.shop. A four-step compose flow turns a memory into a formula, and a perfumer can claim the brief. [Case study](https://salaheddinelafnouche.com/youscent-saas)
-- **YouScent**: Sole product designer. Prototype. Emotion-led fragrance discovery, researched and tested with 12 participants. [Case study](https://salaheddinelafnouche.com/youscent)
-- **Tech4U**: Founder & UX Designer. Soft Program lets a learner set up to 9 low-pressure days a month. On those days the home screen hides the countdown and the progress chart. [Case study](https://salaheddinelafnouche.com/tech4u)
+- **Google Maps Hiking Mode**: UX Designer. Hikers leave Maps at the trailhead and still need the trail, the next day’s plan, offline maps, and a bailout. Not affiliated with Google. Built an eight-screen clickable React prototype covering three hiking paths. Research is a designed interview party — survey not fielded. [Case study](https://salaheddinelafnouche.com/hiking-mode)
+- **YouScent SaaS**: Product designer and builder. Shipped at youscent.shop. Four-step compose flow; second usability round with 8 of the original 12 participants. Credits and plan limits are product facts. [Case study](https://salaheddinelafnouche.com/youscent-saas)
+- **YouScent**: Product designer. Prototype. Emotion-led fragrance discovery, researched and tested with 12 participants (task success fractions not published as lab rates). [Case study](https://salaheddinelafnouche.com/youscent)
+- **Tech4U**: Founder & UX Designer. Soft Mode hides countdown and progress chart; 1–9 day slider in settings. Calendar auto-enable remains a design proposal in the prototype. [Case study](https://salaheddinelafnouche.com/tech4u)
 
 ## Site
 

@@ -1,6 +1,6 @@
 # YouScent UX research
 
-Status: **Synthesized / Hypothesis** — representative research for this case study. Not live fieldwork.
+Status: **Live rounds + reconstructed artifacts** — 12 people were interviewed and usability-tested; quotes, composite notes, and task-score tables in this folder are reconstructed for the case study.
 
 This folder documents the participant mix, methods, tasks, findings, and design decisions behind the portfolio claim that **12 people were interviewed and tested on YouScent**. It mirrors the structure used for Hiking Mode under `case-studies/hiking-mode/docs/ux-research/`.
 
@@ -8,7 +8,9 @@ Live case study: [`public/youscent/index.html`](../../../../../public/youscent/i
 
 ## Honesty banner
 
-Every file in this set is labeled **Synthesized / Hypothesis**. Notes, quotes, task outcomes, and percentages are representative composites written to stay consistent with the published case study (four segments, MPE model, competitor audit, XAI focus, note-percentage control). They are **not** transcripts from real interviews. Do not treat them as evidence of live fieldwork.
+- **Confirmed:** n=12 discovery interviews and the same-pool usability round; four segments; competitor audit; MPE model; XAI and note-% as validation focus.
+- **Reconstructed (not raw evidence):** quotes, composite note sheets, affinity wording, and illustrative Success/Assist/Fail counts. Do not treat those as lab-measured rates or verbatim transcripts.
+- A later SaaS round reused **8 of the original 12** against the shipped compose flow — that is a second round, not 20 distinct people.
 
 ## What this set covers
 

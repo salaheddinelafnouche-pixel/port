@@ -357,7 +357,7 @@
                     <div class="hero-chips" aria-label="Project snapshot">
                         <span class="hero-chip"><strong>Velocity</strong> ~12 weeks</span>
                         <span class="hero-chip"><strong>Research</strong> 12 participants</span>
-                        <span class="hero-chip"><strong>Role</strong> Sole designer</span>
+                        <span class="hero-chip"><strong>Role</strong> Designer</span>
                     </div>
 
                     <a href="#empathy"
@@ -529,11 +529,11 @@
                                         class="text-[11px] uppercase tracking-wider text-text-secondary font-bold">Participants</span>
                                 </div>
                             </div>
-                            <div class="grid grid-cols-4 gap-1.5">
+                            <div class="grid grid-cols-4 gap-1.5" title="Four segments · three participants each" aria-label="Four equal interview segments">
                                 <div class="h-2 rounded-sm bg-accent"></div>
                                 <div class="h-2 rounded-sm bg-accent"></div>
                                 <div class="h-2 rounded-sm bg-accent"></div>
-                                <div class="h-2 rounded-sm bg-accent/40"></div>
+                                <div class="h-2 rounded-sm bg-accent"></div>
                             </div>
                         </div>
 
@@ -955,8 +955,8 @@
                     usability tests on the prototype.
                 </p>
                 <p class="text-xs text-text-secondary leading-relaxed max-w-3xl mb-16 font-mono uppercase tracking-[0.12em]">
-                    Research narrative below is synthesized for this case study — representative of the published method,
-                    not a live field transcript.
+                    Participant count is from the live round. Quotes, composite notes, and task-score tables below are
+                    reconstructed for this case study — not raw transcripts or measured lab rates.
                 </p>
 
                 <!-- Interview Grid -->
@@ -1832,11 +1832,11 @@
                             <div
                                 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-8 pt-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 text-center">
                                 <h4 class="text-[11px] uppercase tracking-widest text-accent mb-2 font-mono font-bold">
-                                    Session 01
+                                    Session still · illustrative
                                 </h4>
                                 <p
                                     class="text-[11px] text-slate-100 drop-shadow-md leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                                    Participant interacts with the prototype directly.</p>
+                                    Atmosphere still for the n=12 narrative — not a count of sessions run.</p>
                             </div>
                         </div>
 
@@ -1850,11 +1850,11 @@
                             <div
                                 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-8 pt-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 text-center">
                                 <h4 class="text-[11px] uppercase tracking-widest text-accent mb-2 font-mono font-bold">
-                                    Session 02
+                                    Session still · illustrative
                                 </h4>
                                 <p
                                     class="text-[11px] text-slate-100 drop-shadow-md leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                                    Observing user friction points during the wizard.</p>
+                                    Atmosphere still — friction themes came from the live task round.</p>
                             </div>
                         </div>
 
@@ -1868,11 +1868,11 @@
                             <div
                                 class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-8 pt-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 text-center">
                                 <h4 class="text-[11px] uppercase tracking-widest text-accent mb-2 font-mono font-bold">
-                                    Session 03
+                                    Session still · illustrative
                                 </h4>
                                 <p
                                     class="text-[11px] text-slate-100 drop-shadow-md leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100">
-                                    Gathering behavioral observations on the revised flow.</p>
+                                    Atmosphere still — not evidence that only three sessions ran.</p>
                             </div>
                         </div>
                     </div>
@@ -1880,52 +1880,62 @@
                     <!-- Tasks -->
                     <div class="mb-16">
                         <h4 class="text-xs font-mono uppercase tracking-[0.2em] text-accent mb-6 font-bold">Tasks
-                            (n=12, synthesized)</h4>
+                            (n=12 · objectives → decisions)</h4>
+                        <p class="text-xs text-text-secondary leading-relaxed mb-6 max-w-3xl">
+                            The same 12 people ran these five tasks on the tested Figma flow. Success fractions are not
+                            published here — they were reconstructed for earlier drafts and are not measured lab rates.
+                            What follows is what each task was meant to prove and what changed in the design.
+                        </p>
                         <div class="overflow-x-auto">
-                            <table class="w-full text-left text-xs min-w-[640px]">
+                            <table class="w-full text-left text-xs min-w-[720px]">
                                 <thead>
                                     <tr class="border-b border-border text-text-secondary">
                                         <th class="py-3 pr-4">Task</th>
-                                        <th class="py-3 pr-4">Screen focus</th>
-                                        <th class="py-3 pr-4">Success</th>
-                                        <th class="py-3">Primary friction</th>
+                                        <th class="py-3 pr-4">Objective</th>
+                                        <th class="py-3 pr-4">Primary friction</th>
+                                        <th class="py-3">Design decision</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-white/5 text-text-primary/80">
                                     <tr>
                                         <td class="py-3 pr-4 font-sans text-text-primary">T1 Start from a memory</td>
-                                        <td class="py-3 pr-4 text-text-secondary">Welcome → memory</td>
-                                        <td class="py-3 pr-4 font-mono text-accent">9/12</td>
-                                        <td class="py-3 text-text-secondary">Expected a floral/woody quiz</td>
+                                        <td class="py-3 pr-4 text-text-secondary">Reach memory input without note jargon</td>
+                                        <td class="py-3 pr-4 text-text-secondary">Expected a floral/woody quiz</td>
+                                        <td class="py-3 text-text-secondary">Keep welcome and memory story-first</td>
                                     </tr>
                                     <tr>
                                         <td class="py-3 pr-4 font-sans text-text-primary">T2 Emotion &amp; personality
                                         </td>
-                                        <td class="py-3 pr-4 text-text-secondary">Emotion → archetype</td>
-                                        <td class="py-3 pr-4 font-mono text-accent">8/12</td>
-                                        <td class="py-3 text-text-secondary">“Archetype” felt abstract</td>
+                                        <td class="py-3 pr-4 text-text-secondary">Complete emotion + archetype for MPE</td>
+                                        <td class="py-3 pr-4 text-text-secondary">“Archetype” felt abstract</td>
+                                        <td class="py-3 text-text-secondary">Soften archetype language; keep concrete moods</td>
                                     </tr>
                                     <tr>
                                         <td class="py-3 pr-4 font-sans text-text-primary">T3 Volume of presence</td>
-                                        <td class="py-3 pr-4 text-text-secondary">Sillage / strength</td>
-                                        <td class="py-3 pr-4 font-mono text-accent">10/12</td>
-                                        <td class="py-3 text-text-secondary">Projection vs longevity</td>
+                                        <td class="py-3 pr-4 text-text-secondary">Set projection before generation</td>
+                                        <td class="py-3 pr-4 text-text-secondary">Projection vs longevity</td>
+                                        <td class="py-3 text-text-secondary">Keep spatial metaphors over EDT/EDP labels</td>
                                     </tr>
                                     <tr>
                                         <td class="py-3 pr-4 font-sans text-text-primary">T4 Read AI “why”</td>
-                                        <td class="py-3 pr-4 text-text-secondary">Generation → result (XAI)</td>
-                                        <td class="py-3 pr-4 font-mono text-accent">7/12</td>
-                                        <td class="py-3 text-text-secondary">Buried or jargon-heavy explanation</td>
+                                        <td class="py-3 pr-4 text-text-secondary">Explain one ingredient from the XAI copy</td>
+                                        <td class="py-3 pr-4 text-text-secondary">Buried or jargon-heavy explanation</td>
+                                        <td class="py-3 text-text-secondary">Surface “why” beside notes; echo memory language</td>
                                     </tr>
                                     <tr>
                                         <td class="py-3 pr-4 font-sans text-text-primary">T5 Adjust note %</td>
-                                        <td class="py-3 pr-4 text-text-secondary">Result edit weights</td>
-                                        <td class="py-3 pr-4 font-mono text-accent">8/12</td>
-                                        <td class="py-3 text-text-secondary">Fear of “breaking” the formula</td>
+                                        <td class="py-3 pr-4 text-text-secondary">Change at least one note weight</td>
+                                        <td class="py-3 pr-4 text-text-secondary">Fear of “breaking” the formula</td>
+                                        <td class="py-3 text-text-secondary">Keep editable weights in the tested build; add balance cues</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
+                        <p class="text-xs text-text-secondary leading-relaxed mt-4 max-w-3xl">
+                            Prototype note: the clickable HTML demo on this site shows fixed note percentages and
+                            expand-to-read “why” blocks. Editable weights and default-visible XAI were validated on the
+                            Figma flow, not on that HTML demo.
+                        </p>
                     </div>
 
                     <!-- Findings + decisions -->
@@ -2070,7 +2080,8 @@
                                 spatial presence</h3>
                             <p class="text-xs text-text-primary leading-relaxed">
                                 Eliminating chemical concentration choices (EDT/EDP) and replacing them with a sliding
-                                "Volume of Presence" metric allowed users to choose spatial impact without confusion.
+                                "Volume of Presence" control made spatial projection clearer for most people; two still
+                                needed help separating projection from longevity.
                             </p>
                         </div>
                         <div class="flex items-center gap-4 lg:order-2 order-1">
@@ -2488,11 +2499,22 @@
                                     class="text-[13px] text-text-secondary leading-relaxed text-left md:text-right relative z-10 font-medium">
                                     Completed validation testing with 12 participants focusing on explaining AI
                                     reasoning (XAI) and adjusting note percentages manually before finalizing custom
-                                    creations.</p>
+                                    creations. Task success fractions are not published as lab rates on this page.</p>
                             </div>
                         </div>
                         <div class="hidden md:block w-[45%]"></div>
                     </div>
+                </div>
+
+                <div class="mt-16 p-8 glass-card max-w-3xl mx-auto">
+                    <h4 class="text-xs font-mono uppercase tracking-[0.2em] text-accent mb-4 font-bold">Next measure
+                        (not yet collected)</h4>
+                    <p class="text-sm text-text-primary/80 leading-relaxed m-0">
+                        Primary: participants who correctly explain one ingredient’s link to their memory without help,
+                        divided by everyone attempting the XAI task — compare buried “why” vs default-visible,
+                        memory-echoing copy on the editable Figma build. Score note-% editing only on a build with
+                        editable weights. A later SaaS round reused 8 of these 12 people (not 20 distinct).
+                    </p>
                 </div>
             </div>
         </section>

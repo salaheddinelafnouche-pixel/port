@@ -1,8 +1,8 @@
 # Usability tasks: YouScent
 
-Status: **Synthesized / Hypothesis** — representative task set and outcomes for this case study. Not live fieldwork.
+Status: **Live tasks + illustrative score tables** — the five tasks were run with n=12 on the Figma flow; Success/Assist/Fail counts below are reconstructed illustrations, not published lab rates.
 
-**Prototype:** Clickable AI Scent Lab / Figma flow  
+**Prototype:** Clickable AI Scent Lab / Figma flow (editable note % and XAI focus). The portfolio HTML demo shows fixed weights and expand-to-read “why” — do not treat that demo as the tested artifact.  
 **Screens in order:** welcome → emotion → memory → archetype → volume of presence → generation → result (with note edit)  
 **Participants:** n=12 (same pool as discovery interviews)  
 **Focus:** Explaining AI reasoning (XAI) and adjusting note percentages manually before finalizing
@@ -15,7 +15,7 @@ Status: **Synthesized / Hypothesis** — representative task set and outcomes fo
 | Assist | Completed after one clarifying prompt |
 | Fail | Abandoned, wrong path, or could not complete |
 
-Counts below are **synthesized** to illustrate friction patterns consistent with the published Validation phase narrative. They are not measured lab metrics.
+Counts below are **illustrative** reconstructions of friction patterns. The live case study publishes task objectives and design decisions instead of these fractions.
 
 ---
 

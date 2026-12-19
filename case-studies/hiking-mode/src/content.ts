@@ -13,7 +13,8 @@ export const meta = {
   timeline: "Concept project · 2026",
   methods: "Designed interview party · survey not fielded",
   tools: "Figma · React · Vite",
-  framing: "Unsolicited concept, not affiliated with Google",
+  framing:
+    "Hikers leave Maps at the trailhead and still need the trail, the next day’s plan, offline maps, and a bailout. Not affiliated with Google.",
 };
 
 export const researchMeta = {
@@ -467,7 +468,7 @@ export const affinityClusters = [
   {
     id: "C1",
     short: "Ends at lot",
-    method: "From the board",
+    method: "Hypothetical board",
     title: "Handoff at the lot",
     insight:
       "The road and the dirt landed on the same notes. Maps is how they reach the trailhead. It is not the map they follow once the path is dirt.",
@@ -478,7 +479,7 @@ export const affinityClusters = [
   {
     id: "C2",
     short: "Night sheet",
-    method: "From the board",
+    method: "Hypothetical board",
     title: "One sheet the night before",
     insight:
       "The backpackers grouped miles, gain, water, camp, and a way out as one page they need at the tent, before the next day starts.",
@@ -489,7 +490,7 @@ export const affinityClusters = [
   {
     id: "C3",
     short: "Exits first",
-    method: "From the board",
+    method: "Hypothetical board",
     title: "Exits before scenery",
     insight:
       "Scenery did not survive the sort. A wrong fork and a download that dies without signal did.",
@@ -500,7 +501,7 @@ export const affinityClusters = [
   {
     id: "C4",
     short: "Lighter door",
-    method: "From the board",
+    method: "Hypothetical board",
     title: "Depth with a lighter door",
     insight:
       "The day hiker refused thru-hike density. A backpacker would stay in Maps if that depth could be turned down.",
@@ -546,59 +547,61 @@ export const wireframes = [
     file: "01-home-search.svg",
     title: "Home & search",
     job: "Enter the familiar Maps surface hikers already trust for roads and towns.",
-    finding: "F1",
+    finding: "C1",
     happyPaths: [] as const,
   },
   {
     file: "02-mode-switcher.svg",
     title: "Mode switcher",
     job: "Add Hiking beside Drive, Walk, and Bike, with no separate app brand.",
-    finding: "F1 · F6",
+    finding: "C1",
     happyPaths: [] as const,
   },
   {
     file: "03-hiking-map.svg",
     title: "Trail-first map",
     job: "Trust the fork: recommended trail line, GPX conflict resolved, blaze legend, calm safety strip.",
-    finding: "F2 · F4",
+    finding: "C1 · C3",
     happyPaths: ["H2"] as const,
   },
   {
     file: "04-route-overview.svg",
     title: "Route overview",
     job: "See the multi-day corridor with daily miles and gain, Corridor ready before you leave.",
-    finding: "F3 · F6",
+    finding: "C2 · C3",
     happyPaths: ["H1"] as const,
   },
   {
     file: "05-day-plan.svg",
     title: "Day plan",
     job: "Commit offline with next water (mi + gain), bailout, camp, and steep callouts.",
-    finding: "F3",
+    finding: "C2",
     happyPaths: ["H1", "H3"] as const,
   },
   {
     file: "06-elevation.svg",
     title: "Elevation",
     job: "Read grade and steep flags; at a junction, stay on the recommended main grade.",
-    finding: "F2 · F3",
+    finding: "C2 · C3",
     happyPaths: ["H2"] as const,
   },
   {
     file: "07-offline-pack.svg",
     title: "Offline pack",
     job: "Corridor ready: elevation, water, camp, and exits packed before signal drops.",
-    finding: "F2 · F4",
+    finding: "C3",
     happyPaths: ["H1"] as const,
   },
   {
     file: "08-safety-share.svg",
     title: "Safety share",
     job: "Recover calmly: next water, offline bailout to road, share and advisory without drama.",
-    finding: "F2 · F3",
+    finding: "C2 · C3",
     happyPaths: ["H3"] as const,
   },
 ];
+
+/** Day/Weekend preset maps to C4 (lighter door) — shown on Solution, not a separate wireframe chip. */
 
 /** Final solution, H1–H3 productized as Google Maps Hiking Mode features. */
 
@@ -644,8 +647,8 @@ export const solutionFeatures = [
     happyPaths: ["H1"] as const,
     features: [
       "Multi-day corridor with daily miles and elevation gain",
-      "Corridor ready chip when the offline pack is complete",
-      "Backpacker vs Day/Weekend experience preset",
+      "Corridor ready chip when the offline pack is complete (demo state)",
+      "Backpacker vs Day/Weekend experience preset (cluster C4)",
     ],
     mockup: assetUrl("solution/03-multi-day-corridor.svg"),
     mockupAlt:
@@ -689,7 +692,7 @@ export const solutionFeatures = [
     happyPaths: ["H1"] as const,
     features: [
       "Offline pack for the full multi-day corridor",
-      "Corridor ready status visible before departure",
+      "Corridor ready status visible before departure (demo UI — not field-verified)",
       "Elevation, water, camp, and exits included in one pack",
     ],
     mockup: assetUrl("solution/06-offline-pack.svg"),
@@ -718,15 +721,15 @@ export const learnings = [
     id: "L1",
     title: "Trust is a handoff, not a chrome swap",
     audience: "For design",
-    body: "Hikers trust Maps on pavement and drop it at the gravel lot. Hiking mode bridges that moment — trail emphasis, grade, and offline confidence before the specialty-app switch.",
+    body: "Hypothesis: hikers trust Maps on pavement and drop it at the gravel lot. Hiking mode is designed to bridge that moment — trail emphasis, grade, and offline confidence before a specialty-app switch. Not yet tested with hikers.",
     stealThis:
-      "Find the trust drop-off, then design the handoff — not a parallel product.",
+      "Find the assumed trust drop-off, then design the handoff — not a parallel product.",
   },
   {
     id: "L2",
     title: "Stress drivers beat discovery",
     audience: "For product & eng",
-    body: "Wrong junctions, offline gaps, dry water sources, and missing bailouts beat “find a scenic trail.” Scope followed: continuity and exits first; discovery later.",
+    body: "From the designed party clusters (C2–C3): wrong junctions, offline gaps, dry water, and missing bailouts outrank “find a scenic trail.” Scope followed that stress order; discovery waits.",
     stealThis:
       "Rank stress before delight; ship what reduces fear on the hard path.",
   },
@@ -734,7 +737,7 @@ export const learnings = [
     id: "L3",
     title: "Prove the hard path offline first",
     audience: "For product & eng",
-    body: "Dirt-trust claims are empty until a corridor works with no signal. The offline pack — segments, water, camp, bailouts — was the proof artifact.",
+    body: "Dirt-trust claims stay empty until a corridor works with no signal. The offline pack UI shows a demo “Corridor ready” state — acceptance criteria for a future functional build, not measured offline reliability.",
     stealThis:
       "Make the offline corridor the acceptance test for “trust on dirt.”",
   },
@@ -742,7 +745,7 @@ export const learnings = [
     id: "L4",
     title: "One mode, lighter preset — not a fork",
     audience: "For design",
-    body: "Backpackers needed depth; day hikers needed a lighter subset. One mode with a Day / Weekend preset kept both in shared Maps chrome.",
+    body: "Cluster C4: backpackers need depth; day hikers need a lighter subset. One mode with a Day / Weekend preset keeps both in shared Maps chrome.",
     stealThis:
       "Lead with the deepest job, then offer a lighter preset — don’t fork.",
   },
@@ -751,6 +754,11 @@ export const learnings = [
 export const learningAssumption = {
   title: "Biggest assumption still open",
   body: "Will one successful offline corridor earn dirt-trust — or does specialty-app habit stick even near feature parity?",
+};
+
+export const nextMeasure = {
+  title: "Next measure (not yet collected)",
+  body: "Primary: hikers who correctly identify pack coverage and locate a bailout unaided ÷ all attempting a fixed corridor scenario. Record false confidence on an incomplete-pack case separately. Real offline behavior waits for a functional build — demo Corridor ready is UI only.",
 };
 
 export const learningInvite = {
@@ -1076,7 +1084,9 @@ export const happyPaths = [
   },
 ];
 
-/** Emotion scores for journey curve (0 = low, 1 = high valence). */
+/** Emotion scores for journey curve (0 = low, 1 = high valence). Assumed arc — not measured. */
+export const journeyEmotionDisclaimer =
+  "Assumed emotion arc for Maya’s scenario — not measured with hikers.";
 
 export const journeyEmotions = [
   { stage: "Pre-trip planning", emotion: "Hopeful", score: 0.78 },

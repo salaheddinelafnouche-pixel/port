@@ -1,6 +1,6 @@
 # Findings: YouScent
 
-Status: **Synthesized / Hypothesis** — invented for this case study. Not real fieldwork.
+Status: **Live rounds + reconstructed wording** — n=12 confirmed; quotes and illustrative task fractions are reconstructed, not lab-published rates.
 
 ## Sample (synthesized)
 

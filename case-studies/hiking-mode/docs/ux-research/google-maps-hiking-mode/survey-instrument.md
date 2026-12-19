@@ -101,8 +101,8 @@ Metric: % rating 4–5 among backpacker-primary.
 - Day-commit cues: miles, gain, water, camp, weather before sleep
 - Consolidation desire: “wish Maps did hiking”, “too many apps”
 
-### Synthesized yield (Hypothesis)
-Coded public language clustered around trailhead handoff, wrong-turn blame on road routing, offline/download gaps on remote ridges, missing elevation honesty, and bailout/exit questions in storm or injury threads. Continuity and safety dominate over discovery praise.
+### Expected yield (assumption to test — not a completed coding pass)
+Public language *would be* coded around trailhead handoff, wrong-turn blame on road routing, offline/download gaps on remote ridges, missing elevation honesty, and bailout/exit questions in storm or injury threads. Continuity and safety are the expected themes — not observed counts.
 
-## Sample framing (synthesized)
-Target n≈120 completers (delivered as n≈124 in findings); analyze backpacker-primary vs day/weekend separately for RQ5.
+## Sample framing (planned, not fielded)
+Target n≈120 completers if the survey is ever run; analyze backpacker-primary vs day/weekend separately for RQ5. Findings.md’s n≈124 percentages are a **retired illustrative storyboard**, not delivered results.

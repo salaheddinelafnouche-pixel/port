@@ -15,12 +15,13 @@ Serious backpackers use Google Maps to reach trailheads and towns, then lose con
 5. HMW offer a lighter path for day/weekend hikers without forking into a separate product?
 
 ## Success metrics (case study / prototype)
+Demo acceptance checks — not fieldwork prevalence:
 - User can enter Hiking mode from familiar Maps travel modes
 - User can select a long corridor and see multi-day segments with elevation
 - User can identify water, camp, and bailout waypoints on the route
-- User can mark a corridor offline-ready
+- User can see a demo “Corridor ready” offline-pack state (UI only; not measured offline reliability)
 - User can switch to a Day / Weekend preset that simplifies the sheet
-- Case study links each capability to a synthesized finding (F1–F6)
+- Case study links each capability to designed clusters **C1–C4** (not invented F1–F6 survey %)
 
 ## Design principles
 1. **Maps-native, trail-smart** — Keep Google Maps chrome; change what the map prioritizes in Hiking mode.

@@ -76,7 +76,7 @@ export const ResumePage: React.FC = () => {
         {/* Summary */}
         <section style={{ marginBottom: '14px' }}>
           <p style={{ fontSize: '12.5px', lineHeight: 1.5, fontStyle: 'italic', color: 'var(--ink-soft)' }}>
-            <strong>{IDENTITY.title}</strong> who grounds 0-to-1 products in <strong>user research</strong>, <strong>interviews</strong>, <strong>journey mapping</strong>, and <strong>usability testing</strong> with real participants, then carries the evidence through <strong>wireframes</strong> and accessible <strong>Figma prototypes</strong>, plus clickable React builds when validation needs to be real. Google UX Design certified. Builds <strong>visual design</strong> and <strong>design systems</strong> to <strong>WCAG 2.1 AA</strong>.
+            <strong>{IDENTITY.title}</strong> who grounds 0-to-1 products in <strong>user research</strong>, <strong>interviews</strong>, <strong>journey mapping</strong>, and <strong>usability testing</strong> with real participants, then carries the evidence through <strong>wireframes</strong> and accessible <strong>Figma prototypes</strong>, plus clickable React builds when validation needs to be real. YouScent SaaS shipped in <strong>Next.js</strong>. Google UX Design certified. Builds <strong>visual design</strong> and <strong>design systems</strong> to <strong>WCAG 2.1 AA</strong>.
           </p>
         </section>
 
@@ -100,7 +100,8 @@ export const ResumePage: React.FC = () => {
               <ul className="entry-bullets">
                 <li>Designed end to end a <strong>two-sided atelier</strong> where a memory and up to three archetype colors become an exact formula sealed with a <strong>verification hash</strong>.</li>
                 <li>Simplified the perfumer <strong>user journey</strong> so a brief can be claimed and blended by hand.</li>
-                <li>Mapped plans from Freemium through Perfumery House, with <strong>custom IFRA export</strong> on the House plan. New accounts start with five complimentary credits.</li>
+                <li>Mapped plans from Freemium through Perfumery House, with <strong>custom IFRA export</strong> on the House plan. New accounts start with five complimentary credits (product facts, not outcome lifts).</li>
+                <li>Ran a second usability round with <strong>8 of the original 12</strong> participants on the shipped compose flow.</li>
               </ul>
             </div>
           </div>
@@ -117,7 +118,7 @@ export const ResumePage: React.FC = () => {
               <ul className="entry-bullets">
                 <li>Simplified a discovery <strong>user journey</strong> with an <strong>emotion-driven input model</strong> that replaces fragrance jargon with memory-based prompts.</li>
                 <li>Led <strong>user research</strong> with <strong>12 participants</strong> across four user segments and audited <strong>4 competitors</strong> to find where fragrance discovery breaks down.</li>
-                <li>Produced wireframes and a <strong>Figma prototype</strong>, then ran <strong>usability testing</strong> with <strong>12 participants</strong>, focusing on how the AI explains its choices and how users adjust note percentages.</li>
+                <li>Produced wireframes and a <strong>Figma prototype</strong>, then ran <strong>usability testing</strong> with the same <strong>12 participants</strong>, focusing on AI explanations and note-percentage control (task success rates not published as lab metrics).</li>
               </ul>
             </div>
           </div>
@@ -133,7 +134,7 @@ export const ResumePage: React.FC = () => {
               <p className="entry-desc">Adaptive EdTech Platform</p>
               <ul className="entry-bullets">
                 <li>Ran <strong>user research</strong> with learners who had left fixed-pace online courses and whose schedules were irregular.</li>
-                <li>Prototyped <strong>Soft Program</strong>: a learner can set up to <strong>9 low-pressure days</strong> a month. On those days the home screen hides the countdown and the progress chart.</li>
+                <li>Prototyped <strong>Soft Program</strong>: Soft Mode hides the home countdown and progress chart; a 1–9 day slider is in settings. Calendar auto-enable and hard cap enforcement remain a design proposal in the prototype.</li>
                 <li>Moved navigation to a <strong>bottom tab bar</strong> and set body text to white on near-black, with dark text on the yellow, green, and coral cards.</li>
               </ul>
             </div>
@@ -163,7 +164,7 @@ export const ResumePage: React.FC = () => {
             Concept Project
           </h2>
           <p style={{ fontSize: '12.5px', lineHeight: 1.5, marginBottom: '10px' }}>
-            Unsolicited concept, not affiliated with Google.
+            Hikers leave Maps at the trailhead and still need the trail, the next day’s plan, offline maps, and a bailout. Not affiliated with Google.
           </p>
 
           <div className="entry">
@@ -305,7 +306,7 @@ export const ResumePage: React.FC = () => {
             <div className="skills-list">User Research, Usability Testing, Personas, Journey Mapping, Wireframing, Prototyping, Visual Design, Design Systems, Information Architecture, Competitive Analysis, WCAG 2.1 AA Accessibility.</div>
 
             <div className="skills-cat">Tools:</div>
-            <div className="skills-list">Figma, React, TypeScript, HTML5, CSS3, JavaScript, Git, VS Code.</div>
+            <div className="skills-list">Figma, React, Next.js, TypeScript, HTML5, CSS3, JavaScript, Git, VS Code.</div>
 
             <div className="skills-cat">Languages:</div>
             <div className="skills-list">Arabic (Native), English, French.</div>

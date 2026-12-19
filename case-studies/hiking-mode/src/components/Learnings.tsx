@@ -3,6 +3,7 @@ import {
   learningInvite,
   learnings,
   links,
+  nextMeasure,
 } from "../content";
 import { Reveal } from "./Reveal";
 
@@ -147,6 +148,13 @@ export function Learnings() {
           <div className="assumption__copy">
             <h3>{learningAssumption.title}</h3>
             <p>{learningAssumption.body}</p>
+          </div>
+        </Reveal>
+
+        <Reveal className="assumption assumption--measure" delay={140}>
+          <div className="assumption__copy">
+            <h3>{nextMeasure.title}</h3>
+            <p>{nextMeasure.body}</p>
           </div>
         </Reveal>
 

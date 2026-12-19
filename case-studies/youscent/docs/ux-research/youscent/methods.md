@@ -1,6 +1,6 @@
 # Methods: YouScent
 
-Status: **Synthesized / Hypothesis** — representative methods write-up for this case study. Not live fieldwork.
+Status: **Methods for the live n=12 rounds** — write-up matches the published case; quotes elsewhere in this folder may be reconstructed.
 
 ## Overview
 

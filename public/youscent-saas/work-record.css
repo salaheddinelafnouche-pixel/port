@@ -226,3 +226,18 @@ a.finding-pair:focus-visible{
     transition:none;
   }
 }
+
+/* Product facts — hide proportional tracks (2/mo vs 500/mo was drawn as 20% vs 100%) */
+.metric-card .metric-track,
+.metric-card .metric-graph{
+  display:none;
+}
+.metric-card .metric-row{
+  margin:0;
+}
+.metric-card .metric-meta{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  gap:1rem;
+}

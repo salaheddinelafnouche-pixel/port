@@ -2,6 +2,8 @@
 
 This folder is the **production build** of the YouScent SaaS case-study app. The React source does **not** live in this portfolio repo (unlike `case-studies/hiking-mode`).
 
+**Measurement copy:** do not edit hashed JS for honesty fixes. Use [COPY-HANDOFF.md](COPY-HANDOFF.md) in the source repo, then rebuild. Portfolio-wide outcome definitions: [docs/measurement-outcomes.md](../../docs/measurement-outcomes.md).
+
 ## Do not hand-edit hashed bundles
 
 - `assets/index-*.js` and `assets/index-*.css` are Vite content-hashed outputs.
@@ -33,4 +35,6 @@ The same bundle also carries an in-portfolio **usability ↔ barriers** narrativ
 
 **Logic-break patch (2026-12-17):** in-portfolio string fixes on the same hashed-asset exception path — Pair 03 insight title corrected to Software-as-a-Service; barriers sub-copy no longer claims every frame is “evidence from the screens above”; Screen 07 finding cross-links Pair 03 touch follow-up; Phase 02 intro frames N=8 as a second round after the 12-participant prototype research. Bundle renamed `index-5610bf38.js` → `index-13413e4b.js` (sha256 prefix) so the immutable cache contract stays valid.
 
-**Logic-break patch round 2 (2026-12-17, owner-confirmed facts):** added a 6th evaluation tile to the `Ji` array — Screen 05 “Sillage & strength” (Task 3 · Sillage calibration, `usability-mockups/volume.png`) badged `Pair 03 · Platform & touch barriers`, giving Pair 03 the same visual evidence trail as Pairs 01–02; mobile nav label updated `5-screen deck` → `6-screen deck`; Phase 02 framing upgraded to “a second, task-based round with 8 of the original 12 participants” (the round reused participants from the 12-participant consumer research). Bundle renamed `index-13413e4b.js` → `index-57423da4.js` (sha256 prefix). Rebuild from source at the next opportunity, drop the orphaned previous hash if any, and delete this note once the source build owns that content.
+**Logic-break patch round 2 (2026-12-17, owner-confirmed facts):** added a 6th evaluation tile to the `Ji` array — Screen 05 “Sillage & strength” (Task 3 · Sillage calibration, `usability-mockups/volume.png`) badged `Pair 03 · Platform & touch barriers`, giving Pair 03 the same visual evidence trail as Pairs 01–02; mobile nav label updated `5-screen deck` → `6-screen deck`; Phase 02 framing upgraded to “a second, task-based round with 8 of the original 12 participants” (the round reused participants from the 12-participant consumer research). Bundle renamed `index-13413e4b.js` → `index-57423da4.js` (sha256 prefix).
+
+**Measurement honesty patch (2026-12-19):** Phase 03 / nav **Impact** → **Product facts**; removed misleading proportional metric bars (Freemium 2/mo was drawn at 20% of Professional 500); protocol no longer claims unpublished “empirical success targets”; Phase 02 closer states task success fractions are not reported. Bundle renamed `index-57423da4.js` → `index-a7bb312b.js` (sha256 prefix). Track hide also in `work-record.css`. Apply the same edits in source via [COPY-HANDOFF.md](COPY-HANDOFF.md) at the next full rebuild, then drop this exception note.

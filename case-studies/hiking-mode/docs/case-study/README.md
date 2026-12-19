@@ -19,7 +19,7 @@ Senior UX case study + ready web tool. Hiking mode lives **inside** Google Maps 
 
 Optimize Hiking mode for **multi-day trail continuity and safety planning**, with a **Day / Weekend preset** — not a separate day-hike discovery product.
 
-Linked findings: F1 tool-switching, F2 stress on junctions/offline/water/bailouts, F3 day-commit must-haves, F4 dirt-trust gap, F5 secondary subset needs, F6 consolidation intent → see [`../ux-research/google-maps-hiking-mode/findings.md`](../ux-research/google-maps-hiking-mode/findings.md).
+Linked clusters (designed party, not fielded survey %): **C1** handoff at the lot, **C2** night-before sheet, **C3** exits before scenery, **C4** lighter door. Retired F1–F6 survey storyboard lives in [`../ux-research/google-maps-hiking-mode/findings.md`](../ux-research/google-maps-hiking-mode/findings.md) only.
 
 ## Document map
 
@@ -30,7 +30,7 @@ Linked findings: F1 tool-switching, F2 stress on junctions/offline/water/bailout
 | [research-plan.md](../ux-research/google-maps-hiking-mode/research-plan.md) | Mixed methods plan |
 | [survey-instrument.md](../ux-research/google-maps-hiking-mode/survey-instrument.md) | Survey questions |
 | [interview-guide.md](../ux-research/google-maps-hiking-mode/interview-guide.md) | Interview themes |
-| [findings.md](../ux-research/google-maps-hiking-mode/findings.md) | Synthesized results |
+| [findings.md](../ux-research/google-maps-hiking-mode/findings.md) | Retired survey storyboard (never fielded) |
 | [empathy-map.md](../ux-research/google-maps-hiking-mode/empathy-map.md) | Maya (primary) |
 | [personas.md](../ux-research/google-maps-hiking-mode/personas.md) | Maya + Jordan |
 | [journey-map.md](../ux-research/google-maps-hiking-mode/journey-map.md) | Four-day section journey |
@@ -54,15 +54,15 @@ Linked findings: F1 tool-switching, F2 stress on junctions/offline/water/bailout
 
 ## Product capabilities (mapped to research)
 
-| Capability | Finding |
+| Capability | Cluster |
 |------------|---------|
-| Hiking travel mode | F1, F6 |
-| Trail-first map + waypoints | F2, F4 |
-| Multi-day overview & day plan | F3, F6 |
-| Elevation & steep flags | F2, F3 |
-| Safety strip (share / bailout / advisory) | F2, F3 |
-| Offline pack | F2, F4 |
-| Backpacker vs Day/Weekend preset | F5 |
+| Hiking travel mode | C1 |
+| Trail-first map + waypoints | C1, C3 |
+| Multi-day overview & day plan | C2 |
+| Elevation & steep flags | C2, C3 |
+| Safety strip (share / bailout / advisory) | C2, C3 |
+| Offline pack | C3 |
+| Backpacker vs Day/Weekend preset | C4 |
 
 ## How to present
 

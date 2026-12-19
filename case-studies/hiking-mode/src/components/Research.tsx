@@ -3,6 +3,7 @@ import {
   edgeCases,
   empathyMap,
   interviewParty,
+  journeyEmotionDisclaimer,
   journeyEmotions,
   journeyMap,
   partyStickies,
@@ -112,8 +113,8 @@ export function Research() {
           <p className="research-kicker">After the sort</p>
           <h3>Four groups on the board</h3>
           <p className="research-copy">
-            The short notes from the call, written out. The room moved them
-            into these four groups.
+            Hypothetical notes composed for this board — not field transcripts.
+            The designed party sorted them into these four groups (C1–C4).
           </p>
         </Reveal>
 
@@ -355,6 +356,9 @@ export function Research() {
           <p className="research-kicker">User journey map</p>
           <h3>Maya · four-day mountain section</h3>
           <p className="research-copy">{journeyMap.scenario}</p>
+          <p className="research-copy research-copy--muted">
+            {journeyEmotionDisclaimer}
+          </p>
         </Reveal>
 
         <Reveal className="journey-board" as="article">
@@ -368,6 +372,7 @@ export function Research() {
               scores={journeyEmotions.map((e) => e.score)}
               labels={journeyMap.stages.map((s) => s.short)}
             />
+            <p className="journey-board__curve-note">{journeyEmotionDisclaimer}</p>
           </div>
 
           <div

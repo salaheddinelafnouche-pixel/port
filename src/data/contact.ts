@@ -16,5 +16,5 @@ export const IDENTITY = {
   title: 'Product Designer',
   oneLiner:
     'Research-led 0-to-1 product design. See the case studies below.',
-  location: 'Khemisset, Morocco',
+  location: 'Khemisset, Morocco · Open for remote roles',
 } as const;

@@ -1,6 +1,6 @@
 # Research plan: YouScent
 
-Status: **Synthesized / Hypothesis** — representative research for this case study. Not live fieldwork.
+Status: **Research plan for the live n=12 rounds** — participant count and methods are confirmed; illustrative score tables in usability-tasks.md are not lab-published rates.
 
 ## Decision
 
@@ -70,7 +70,7 @@ Whether YouScent should optimize first for **emotion- and memory-led discovery**
 - Tell participants the purpose and get consent.
 - Collect only what answers the research questions.
 - Anonymise people in the artifacts (P-codes only).
-- This case study uses **synthesized** responses labeled Hypothesis — not live fieldwork.
+- Participant count and methods are from the live rounds; reconstructed quotes and illustrative task fractions elsewhere in this folder are not lab-published rates.
 
 ## How findings update the artifacts
 

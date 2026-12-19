@@ -222,14 +222,14 @@
         <div class="split-sidebar fade-up">
           <span class="label label-dark" style="background: var(--bg); color: var(--text-main);">03 / The decision</span>
           <h2>Soft Program, already in the wireframes.</h2>
-          <p>The low-fidelity prototype already included turning Soft Program on. The rule has three parts, and each one is in the coded prototype.</p>
+          <p>The low-fidelity prototype already included Soft Program. What the coded prototype proves today, and what is still a design proposal, are different.</p>
         </div>
         <div class="split-content">
           <div class="bento-card mb-6 fade-up" style="background: var(--bg); color: var(--text-main); padding: 40px;">
-            <h3 style="color: var(--purple);">The rule</h3>
-            <p style="margin-bottom: 16px; font-size: 1.125rem;">Settings cap the month at 9 days. The slider stops at 9.</p>
-            <p style="margin-bottom: 16px; font-size: 1.125rem;">On a low-pressure day, Soft Program removes the home countdown.</p>
-            <p style="margin: 0; font-size: 1.125rem;">On that same day, Soft Program hides the progress chart.</p>
+            <h3 style="color: var(--purple);">What the prototype proves</h3>
+            <p style="margin-bottom: 16px; font-size: 1.125rem;">Settings expose a 1–9 day slider. Soft Mode (the Soft Program toggle) hides the home countdown and progress chart.</p>
+            <p style="margin-bottom: 16px; font-size: 1.125rem;">Home soft state is driven by that toggle — not by the calendar dates.</p>
+            <p style="margin: 0; font-size: 1.125rem;"><strong>Design proposal:</strong> auto-enable Soft Mode on selected dates and enforce the monthly cap. The calendar UI is present; it does not yet cap selections or drive Home.</p>
           </div>
         </div>
       </div>
@@ -420,7 +420,7 @@
             <h3>Measured pairs</h3>
             <p style="font-size: 1.125rem; margin-bottom: 12px;">White on #191919 is 17.6:1. White on the card #242424 is 15.5:1. Muted gray on #191919 is 5.4:1.</p>
             <p style="font-size: 1.125rem; margin-bottom: 12px;">Dark text on yellow is 13.4:1, on green is 14.3:1, and on coral is 6.5:1.</p>
-            <p style="font-size: 1.125rem; margin: 0;">White on purple is 4.0:1. Purple cards use that pair for large headings.</p>
+            <p style="font-size: 1.125rem; margin: 0;">White on purple is 4.0:1. That meets WCAG large-text AA (≥3:1) for large headings. The same pair also appears on the Soft Mode badge (~10px) and calendar day labels (~12px); those need a normal-text pair of at least 4.5:1.</p>
           </div>
         </div>
       </div>
@@ -434,6 +434,16 @@
           <img src="assets/user_enjoying_tech4u_2.jpg" alt="Person using a phone at a table">
           <div class="img-caption" style="background: var(--card); color: var(--text-main);">Atmosphere. This photo is not a test session.</div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="container fade-up">
+      <div class="bento-card" style="background: var(--card); padding: 40px; max-width: 760px;">
+        <span class="label label-light" style="background: var(--yellow); color: var(--text-dark);">Next measure</span>
+        <h2 style="margin-top: 16px; font-size: 1.75rem;">Not yet collected</h2>
+        <p style="font-size: 1.125rem; margin: 0;">Primary: paired 1–5 pressure ratings for Soft Mode home vs standard home on the same learning task (alternating order), plus whether the learner can still resume a lesson unaided. Do not infer retention from a short session. Calendar auto-enable and hard 9-day enforcement stay a design proposal until wired.</p>
       </div>
     </div>
   </section>
