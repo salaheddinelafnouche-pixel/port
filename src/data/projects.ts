@@ -20,6 +20,7 @@ export interface Project {
   category: string;
   link: string;
   thumb: string;
+  thumbFit?: 'cover' | 'contain';
   initials: string;
   keyResults: string[];
   deliverables: string[];
@@ -37,13 +38,14 @@ export const PROJECTS: Project[] = [
     problem: 'The concept assumes hikers lose trust in Maps once the trail turns to dirt, and switch to a specialty app for junctions, offline maps, water, and bailouts. That assumption has not been tested with hikers yet.',
     solution: 'Designed Hiking as a travel mode in Google Maps patterns: trail-first map, multi-day corridor, day plan, elevation, offline pack, and safety share, with a lighter Day/Weekend preset.',
     impactMetric: {
-      value: '8 screens',
+      value: '7 screens',
       label: 'Built a clickable React prototype covering three hiking paths.',
     },
     tags: ['Concept Project', 'Research Plan', 'React Prototype'],
     category: 'Maps & Outdoor UX',
     link: '/hiking-mode',
-    thumb: '/assets/hiking-mode-thumb.png',
+    thumb: '/assets/hiking-mode-ui.png',
+    thumbFit: 'contain',
     initials: 'HM',
     keyResults: [
       'Research artifacts are simulated, not fielded: a scripted five-seat interview party (P1–P5), four hypothetical clusters (C1–C4), and a written survey that has not been run.',
@@ -69,7 +71,7 @@ export const PROJECTS: Project[] = [
     tags: ['Interaction Design', 'Shipped', 'Marketplace'],
     category: 'AI & Emotion SaaS',
     link: '/youscent-saas',
-    thumb: '/assets/youscent-saas-thumb.png',
+    thumb: '/youscent-saas/screenshots/feature-perfumer.png',
     initials: 'YS',
     keyResults: [
       'Four-step compose flow: memory, up to three archetype colors, then season, occasion, and strength.',
@@ -95,7 +97,7 @@ export const PROJECTS: Project[] = [
     tags: ['User Interviews', 'Figma Prototype', '12 Participants'],
     category: 'AI & Emotion UX',
     link: '/youscent',
-    thumb: '/assets/youscent-thumb.png',
+    thumb: '/assets/youscent-emotion-thumb.png',
     initials: 'YS',
     keyResults: [
       'Interviewed and tested with 12 participants across four user segments (task success fractions are not published as lab rates).',
@@ -121,7 +123,8 @@ export const PROJECTS: Project[] = [
     tags: ['User Research', 'Design Systems', 'Interactive Prototype'],
     category: 'EdTech & Inclusive UX',
     link: '/tech4u',
-    thumb: '/assets/tech4u-thumb.png',
+    thumb: '/tech4u/assets/lo-fi/lo-fi-prototype.png',
+    thumbFit: 'contain',
     initials: 'T4',
     keyResults: [
       'Research with learners who had left fixed-pace courses; findings kept qualitative (no participant count in the notes).',

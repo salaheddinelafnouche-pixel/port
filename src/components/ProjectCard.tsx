@@ -16,6 +16,7 @@ export interface ProjectCardProps {
   category?: string;
   link: string;
   thumb: string;
+  thumbFit?: 'cover' | 'contain';
   initials: string;
   onQuickView?: () => void;
 }
@@ -32,6 +33,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   category,
   link,
   thumb,
+  thumbFit = 'cover',
   initials,
   onQuickView,
 }) => {
@@ -71,7 +73,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       onMouseLeave={handleMouseLeave}
     >
       <div className="project-card-inner">
-        <div className={`project-thumb ${!imgLoaded && !imgError ? 'is-loading' : ''} ${imgError ? 'thumb-fallback' : ''}`}>
+        <div className={`project-thumb ${thumbFit === 'contain' ? 'thumb-contain' : ''} ${!imgLoaded && !imgError ? 'is-loading' : ''} ${imgError ? 'thumb-fallback' : ''}`}>
           <Link to={link} tabIndex={-1} aria-hidden="true" className="project-thumb-link">
             <img
               src={thumb}

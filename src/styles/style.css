@@ -1819,6 +1819,17 @@ body:has(.hero-mystical):not(.is-scrolled) .hamburger:hover {
   opacity: 1;
 }
 
+.project-thumb.thumb-contain {
+  background: var(--surface-raised);
+}
+
+.project-thumb.thumb-contain img,
+.project-card:hover .project-thumb.thumb-contain img {
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
 .project-card:hover .project-thumb img {
   transform: translate(var(--mx), var(--my)) scale(1.06);
 }
