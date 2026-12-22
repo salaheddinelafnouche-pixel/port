@@ -160,12 +160,12 @@ export const AboutPage: React.FC = () => {
       ],
       metric: '12 participants interviewed for YouScent',
       example: {
-        src: '/assets/youscent-thumb.png',
-        alt: 'YouScent AI fragrance discovery product surface',
+        src: '/assets/youscent-emotion-thumb.png',
+        alt: 'YouScent emotion-state selection screen',
         caption: 'Framed shopper jargon friction before any UI. Interviews first.',
         projectLabel: 'YouScent',
         projectLink: '/youscent',
-        fit: 'cover' as const,
+        fit: 'contain' as const,
       },
     },
     {
@@ -213,12 +213,12 @@ export const AboutPage: React.FC = () => {
       ],
       metric: 'Four steps from a memory to a sealed formula',
       example: {
-        src: '/assets/youscent-saas-thumb.png',
-        alt: 'YouScent SaaS atelier compose flow',
+        src: '/youscent-saas/screenshots/feature-perfumer.png',
+        alt: 'YouScent SaaS compose flow, starting with a memory',
         caption: 'Compose flow: memory, archetypes, and setting, then a formula a perfumer can claim.',
         projectLabel: 'YouScent SaaS',
         projectLink: '/youscent-saas',
-        fit: 'cover' as const,
+        fit: 'contain' as const,
       },
     },
     {
@@ -239,12 +239,12 @@ export const AboutPage: React.FC = () => {
       ],
       metric: 'Two coded prototypes from the designs, plus YouScent SaaS shipped in Next.js',
       example: {
-        src: '/assets/tech4u-thumb.png',
-        alt: 'Tech4U adaptive learning platform',
+        src: '/tech4u/assets/lo-fi/lo-fi-prototype.png',
+        alt: 'Tech4U low-fidelity prototype screens',
         caption: 'Soft Mode hides countdown and progress chart; calendar auto-enable is still a design proposal.',
         projectLabel: 'Tech4U',
         projectLink: '/tech4u',
-        fit: 'cover' as const,
+        fit: 'contain' as const,
       },
     },
   ];

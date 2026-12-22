@@ -404,6 +404,34 @@
       opacity: 0.8;
     }
 
+    .observation-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .observation-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .observation-layout .img-wrapper {
+        max-width: 280px;
+      }
+
+      .observation-layout .bento-card {
+        padding: 28px;
+      }
+
+      .observation-layout .persona-quote {
+        border-left: none;
+        border-top: 6px solid rgba(255, 255, 255, 0.3);
+        padding-left: 0;
+        padding-top: 24px;
+      }
+    }
+
     .persona-quote {
       font-style: italic;
       font-size: 1.5rem;
