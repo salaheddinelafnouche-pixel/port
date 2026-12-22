@@ -406,17 +406,46 @@
       opacity: 0.8;
     }
 
+    .wireframe-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .wireframe-grid .img-wrapper {
       max-width: 280px;
       width: 100%;
       justify-self: center;
     }
 
+    @media (max-width: 768px) {
+      .wireframe-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lofi-session-head {
+      margin-bottom: 24px;
+      max-width: 720px;
+    }
+
+    .lofi-session-head h3 {
+      margin-bottom: 8px;
+    }
+
+    .lofi-session-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
     .observation-layout {
       display: grid;
-      grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
       gap: 24px;
       align-items: start;
+    }
+
+    .observation-stack {
+      display: grid;
+      gap: 24px;
     }
 
     .observation-layout .img-wrapper {
@@ -452,7 +481,7 @@
     .observation-layout .observation-attr {
       font-size: 0.95rem;
       color: var(--muted);
-      margin: 0 0 32px;
+      margin: 0;
     }
 
     .observation-layout .bento-card h3 {
