@@ -10,6 +10,14 @@ ErrorDocument 404 /404.html
   </If>
 </IfModule>
 
+<IfModule mod_headers.c>
+  # Unhashed case-study CSS must revalidate. A 7-day cache left the Tech4U
+  # observation layout on an old stylesheet after the HTML had already updated.
+  <FilesMatch "\.(css)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_mime.c>
   AddType text/plain .txt
   AddType text/markdown .md
