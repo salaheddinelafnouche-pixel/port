@@ -116,62 +116,10 @@ a.finding-pair:focus-visible{
   outline:none;
 }
 
-/* From barriers to insights — image jump + evidence stages */
+/* From barriers to insights — evidence stages */
 /* Remove the image jump navigation above the barrier pair cards */
 .barrier-jump{
   display:none;
-}
-.barrier-jump__item{
-  display:grid;
-  grid-template-columns:4.25rem minmax(0,1fr);
-  grid-template-rows:auto auto;
-  column-gap:.75rem;
-  row-gap:.1rem;
-  align-items:center;
-  padding:.45rem .65rem .45rem .45rem;
-  border:1px solid var(--line);
-  border-radius:12px;
-  text-decoration:none;
-  color:inherit;
-  background:var(--surface);
-  transition:border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
-}
-.barrier-jump__item:hover,
-.barrier-jump__item:focus-visible{
-  border-color:var(--line-strong);
-  outline:none;
-  box-shadow:0 8px 22px #3a433414;
-}
-.barrier-jump__icon{
-  grid-row:1 / span 2;
-  width:4.25rem;
-  height:3.1rem;
-  border-radius:8px;
-  overflow:hidden;
-  background:var(--mist);
-  border:1px solid var(--line);
-}
-.barrier-jump__icon img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  object-position:center top;
-  pointer-events:none;
-  display:block;
-}
-.barrier-jump__id{
-  font-family:var(--font-mono);
-  font-size:.68rem;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:var(--sap);
-  font-weight:600;
-}
-.barrier-jump__title{
-  font-size:.92rem;
-  font-weight:600;
-  line-height:1.3;
-  color:var(--ink);
 }
 .barrier-pairs{
   display:grid;
@@ -272,19 +220,26 @@ a.finding-pair:focus-visible{
   }
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .barrier-jump__item:hover{
-    transform:translateY(-2px);
-  }
   .pair-card:hover .pair-icon-stage img{
     transform:scale(1.03);
   }
 }
 @media(prefers-reduced-motion:reduce){
-  .barrier-jump__item,
   .pair-icon-stage img,
   a.finding-pair{
     transition:none;
   }
+}
+
+/* Remove the three-phase tab strip under How YouScent came to life */
+.lifecycle-tabs{
+  display:none;
+}
+/* The scroll reveal waits for 12% of this block to be on screen. The Research
+   phase is too tall to ever reach that, so opening it directly stayed blank. */
+.lifecycle-content.reveal{
+  opacity:1;
+  transform:none;
 }
 
 /* Product facts — hide proportional tracks (2/mo vs 500/mo was drawn as 20% vs 100%) */

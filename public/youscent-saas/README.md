@@ -31,7 +31,11 @@ This folder is the **production build** of the YouScent SaaS case-study app. The
 
 The same bundle also carries an in-portfolio **usability ↔ barriers** narrative match (rewritten `Ji` findings + `G0` pairs, phase/session bridge copy, and `finding-pair` badges). Pair-badge styles live in `work-record.css`.
 
-**From barriers to insights** also has an in-portfolio image jump strip and per-pair evidence stages (`G0.icon`: Pair 01 → `screenshots/feature-create.png` compose framing; Pair 02 → `usability-mockups/result.png` auditable formula; Pair 03 → `usability-mockups/volume.png` phone touch slider; `L0` jump + stages; finding badges as `#pair-0N` anchors). Jump/stage styles live in `work-record.css`.
+**From barriers to insights** also has an in-portfolio image jump strip and per-pair evidence stages (`G0.icon`: Pair 01 → `screenshots/feature-create.png` compose framing; Pair 02 → `usability-mockups/result.png` auditable formula; Pair 03 → `usability-mockups/volume.png` phone touch slider; `L0` jump + stages; finding badges as `#pair-0N` anchors). Stage styles live in `work-record.css`.
+
+**Hidden by the overlay (2026-12-23):** the bundle still renders two strips that `work-record.css` hides with `display:none`: the image jump strip above the barrier pairs (`.barrier-jump`) and the three-phase tab strip under “How YouScent came to life” (`.lifecycle-tabs`). Phases stay reachable from the header nav, the mobile menu, and the in-page phase buttons. At the next full rebuild, remove both strips in source (including the `tabpanel` roles on the phase panels), then drop the overlay rules.
+
+**Reveal fix (2026-12-23):** `work-record.css` also forces `.lifecycle-content.reveal` visible. The bundle's scroll reveal needs 12% of the block on screen, which the tall Research phase can never reach, so opening Research directly from the top showed a blank page. In source, take `reveal` off that wrapper (or use a threshold of 0), then drop the rule.
 
 **Logic-break patch (2026-12-17):** in-portfolio string fixes on the same hashed-asset exception path — Pair 03 insight title corrected to Software-as-a-Service; barriers sub-copy no longer claims every frame is “evidence from the screens above”; Screen 07 finding cross-links Pair 03 touch follow-up; Phase 02 intro frames N=8 as a second round after the 12-participant prototype research. Bundle renamed `index-5610bf38.js` → `index-13413e4b.js` (sha256 prefix) so the immutable cache contract stays valid.
 
